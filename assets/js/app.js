@@ -105,7 +105,7 @@
     }
 
     async function init() {
-        langs = await fetchJsonSafe("assets/data/langs.json?v=20261201quiz", {});
+        langs = await fetchJsonSafe("assets/data/langs.json?v=20260703d", {});
 
         if (!langs[currentLang]) currentLang = DEFAULT_LANG;
         bindEvents();
