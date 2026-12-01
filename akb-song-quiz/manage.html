@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-HK"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>音樂題庫管理</title>
+<style>body{font:16px system-ui;max-width:850px;margin:24px auto;padding:16px;background:#fff7e9;color:#20254b}article{padding:16px;border:1px solid #aaa;margin:12px 0}input,select,button{font:inherit;min-height:44px;max-width:100%;margin:5px}select{width:100%}a{display:inline-block;margin:10px}small{display:block}</style>
+<h1>音樂題庫管理</h1><p>上載完整音檔，以正式歌名命名。配對成功後會自動加入遊戲。三曲同播需要至少三首歌填寫副歌開始秒數。</p>
+<a href="https://github.com/gomensensei/gomensensei.github.io/upload/main/akb-song-quiz/audio">上載音檔</a>
+<a href="./">遊戲</a><p id="status"></p><main></main>
+<button id="save">下載配對及副歌設定</button>
+<a href="https://github.com/gomensensei/gomensensei.github.io/upload/main/akb-song-quiz">將兩份設定檔上載到 GitHub</a>
+<p>下載 audio-map.json 及 chorus-cues.json，將兩份檔案一起上載並提交。等待 GitHub Actions 完成，遊戲便會更新。略過同曲重複檔案，只保留一份。</p>
+<script type="module">
+import {recordings} from "./songs.mjs";
+const [report,map,cues]=await Promise.all(["audio-report.json","audio-map.json","chorus-cues.json"].map(p=>fetch(p,{cache:"no-cache"}).then(r=>r.json())));
+document.querySelector("#status").textContent="可抽題 "+report.ready+" 首";
+const el=(tag,t)=>{const e=document.createElement(tag);e.textContent=t||"";return e;};
+const labels={ready:"已加入",unknown:"未配對",ambiguous:"版本有歧義",duplicate:"同曲重複，請保留一份",ignored:"已略過",empty:"空檔案",invalid:"設定中的歌曲不存在"};
+for(const row of report.rows){
+ const a=el("article");a.append(el("b",row.file),el("p",labels[row.status]));
+ const input=el("input");input.placeholder="搜尋歌名";
+ const select=el("select");
+ function fill(){select.replaceChildren(new Option("自動配對","auto"),new Option("略過","skip"));
+ for(const s of recordings.filter(s=>s.id===row.id||s.title.toLowerCase().includes(input.value.toLowerCase())).slice(0,input.value?150:recordings.length))select.add(new Option(s.title+" ["+s.id+"]",s.id));
+ select.value=Object.hasOwn(map,row.file)?map[row.file]===null?"skip":map[row.file]:"auto";}
+ fill();input.oninput=fill;
+ const cue=el("input");cue.type="number";cue.min=0;cue.step=".1";cue.placeholder="副歌開始秒數";cue.setAttribute("aria-label","副歌開始秒數");
+ let id=row.id;cue.value=cues[id]??"";
+ select.onchange=()=>{if(select.value==="auto")delete map[row.file];else map[row.file]=select.value==="skip"?null:select.value;id=select.value==="auto"?row.id:map[row.file];cue.value=cues[id]??"";};
+ cue.oninput=()=>{if(!id)return;if(cue.value==="")delete cues[id];else if(cue.valueAsNumber>=0)cues[id]=cue.valueAsNumber;};
+ a.append(input,select,el("small","副歌開始秒數"),cue);document.querySelector("main").append(a);
+}
+document.querySelector("#save").onclick=()=>{for(const [name,data] of [["audio-map.json",map],["chorus-cues.json",cues]]){const a=el("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);}};
+</script></html>
