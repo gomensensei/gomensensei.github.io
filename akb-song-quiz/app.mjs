@@ -647,7 +647,16 @@ function render() {
       const song = library.find((v) => v.id === id);
       if (!song) continue;
       {
-        result.append(make("div", song.title));
+        const title = make("div", song.title);
+        result.append(title);
+        const cover = new Image();
+        cover.alt = "";
+        cover.hidden = true;
+        cover.style.cssText = "max-width:100%;width:8rem;height:auto;margin:0.4rem auto";
+        cover.onload = () => { cover.hidden = false; cover.style.display = "block"; };
+        cover.onerror = () => cover.remove();
+        title.prepend(cover);
+        cover.src = "./covers/" + encodeURIComponent(song.title.normalize("NFC")) + ".webp";
         const a = make("a", "YouTube Music ↗");
         a.href = song.video ? "https://music.youtube.com/watch?v=" + song.video
           : "https://music.youtube.com/search?q=" + encodeURIComponent("AKB48 " + song.title);
