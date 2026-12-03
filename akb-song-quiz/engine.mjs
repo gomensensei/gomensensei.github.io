@@ -1,4 +1,5 @@
 export const sections = ["intro", "outro", "trio"];
+
 export function createGame(
   { mode, counts, players },
   pools,
@@ -15,7 +16,9 @@ export function createGame(
     return Array(n).fill(key);
   });
   if (!plan.length) throw Error("count");
+
   const bags = {};
+  const banned = new Set();
   const s = {
     mode,
     total: plan.length,
@@ -24,17 +27,40 @@ export function createGame(
     phase: "lobby",
   };
   let answer = [];
-  function draw(key) {
+
+  function refill(key) {
+    const available = [...new Set(pools[key] || [])].filter(
+      (id) => !banned.has(id),
+    );
+    for (let i = available.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [available[i], available[j]] = [available[j], available[i]];
+    }
+    bags[key] = available;
+    return available;
+  }
+
+  function draw(key, exclude = []) {
     let bag = bags[key];
-    if (!bag?.length) {
-      bag = bags[key] = [...new Set(pools[key])];
-      for (let i = bag.length - 1; i > 0; i--) {
-        const j = Math.floor(rand() * (i + 1));
-        [bag[i], bag[j]] = [bag[j], bag[i]];
+    if (!bag?.length) bag = refill(key);
+    for (let i = bag.length - 1; i >= 0; i--) {
+      const candidate = bag[i];
+      if (!banned.has(candidate) && !exclude.includes(candidate)) {
+        bag.splice(i, 1);
+        return candidate;
       }
     }
-    return bag.pop();
+    bag = refill(key);
+    for (let i = bag.length - 1; i >= 0; i--) {
+      const candidate = bag[i];
+      if (!banned.has(candidate) && !exclude.includes(candidate)) {
+        bag.splice(i, 1);
+        return candidate;
+      }
+    }
+    return null;
   }
+
   function alive(i) {
     return s.players[i] && (mode !== "survival" || s.players[i].lives > 0);
   }
@@ -52,6 +78,7 @@ export function createGame(
       owner: null,
     });
   }
+
   return {
     state: s,
     get clue() {
@@ -64,10 +91,12 @@ export function createGame(
         return true;
       }
       const key = plan[s.number % plan.length];
+      const needed = key === "trio" ? 3 : 1;
       answer = [];
-      while (answer.length < (key === "trio" ? 3 : 1)) {
-        const id = draw(key);
-        if (!answer.includes(id)) answer.push(id);
+      while (answer.length < needed) {
+        const id = draw(key, answer);
+        if (!id) throw Error("pool");
+        answer.push(id);
       }
       Object.assign(s, {
         section: key,
@@ -79,6 +108,20 @@ export function createGame(
         reason: "",
         last: null,
       });
+      return true;
+    },
+    replace(badIds = []) {
+      if (s.phase !== "prepare") return false;
+      const toReplace = badIds.length ? badIds : [...answer];
+      for (const id of toReplace) banned.add(id);
+      const nextAnswer = answer.filter((id) => !banned.has(id));
+      const needed = s.section === "trio" ? 3 : 1;
+      while (nextAnswer.length < needed) {
+        const id = draw(s.section, nextAnswer);
+        if (!id) return false;
+        nextAnswer.push(id);
+      }
+      answer = nextAnswer;
       return true;
     },
     open() {
