@@ -1,5 +1,5 @@
 import {
-  recordings,
+  recordings as library,
   matches,
   relatedHits,
 } from "./songs.mjs";
@@ -18,7 +18,6 @@ if (new URLSearchParams(location.search).get("trial") === "1") {
   config.players = 1;
   config.counts = { intro: 1, outro: 1, trio: 0 };
 }
-const library = recordings;
 const sourceIndex = new Map();
 let chorusCues = {};
 async function refreshSources() {
@@ -322,12 +321,9 @@ function applyState(s) {
     $("query").value = "";
   }
   state = s;
-  showMatch();
+  if (screen !== "match") show("match");
   render();
   if (phase === "answer" && s.phase === "listen" && media) play();
-}
-function showMatch() {
-  if (screen !== "match") show("match");
 }
 async function start() {
   await refreshSources();
@@ -376,12 +372,9 @@ function readySeat(id) {
   ready.add(id);
   if ((!room || ready.size === config.players) && game.open()) {
     broadcast();
-    launch();
+    room?.broadcast({ type: "play", n: state.number });
+    play();
   }
-}
-function launch() {
-  room?.broadcast({ type: "play", n: state.number });
-  play();
 }
 function seatHeard(id) {
   heard.add(id);
@@ -434,8 +427,7 @@ function receive(id, msg) {
   }
 }
 function claim(id, n) {
-  if (!game.buzz(id, n)) return;
-  broadcast();
+  if (game.buzz(id, n)) broadcast();
 }
 function buzz(id) {
   if (!armed || state.phase !== "listen") return;
@@ -646,40 +638,38 @@ function render() {
     for (const id of state.answer) {
       const song = library.find((v) => v.id === id);
       if (!song) continue;
-      {
-        const title = make("div", song.title);
-        result.append(title);
-        const cover = new Image();
-        cover.alt = "";
-        cover.hidden = true;
-        cover.style.cssText = "max-width:100%;width:8rem;height:auto;margin:0.4rem auto";
-        cover.onload = () => { cover.hidden = false; cover.style.display = "block"; };
-        cover.onerror = () => cover.remove();
-        title.prepend(cover);
-        cover.src = "./covers/" + encodeURIComponent(song.title.normalize("NFC")) + ".webp";
-        const a = make("a", "YouTube Music ↗");
-        a.href = song.video ? "https://music.youtube.com/watch?v=" + song.video
-          : "https://music.youtube.com/search?q=" + encodeURIComponent("AKB48 " + song.title);
-        a.target = "_blank";
-        a.rel = "noopener";
-        result.append(a);
-        if (song.apple) {
-          const link = make("a", "Apple Music ↗");
-          link.href = "https://music.apple.com/jp/song/" + song.apple;
-          link.target = "_blank";
-          link.rel = "noopener";
-          result.append(link);
-          result.append(
-            button(t("previewApple"), () => {
-              result.querySelector(".apple-preview")?.remove();
-              const frame = make("iframe", undefined, "apple-preview");
-              frame.src = "https://embed.music.apple.com/jp/song/" + song.apple;
-              frame.title = "Apple Music · " + song.title;
-              frame.allow = "autoplay *; encrypted-media *; fullscreen *";
-              link.after(frame);
-            }),
-          );
-        }
+      const title = make("div", song.title);
+      result.append(title);
+      const cover = new Image();
+      cover.alt = "";
+      cover.hidden = true;
+      cover.style.cssText = "max-width:100%;width:8rem;height:auto;margin:0.4rem auto";
+      cover.onload = () => { cover.hidden = false; cover.style.display = "block"; };
+      cover.onerror = () => cover.remove();
+      title.prepend(cover);
+      cover.src = "./covers/" + encodeURIComponent(song.title.normalize("NFC")) + ".webp";
+      const a = make("a", "YouTube Music ↗");
+      a.href = song.video ? "https://music.youtube.com/watch?v=" + song.video
+        : "https://music.youtube.com/search?q=" + encodeURIComponent("AKB48 " + song.title);
+      a.target = "_blank";
+      a.rel = "noopener";
+      result.append(a);
+      if (song.apple) {
+        const link = make("a", "Apple Music ↗");
+        link.href = "https://music.apple.com/jp/song/" + song.apple;
+        link.target = "_blank";
+        link.rel = "noopener";
+        result.append(link);
+        result.append(
+          button(t("previewApple"), () => {
+            result.querySelector(".apple-preview")?.remove();
+            const frame = make("iframe", undefined, "apple-preview");
+            frame.src = "https://embed.music.apple.com/jp/song/" + song.apple;
+            frame.title = "Apple Music · " + song.title;
+            frame.allow = "autoplay *; encrypted-media *; fullscreen *";
+            link.after(frame);
+          }),
+        );
       }
     }
     if (owner()) act.append(button(t("next"), nextRound, "primary"));
