@@ -1,6 +1,10 @@
 import { cleanSongTitle, normalize } from "./songs.mjs";
 
-const CLIP_SECONDS = 8;
+const INTRO_TRIO_SECONDS = 30;
+const OUTRO_SECONDS = 15;
+const clipSecondsFor = (section) =>
+  section === "outro" ? OUTRO_SECONDS : INTRO_TRIO_SECONDS;
+
 const SILENT_WAV =
   "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
 const NON_VOCAL_RE = /(?:off\s*vocal|カラオケ|instrumental)/i;
@@ -203,7 +207,7 @@ function createYouTubeSlot(index, onClipEnded) {
   let playerPromise = null;
   let ytInstance = null;
   let start = 0;
-  let end = CLIP_SECONDS;
+  let end = INTRO_TRIO_SECONDS;
   let generation = 0;
   let playingActive = false;
   let stopTimer;
@@ -291,7 +295,7 @@ function createYouTubeSlot(index, onClipEnded) {
     generation++;
     pause(false);
     start = 0;
-    end = CLIP_SECONDS;
+    end = INTRO_TRIO_SECONDS;
   }
 
   function unlock() {
@@ -309,6 +313,7 @@ function createYouTubeSlot(index, onClipEnded) {
   async function prepare(videoId, section, cue, signal) {
     clear();
     const current = generation;
+    const clipLen = clipSecondsFor(section);
     const yt = await ensurePlayer();
     if (signal?.aborted || current !== generation) throw Error("aborted");
 
@@ -368,18 +373,17 @@ function createYouTubeSlot(index, onClipEnded) {
     });
 
     if (signal?.aborted || current !== generation) throw Error("aborted");
-    // 排除過短異常片段或超過 7 分鐘嘅微電影劇情版 MV
-    if (duration < 30 || duration > 430) throw Error("yt-drama-length");
+    if (duration < 20 || duration > 480) throw Error("yt-drama-length");
 
     start =
       section === "trio"
-        ? Number.isFinite(cue) && cue >= 0 && cue + CLIP_SECONDS <= duration
+        ? Number.isFinite(cue) && cue >= 0 && cue + clipLen <= duration
           ? cue
-          : Math.max(0, Math.min(duration - CLIP_SECONDS, duration * 0.35))
+          : Math.max(0, Math.min(duration - clipLen, duration * 0.35))
         : section === "outro"
-          ? Math.max(0, duration - CLIP_SECONDS)
+          ? Math.max(0, duration - clipLen)
           : 0;
-    end = Math.min(duration, start + CLIP_SECONDS);
+    end = Math.min(duration, start + clipLen);
 
     yt.pauseVideo();
     if (start > 0) yt.seekTo(start, true);
@@ -526,6 +530,7 @@ function createAudioSlot(onClipEnded) {
   async function prepare(url, section, cue, isPreview, signal) {
     clear();
     const current = generation;
+    const clipLen = clipSecondsFor(section);
     audio.muted = false;
     audio.volume = 1;
     const metadata = waitFor("loadedmetadata", signal);
@@ -544,16 +549,16 @@ function createAudioSlot(onClipEnded) {
     if (section === "trio") {
       start = isPreview
         ? 0
-        : Number.isFinite(cue) && cue >= 0 && cue + CLIP_SECONDS <= audio.duration + 0.1
+        : Number.isFinite(cue) && cue >= 0 && cue + clipLen <= audio.duration + 0.1
           ? cue
-          : Math.max(0, Math.min(audio.duration - CLIP_SECONDS, audio.duration * 0.35));
+          : Math.max(0, Math.min(audio.duration - clipLen, audio.duration * 0.35));
     } else if (section === "outro") {
-      start = Math.max(0, audio.duration - CLIP_SECONDS);
+      start = Math.max(0, audio.duration - clipLen);
     } else {
       start = 0;
     }
 
-    end = Math.min(audio.duration, start + CLIP_SECONDS);
+    end = Math.min(audio.duration, start + clipLen);
     if (start > 0) {
       const seek = waitFor("seeked", signal);
       audio.currentTime = start;
@@ -618,7 +623,6 @@ export function createCluePlayer({ onEnded } = {}) {
   const ytSlot = createYouTubeSlot(0, handleSlotEnded);
   const audioSlots = [0, 1, 2].map(() => createAudioSlot(handleSlotEnded));
 
-  // 背景預先初始化隱藏 YouTube 播放器，縮短首題等待時間
   loadYouTubeAPI()
     .then(() => ytSlot.unlock())
     .catch(() => {});
