@@ -1,4 +1,8 @@
-export { recordings } from "./catalog.mjs";
+import { recordings } from "./catalog.mjs";
+export { recordings };
+
+const NON_QUIZ_RE =
+  /(?:off\s*vocal|カラオケ|instrumental|\bshort\s*ver|(?:tv|テレビ)\s*(?:size|サイズ)|^overture(?:\s|$|\())/i;
 
 export function normalize(value) {
   return String(value)
@@ -10,12 +14,88 @@ export function normalize(value) {
     .replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 96))
     .replace(/[^\p{L}\p{N}ー]/gu, "");
 }
+
+export function isQuizSong(song) {
+  return Boolean(song?.title && !NON_QUIZ_RE.test(song.title));
+}
+
+export function cleanSongTitle(title) {
+  let s = String(title || "").normalize("NFC").trim();
+  let prev;
+  do {
+    prev = s;
+    s = s
+      .replace(/\s*(?:<[^>]+>|（[^）]+）|\([^)]+\))\s*$/u, "")
+      .replace(/\s+完全版$/u, "")
+      .trim();
+  } while (s && s !== prev);
+  return s || String(title || "").normalize("NFC").trim();
+}
+
+function buildQuizSongs(list) {
+  const result = [];
+  const byBase = new Map();
+  const byVideo = new Map();
+
+  for (const item of list) {
+    if (!isQuizSong(item)) continue;
+    const clean = cleanSongTitle(item.title);
+    const baseKey = normalize(clean);
+    if (!baseKey) continue;
+
+    const existing =
+      byBase.get(baseKey) || (item.video ? byVideo.get(item.video) : undefined);
+
+    if (existing) {
+      if (!existing.video && item.video) {
+        existing.video = item.video;
+        byVideo.set(item.video, existing);
+      }
+      if (!existing.apple && item.apple) existing.apple = item.apple;
+      if (!existing.year && item.year) existing.year = item.year;
+      if (!existing.sourceIds.includes(item.id)) existing.sourceIds.push(item.id);
+      for (const alias of [item.title, clean, ...(item.aliases || [])]) {
+        if (alias && alias !== existing.title && !existing.aliases.includes(alias)) {
+          existing.aliases.push(alias);
+        }
+      }
+      continue;
+    }
+
+    const aliases = [];
+    for (const alias of [item.title, ...(item.aliases || [])]) {
+      if (alias && alias !== clean && !aliases.includes(alias)) {
+        aliases.push(alias);
+      }
+    }
+
+    const entry = {
+      id: item.id,
+      title: clean,
+      rawTitle: item.title,
+      year: item.year,
+      apple: item.apple,
+      video: item.video,
+      aliases,
+      sourceIds: [item.id],
+    };
+
+    result.push(entry);
+    byBase.set(baseKey, entry);
+    if (entry.video) byVideo.set(entry.video, entry);
+  }
+
+  return result;
+}
+
+export const quizSongs = buildQuizSongs(recordings);
+
 export function matches(term, songs, exact = false) {
   const q = normalize(term);
   if (!q) return [];
   return songs
     .map((song) => {
-      const names = [song.title, ...song.aliases].map(normalize);
+      const names = [song.title, ...(song.aliases || [])].map(normalize);
       const rank = names.includes(q)
         ? 0
         : exact
