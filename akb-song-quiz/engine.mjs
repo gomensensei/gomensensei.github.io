@@ -1,7 +1,12 @@
 export const sections = ["intro", "outro", "trio"];
 
+function cleanName(raw, index) {
+  const trimmed = String(raw ?? "").trim().slice(0, 16);
+  return trimmed || "P" + (index + 1);
+}
+
 export function createGame(
-  { mode, counts, players },
+  { mode, category = "all", counts, players, names = [] },
   pools,
   rand = Math.random,
 ) {
@@ -21,10 +26,17 @@ export function createGame(
   const banned = new Set();
   const s = {
     mode,
+    category,
     total: plan.length,
     number: 0,
-    players: Array.from({ length: players }, () => ({ points: 0, lives: 3 })),
+    players: Array.from({ length: players }, (_, i) => ({
+      points: 0,
+      lives: 3,
+      name: cleanName(names[i], i),
+    })),
     phase: "lobby",
+    solved: [],
+    skipVotes: [],
   };
   let answer = [];
 
@@ -64,11 +76,12 @@ export function createGame(
   function alive(i) {
     return s.players[i] && (mode !== "survival" || s.players[i].lives > 0);
   }
+  function aliveSeats() {
+    return s.players.map((_, i) => i).filter(alive);
+  }
   function over() {
     if (mode !== "survival") return s.number >= s.total;
-    return (
-      s.players.filter((_, i) => alive(i)).length <= (players === 1 ? 0 : 1)
-    );
+    return aliveSeats().length <= (players === 1 ? 0 : 1);
   }
   function reveal(reason) {
     Object.assign(s, {
@@ -76,6 +89,7 @@ export function createGame(
       answer: [...answer],
       reason,
       owner: null,
+      skipVotes: [],
     });
   }
 
@@ -83,6 +97,11 @@ export function createGame(
     state: s,
     get clue() {
       return [...answer];
+    },
+    setName(seat, raw) {
+      if (!s.players[seat]) return false;
+      s.players[seat].name = cleanName(raw, seat);
+      return true;
     },
     next() {
       if (!["lobby", "reveal"].includes(s.phase)) return false;
@@ -105,6 +124,8 @@ export function createGame(
         owner: null,
         attempted: [],
         answer: [],
+        solved: [],
+        skipVotes: [],
         reason: "",
         last: null,
       });
@@ -122,6 +143,7 @@ export function createGame(
         nextAnswer.push(id);
       }
       answer = nextAnswer;
+      s.skipVotes = [];
       return true;
     },
     open() {
@@ -137,7 +159,7 @@ export function createGame(
         s.attempted.includes(player)
       )
         return false;
-      Object.assign(s, { phase: "answer", owner: player });
+      Object.assign(s, { phase: "answer", owner: player, skipVotes: [] });
       return true;
     },
     submit(player, number, ids) {
@@ -148,14 +170,63 @@ export function createGame(
         !Array.isArray(ids)
       )
         return false;
+
+      const p = s.players[player];
+
+      if (s.section === "trio") {
+        const remaining = answer.filter(
+          (id) => !s.solved.some((x) => x.id === id),
+        );
+        const unique = [...new Set(ids.map(String).filter(Boolean))];
+        if (!unique.length || unique.length > remaining.length) return false;
+
+        let hits = 0;
+        let misses = 0;
+        for (const id of unique) {
+          if (remaining.includes(id)) {
+            hits++;
+            s.solved.push({ id, player });
+          } else {
+            misses++;
+          }
+        }
+
+        const delta = hits - misses;
+        p.points += delta;
+        if (misses > 0 && mode === "survival") p.lives--;
+        s.last = {
+          player,
+          right: misses === 0 && hits > 0,
+          delta,
+          hits,
+          misses,
+        };
+        s.attempted.push(player);
+        s.owner = null;
+        s.skipVotes = [];
+
+        const allSolved = s.solved.length >= answer.length;
+        const allTried = s.players.every(
+          (_, i) => !alive(i) || s.attempted.includes(i),
+        );
+        if (allSolved || (mode === "survival" && over()) || allTried) {
+          reveal(allSolved ? "right" : s.solved.length > 0 ? "partial" : "wrong");
+        } else {
+          s.phase = "listen";
+        }
+        return true;
+      }
+
       const right =
         ids.length === answer.length && answer.every((id) => ids.includes(id));
-      const p = s.players[player];
-      p.points += right ? 1 : -1;
+      const delta = right ? 1 : -1;
+      p.points += delta;
       if (!right && mode === "survival") p.lives--;
-      s.last = { player, right };
+      if (right) s.solved = [{ id: answer[0], player }];
+      s.last = { player, right, delta, hits: right ? 1 : 0, misses: right ? 0 : 1 };
       s.attempted.push(player);
       s.owner = null;
+      s.skipVotes = [];
       if (
         right ||
         (mode === "survival" && over()) ||
@@ -171,14 +242,32 @@ export function createGame(
       s.attempted.push(player);
       s.owner = null;
       s.last = null;
+      s.skipVotes = [];
       if (s.players.every((_, i) => !alive(i) || s.attempted.includes(i)))
-        reveal("skip");
+        reveal(s.solved.length > 0 ? "partial" : "skip");
       else s.phase = "listen";
+      return true;
+    },
+    voteSkip(player, number) {
+      if (
+        !["listen", "prepare"].includes(s.phase) ||
+        number !== s.number ||
+        !alive(player)
+      )
+        return false;
+      const idx = s.skipVotes.indexOf(player);
+      if (idx >= 0) s.skipVotes.splice(idx, 1);
+      else s.skipVotes.push(player);
+
+      const required = aliveSeats();
+      if (required.length && required.every((seat) => s.skipVotes.includes(seat))) {
+        reveal(s.solved.length > 0 ? "partial" : "skip");
+      }
       return true;
     },
     pass() {
       if (!["listen", "prepare"].includes(s.phase)) return false;
-      reveal("skip");
+      reveal(s.solved.length > 0 ? "partial" : "skip");
       return true;
     },
   };
