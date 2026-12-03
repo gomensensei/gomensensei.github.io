@@ -1,13 +1,18 @@
 import {
-  recordings as library,
+  recordings as rawLibrary,
+  quizSongs as library,
   matches,
   relatedHits,
 } from "./songs.mjs";
 import { createGame, sections } from "./engine.mjs";
-import { createCluePlayer } from "./sound.mjs";
+import { createCluePlayer, getItunesMeta } from "./sound.mjs";
 import { languages, locale, translate } from "./i18n.mjs";
 import { connectRoom, makeCode } from "./room.mjs";
+
 const $ = (id) => document.getElementById(id);
+const songById = new Map(library.map((s) => [s.id, s]));
+const blockedIds = new Set();
+
 const config = {
   mode: "classic",
   players: 2,
@@ -18,24 +23,46 @@ if (new URLSearchParams(location.search).get("trial") === "1") {
   config.players = 1;
   config.counts = { intro: 1, outro: 1, trio: 0 };
 }
-const sourceIndex = new Map();
+
+const localSources = new Map();
 let chorusCues = {};
+
 async function refreshSources() {
-try {
-  const response = await fetch("./licensed-audio.json", { cache: "no-cache" });
-  if (!response.ok) throw Error("source index");
-  const entries = await response.json();
-  chorusCues = await (await fetch("./chorus-cues.json", {cache:"no-cache"})).json();
-  sourceIndex.clear();
-  for (const [id, path] of Object.entries(entries)) {
-    if (typeof path !== "string" || !library.some(song => song.id === id)) continue;
-    const url = new URL(path, location.href);
-    if (url.protocol === "https:" || url.origin === location.origin) sourceIndex.set(id, url.href);
-  }
-} catch { /* An unavailable source index leaves play disabled. */ }
+  localSources.clear();
+  try {
+    const res = await fetch("./licensed-audio.json", { cache: "no-cache" });
+    if (res.ok) {
+      const entries = await res.json();
+      for (const song of library) {
+        const hitId = song.sourceIds.find(
+          (id) => typeof entries[id] === "string",
+        );
+        if (!hitId) continue;
+        const url = new URL(entries[hitId], location.href);
+        if (url.protocol === "https:" || url.origin === location.origin) {
+          localSources.set(song.id, url.href);
+        }
+      }
+    }
+  } catch {}
+
+  try {
+    const cueRes = await fetch("./chorus-cues.json", { cache: "no-cache" });
+    if (cueRes.ok) {
+      const rawCues = await cueRes.json();
+      const mapped = {};
+      for (const song of library) {
+        const hitId = song.sourceIds.find((id) =>
+          Number.isFinite(rawCues[id]),
+        );
+        if (hitId) mapped[song.id] = rawCues[hitId];
+      }
+      chorusCues = mapped;
+    }
+  } catch {}
 }
 await refreshSources();
-const player = createCluePlayer();
+
 let lang,
   screen = "setup",
   notice = "",
@@ -49,10 +76,19 @@ let lang,
 let selected = [],
   recognition,
   loadToken = 0,
+  clueAttempt = 0,
   audioPlaying = false,
   armed = false,
   ready = new Set(),
   heard = new Set();
+
+const player = createCluePlayer({
+  onEnded: () => {
+    audioPlaying = false;
+    if (state) render();
+  },
+});
+
 const hash = new URLSearchParams(location.hash.slice(1));
 function readLang() {
   try {
@@ -70,6 +106,7 @@ lang =
   navigator.languages.map(locale).find(Boolean) ||
   "ja";
 const t = (k, n) => translate(lang, k, n);
+
 const make = (tag, txt, cls) => {
   const el = document.createElement(tag);
   if (txt !== undefined) el.textContent = txt;
@@ -97,12 +134,31 @@ function owner() {
 function myTurn() {
   return state?.phase === "answer" && (!room || state.owner === room.seat);
 }
+
 function pools() {
-  const ids = [...sourceIndex.keys()];
-  return { intro: ids, outro: ids, trio: ids.filter(id => Number.isFinite(chorusCues[id]) && chorusCues[id] >= 0) };
+  const usable = library.filter((s) => !blockedIds.has(s.id));
+  const ytIds = usable
+    .filter((s) => localSources.has(s.id) || s.video)
+    .map((s) => s.id);
+  const trioIds = usable
+    .filter(
+      (s) =>
+        (localSources.has(s.id) &&
+          Number.isFinite(chorusCues[s.id]) &&
+          chorusCues[s.id] >= 0) ||
+        s.apple,
+    )
+    .map((s) => s.id);
+  return { intro: ytIds, outro: ytIds, trio: trioIds };
 }
+
+function hasAudio() {
+  const p = pools();
+  return p.intro.length > 0 || p.outro.length > 0 || p.trio.length >= 3;
+}
+
 function valid() {
-  if (!sourceIndex.size) {
+  if (!hasAudio()) {
     message("noAudio");
     return false;
   }
@@ -114,6 +170,7 @@ function valid() {
     return false;
   }
 }
+
 function setup() {
   $("modes").replaceChildren(
     ...["classic", "challenge", "survival", "free"].map((mode, i) => {
@@ -154,15 +211,20 @@ function setup() {
       input.max = 99;
       input.value = config.counts[key];
       input.oninput = () => {
-        config.counts[key] = input.valueAsNumber;
+        config.counts[key] = Math.max(
+          0,
+          Math.min(99, Math.trunc(Number(input.value) || 0)),
+        );
       };
       label.append(input);
       return label;
     }),
   );
-  $("availability").textContent = sourceIndex.size ? "" : t("noAudio");
-  $("start").disabled = $("host").disabled = !sourceIndex.size;
+  const available = hasAudio();
+  $("availability").textContent = available ? "" : t("noAudio");
+  $("start").disabled = $("host").disabled = !available;
 }
+
 function translatePage() {
   document.documentElement.lang = lang;
   $("lang").value = lang;
@@ -188,6 +250,7 @@ $("lang").onchange = () => {
   history.replaceState(null, "", "#" + p);
   translatePage();
 };
+
 function stopMic() {
   if (recognition) {
     recognition.onend = recognition.onerror = recognition.onresult = null;
@@ -227,6 +290,7 @@ document.querySelectorAll("[data-leave]").forEach(
       if (!state || state.phase === "end" || confirm(t("confirm"))) leave();
     }),
 );
+
 function lobbyInfo() {
   $("roomInfo").hidden = !room;
   $("roomCode").textContent = room?.code || "";
@@ -242,7 +306,9 @@ function lobbyInfo() {
   $("roomStart").hidden = !room?.host;
   $("roomStart").disabled = connected.length !== config.players;
 }
+
 async function roomOpen(host, code) {
+  player.unlock();
   if (host && !valid()) return;
   show("lobby");
   $("joinForm").hidden = true;
@@ -299,6 +365,7 @@ $("copy").onclick = async () => {
     $("roomCode").textContent = url.href;
   }
 };
+
 function broadcast() {
   if (room?.host) room.broadcast({ type: "state", state: game.state });
   applyState(structuredClone(game.state));
@@ -325,8 +392,9 @@ function applyState(s) {
   render();
   if (phase === "answer" && s.phase === "listen" && media) play();
 }
+
 async function start() {
-  await refreshSources();
+  player.unlock();
   if (!valid() || (room && (!room.host || connected.length !== config.players)))
     return;
   game = createGame(config, pools());
@@ -334,40 +402,111 @@ async function start() {
 }
 $("start").onclick = start;
 $("roomStart").onclick = start;
+
+async function dispatchClue() {
+  const packet = {
+    type: "clue",
+    n: state.number,
+    attempt: clueAttempt,
+    ids: game.clue,
+  };
+  room?.broadcast(packet);
+  await prepare(packet);
+}
+
+async function retryClue(badIds = []) {
+  for (const id of badIds) blockedIds.add(id);
+  if (
+    !owner() ||
+    !game ||
+    state?.phase !== "prepare" ||
+    clueAttempt >= 8 ||
+    !game.replace(badIds)
+  ) {
+    mediaFailed = true;
+    message("mediaFail");
+    render();
+    return;
+  }
+  clueAttempt++;
+  ready = new Set();
+  heard = new Set();
+  await dispatchClue();
+}
+
 async function nextRound() {
+  player.unlock();
   if (!game?.next()) return;
+  clueAttempt = 0;
   ready = new Set();
   heard = new Set();
   broadcast();
   if (state.phase === "end") return;
-  const packet = { type: "clue", n: state.number, ids: game.clue };
-  room?.broadcast(packet);
-  await prepare(packet);
+  await dispatchClue();
 }
+
 async function prepare(packet) {
-  if (!state || packet.n !== state.number || !["prepare", "listen"].includes(state.phase)) return;
+  if (
+    !state ||
+    packet.n !== state.number ||
+    !["prepare", "listen"].includes(state.phase)
+  )
+    return;
   const token = ++loadToken;
   media = packet;
   mediaFailed = false;
   try {
-    await refreshSources();
     const ids = packet.ids || [packet.id];
-    const tracks = ids.map(id => ({url: sourceIndex.get(id), cue: chorusCues[id]}));
-    if (tracks.length !== (state.section === "trio" ? 3 : 1) || tracks.some(t => !t.url)) throw Error("unavailable");
+    const expected = state.section === "trio" ? 3 : 1;
+    if (ids.length !== expected) throw Error("unavailable");
+
+    const tracks = ids.map((id) => {
+      const song = songById.get(id);
+      return {
+        id,
+        title: song?.title || "",
+        apple: song?.apple || "",
+        video: song?.video || "",
+        localUrl: localSources.get(id) || "",
+        cue: chorusCues[id],
+      };
+    });
+    if (tracks.some((tr) => !tr.title)) throw Error("unavailable");
+
     await player.prepare(tracks, state.section);
     if (token !== loadToken) return;
     if (state.phase === "listen") play();
     else if (owner()) readySeat(0);
-    else room.send({ type: "ready", n: state.number });
+    else
+      room.send({
+        type: "ready",
+        n: state.number,
+        attempt: packet.attempt ?? 0,
+      });
     render();
   } catch (error) {
-    if (token === loadToken) {
-      mediaFailed = true;
-      message("mediaFail");
-      render();
+    if (token !== loadToken) return;
+    const badIds = error?.badIds || packet.ids || [];
+    for (const id of badIds) blockedIds.add(id);
+    if (state.phase === "prepare") {
+      if (owner()) {
+        await retryClue(badIds);
+      } else {
+        room?.send({
+          type: "fail",
+          n: state.number,
+          attempt: packet.attempt ?? 0,
+          badIds,
+        });
+      }
+      return;
     }
+    mediaFailed = true;
+    message("mediaFail");
+    render();
   }
 }
+
 function readySeat(id) {
   ready.add(id);
   if ((!room || ready.size === config.players) && game.open()) {
@@ -385,7 +524,6 @@ function seatHeard(id) {
   }
 }
 function audible() {
-  if (audioPlaying) return;
   audioPlaying = true;
   mediaFailed = false;
   message("");
@@ -393,6 +531,7 @@ function audible() {
   else room.send({ type: "heard", n: state.number });
   render();
 }
+
 async function play() {
   if (state?.phase !== "listen" || document.hidden) return;
   const token = loadToken;
@@ -401,16 +540,31 @@ async function play() {
     if (token === loadToken && state?.phase === "listen") audible();
   } catch {
     if (token === loadToken && state?.phase === "listen") {
+      audioPlaying = false;
       message("mediaFail");
       render();
     }
   }
 }
+
 function receive(id, msg) {
   if (!room) return;
   if (room.host) {
     if (!state || msg.n !== state.number) return;
-    if (msg.type === "ready" && state.phase === "prepare") readySeat(id);
+    if (
+      msg.type === "ready" &&
+      state.phase === "prepare" &&
+      (msg.attempt ?? 0) === clueAttempt
+    ) {
+      readySeat(id);
+    }
+    if (
+      msg.type === "fail" &&
+      state.phase === "prepare" &&
+      (msg.attempt ?? 0) === clueAttempt
+    ) {
+      retryClue(Array.isArray(msg.badIds) ? msg.badIds : []);
+    }
     if (msg.type === "heard" && state.phase === "listen") seatHeard(id);
     if (msg.type === "buzz" && armed && heard.has(id)) claim(id, msg.n);
     if (msg.type === "answer" && Array.isArray(msg.ids) && msg.ids.length <= 3)
@@ -426,6 +580,7 @@ function receive(id, msg) {
     render();
   }
 }
+
 function claim(id, n) {
   if (game.buzz(id, n)) broadcast();
 }
@@ -442,11 +597,14 @@ function sendAnswer(ids) {
   if (owner()) submit(state.owner, ids, state.number);
   else room.send({ type: "answer", n: state.number, ids });
 }
-function answerCount() { return state?.section === "trio" ? 3 : 1; }
+function answerCount() {
+  return state?.section === "trio" ? 3 : 1;
+}
 function addSong(s) {
   if (!myTurn() || !s) return;
   if (answerCount() === 1) selected = [];
-  if (selected.some(v => v.id === s.id) || selected.length >= answerCount()) return;
+  if (selected.some((v) => v.id === s.id) || selected.length >= answerCount())
+    return;
   selected.push(s);
   $("query").value = "";
   answerUI();
@@ -474,7 +632,8 @@ function answerUI() {
   $("suggest").replaceChildren(...hits.slice(0, 7).map(suggest));
   if (related.length)
     $("suggest").append(make("small", t("related")), ...related.map(suggest));
-  $("submit").disabled = selected.length + (q.trim() ? 1 : 0) !== answerCount();
+  $("submit").disabled =
+    selected.length + (q.trim() ? 1 : 0) !== answerCount();
 }
 $("query").oninput = () => {
   if (answerCount() === 1) selected = [];
@@ -487,6 +646,7 @@ $("answer").onsubmit = (e) => {
   if (q) ids.push(matches(q, library, true)[0]?.id ?? "?");
   if (ids.length === answerCount()) sendAnswer(ids);
 };
+
 function speech(direct) {
   if (!myTurn()) return;
   stopMic();
@@ -500,9 +660,10 @@ function speech(direct) {
   rec.interimResults = false;
   rec.maxAlternatives = 5;
   const number = state.number,
-    player = state.owner;
+    playerSeat = state.owner;
   rec.onresult = (e) => {
-    if (!myTurn() || state.number !== number || state.owner !== player) return;
+    if (!myTurn() || state.number !== number || state.owner !== playerSeat)
+      return;
     const alternatives = Array.from(e.results[0], (r) => r.transcript.trim());
     if (!direct) {
       $("query").value = alternatives[0];
@@ -510,7 +671,9 @@ function speech(direct) {
       message("");
       return;
     }
-    const found = alternatives.map((text) => matches(text, library, true)[0]).find(Boolean);
+    const found = alternatives
+      .map((text) => matches(text, library, true)[0])
+      .find(Boolean);
     if (!found) {
       $("query").value = alternatives[0];
       selected = [];
@@ -520,7 +683,8 @@ function speech(direct) {
     }
     message("");
     addSong(found);
-    if (selected.length === answerCount()) sendAnswer(selected.map(s => s.id));
+    if (selected.length === answerCount())
+      sendAnswer(selected.map((s) => s.id));
   };
   rec.onerror = () => message("micFail");
   rec.onend = () => {
@@ -536,6 +700,53 @@ function speech(direct) {
 }
 $("dictate").onclick = () => speech(false);
 $("speak").onclick = () => speech(true);
+
+function attachRevealThumb(img, song) {
+  const queue = [];
+  const localCover =
+    "./covers/" + encodeURIComponent(song.title.normalize("NFC")) + ".webp";
+  if (localSources.has(song.id)) queue.push(localCover);
+  if (song.video) {
+    queue.push("https://i.ytimg.com/vi/" + song.video + "/mqdefault.jpg");
+  }
+  let itunesTried = false;
+  let localFallbackTried = localSources.has(song.id);
+
+  async function tryNext() {
+    if (queue.length) {
+      img.src = queue.shift();
+      return;
+    }
+    if (!itunesTried) {
+      itunesTried = true;
+      try {
+        const meta = await getItunesMeta(song);
+        if (meta?.artworkUrl) {
+          img.src = meta.artworkUrl;
+          return;
+        }
+      } catch {}
+    }
+    if (!localFallbackTried) {
+      localFallbackTried = true;
+      img.src = localCover;
+      return;
+    }
+    img.remove();
+  }
+
+  img.onload = () => {
+    // 排除 YouTube 已移除影片時回傳嘅 120x90 灰色預設圖
+    if (img.src.includes("ytimg.com") && img.naturalWidth <= 120) {
+      tryNext();
+      return;
+    }
+    img.hidden = false;
+  };
+  img.onerror = () => tryNext();
+  tryNext();
+}
+
 function render() {
   if (!state) return;
   const { players, phase, number, last } = state,
@@ -613,13 +824,23 @@ function render() {
       b.disabled = !armed || !p.lives || state.attempted.includes(i);
       act.append(b);
     });
-    act.append(button(t(audioPlaying ? "replay" : "play"), play));
+    act.append(
+      button(t(armed || audioPlaying ? "replay" : "play"), () => {
+        player.unlock();
+        play();
+      }),
+    );
     if (room && audioPlaying && !armed) result.textContent = t("wait");
     if (last && !last.right)
       result.textContent = "P" + (last.player + 1) + " −1";
   }
   if (mediaFailed && media && ["prepare", "listen"].includes(phase))
-    act.append(button(t("play"), () => prepare(media)));
+    act.append(
+      button(t("play"), () => {
+        player.unlock();
+        prepare(media);
+      }),
+    );
   if (["listen", "prepare"].includes(phase) && owner())
     act.append(
       button(
@@ -636,41 +857,51 @@ function render() {
         make("b", "P" + (last.player + 1) + (last.right ? " +1" : " −1")),
       );
     for (const id of state.answer) {
-      const song = library.find((v) => v.id === id);
+      const song =
+        songById.get(id) || rawLibrary.find((v) => v.id === id);
       if (!song) continue;
-      const title = make("div", song.title);
-      result.append(title);
+      const card = make("div", undefined, "reveal-card");
       const cover = new Image();
-      cover.alt = "";
+      cover.className = "reveal-thumb";
+      cover.alt = song.title;
       cover.hidden = true;
-      cover.style.cssText = "max-width:100%;width:8rem;height:auto;margin:0.4rem auto";
-      cover.onload = () => { cover.hidden = false; cover.style.display = "block"; };
-      cover.onerror = () => cover.remove();
-      title.prepend(cover);
-      cover.src = "./covers/" + encodeURIComponent(song.title.normalize("NFC")) + ".webp";
-      const a = make("a", "YouTube Music ↗");
-      a.href = song.video ? "https://music.youtube.com/watch?v=" + song.video
-        : "https://music.youtube.com/search?q=" + encodeURIComponent("AKB48 " + song.title);
-      a.target = "_blank";
-      a.rel = "noopener";
-      result.append(a);
+      card.append(cover);
+      attachRevealThumb(cover, song);
+
+      card.append(make("strong", song.title, "reveal-title"));
+
+      const links = make("div", undefined, "reveal-links");
+      const ytLink = make("a", "YouTube Music ↗");
+      ytLink.href = song.video
+        ? "https://music.youtube.com/watch?v=" + song.video
+        : "https://music.youtube.com/search?q=" +
+          encodeURIComponent("AKB48 " + song.title);
+      ytLink.target = "_blank";
+      ytLink.rel = "noopener noreferrer";
+      links.append(ytLink);
+
       if (song.apple) {
-        const link = make("a", "Apple Music ↗");
-        link.href = "https://music.apple.com/jp/song/" + song.apple;
-        link.target = "_blank";
-        link.rel = "noopener";
-        result.append(link);
-        result.append(
+        const appleLink = make("a", "Apple Music ↗");
+        appleLink.href = "https://music.apple.com/jp/song/" + song.apple;
+        appleLink.target = "_blank";
+        appleLink.rel = "noopener noreferrer";
+        links.append(appleLink);
+
+        card.append(
+          links,
           button(t("previewApple"), () => {
-            result.querySelector(".apple-preview")?.remove();
+            card.querySelector(".apple-preview")?.remove();
             const frame = make("iframe", undefined, "apple-preview");
             frame.src = "https://embed.music.apple.com/jp/song/" + song.apple;
             frame.title = "Apple Music · " + song.title;
             frame.allow = "autoplay *; encrypted-media *; fullscreen *";
-            link.after(frame);
+            card.append(frame);
           }),
         );
+      } else {
+        card.append(links);
       }
+      result.append(card);
     }
     if (owner()) act.append(button(t("next"), nextRound, "primary"));
   }
@@ -694,7 +925,7 @@ function render() {
       result.append(
         make(
           "div",
-          rank + " · P" + (p.id + 1) + "　" + p.points + " pt",
+          rank + " · P" + (p.id + 1) + " " + p.points + " pt",
           "ranking",
         ),
       );
@@ -702,6 +933,7 @@ function render() {
     act.append(button(t("again"), () => leave(), "primary"));
   }
 }
+
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
     stopSound();
@@ -719,10 +951,3 @@ if (/^[A-Z2-9]{6}$/.test(invite || "")) {
   $("code").value = invite;
   joinForm();
 }
-
-setInterval(async () => {
-  if (screen !== "setup" || document.hidden) return;
-  await refreshSources();
-  $("availability").textContent = sourceIndex.size ? "" : t("noAudio");
-  $("start").disabled = $("host").disabled = !sourceIndex.size;
-}, 2000);
