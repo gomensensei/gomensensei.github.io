@@ -4,7 +4,9 @@ export const CATEGORIES = [
   "kickoff2027",
   "reiwa",
   "top100",
-  "singles",
+  "singlesA",
+  "singlesB",
+  "singlesAll",
   "albums",
   "all",
 ];
@@ -12,7 +14,6 @@ export const CATEGORIES = [
 export const KICKOFF_2027_URL =
   "https://music.youtube.com/playlist?list=PLDypL2bF1DMQ";
 
-// 2027年2月20日「AKB48 KICK OFF PARTY 2027 in YOYOGI」官方公開候補曲（1–194號已發行曲目）
 const KICKOFF_2027_TITLES = [
   "Dear my teacher",
   "スカート、ひらり",
@@ -211,7 +212,6 @@ const KICKOFF_2027_TITLES = [
   "会いたかった 2026",
 ];
 
-// YouTube 官方觀看次數與串流播放量最高代表作排序（取題庫內頭 100 首可播放曲目）
 const TOP_100_RANKED = [
   "恋するフォーチュンクッキー",
   "ヘビーローテーション",
@@ -320,7 +320,7 @@ const TOP_100_RANKED = [
   "君の背中",
 ];
 
-// 歷代單曲表題曲及數位單曲（確保同時收錄於精選輯的單曲亦歸入「所有單曲」）
+// 歷代單曲 A 面（表題曲、雙 A 面及官方配信單曲）
 const SINGLE_MAIN_TITLES = [
   "桜の花びらたち",
   "スカート、ひらり",
@@ -398,7 +398,6 @@ const SINGLE_MAIN_TITLES = [
   "離れていても",
 ];
 
-// 2019年5月令和改元後（56th單曲《サステナブル》起）或未標註年份之令和曲目
 const REIWA_EXTRA_TITLES = [
   "サステナブル",
   "好きだ 好きだ 好きだ",
@@ -414,31 +413,73 @@ const REIWA_EXTRA_TITLES = [
   "セシル",
 ];
 
-// 原創專輯《0と1の間》等未帶 Apple ID 之 YouTube 專屬收錄曲
-const ALBUM_EXTRA_TITLES = [
+// 僅出現於原創專輯而無獨立 Apple ID 之 YouTube 曲目（避免誤歸入單曲 B 面）
+const ALBUM_ONLY_YT_TITLES = [
   "クリスマスイブに泣かないように",
   "始まりの雪",
   "ロザリオ",
-  "Choose me!",
+  "あの日の自分",
+  "Get you!",
+  "誕生日TANGO",
+  "コイントス",
+  "ひび割れた鏡",
+  "過ち",
+  "青くさいロック",
+  "ランナーズハイ",
+  "だから君が好きなのか",
+  "バケット",
+  "誰が私を泣かせた?",
+  "すべては途中経過",
+  "彼女",
+  "ダウンタウンホテル100号室",
+  "純情ソーダ水",
+  "愛と悲しみの時差",
+  "Birth",
+  "7回目の「レミゼ」",
+  "ここがロドスだ、ここで跳べ!",
+  "僕たちのイデオロギー",
+  "切ないリプライ",
+  "パナマ運河",
+  "赤いピンヒールとプロフェッサー",
+  "よわむしけむし",
+  "All of you",
+  "友達でいられるなら",
+  "生き続ける",
+  "散ればいいのに…",
+  "ボーイハントの方法 教えます",
+  "10クローネとパン",
+  "さくらんぼと孤独",
+  "やさしさの地図",
+  "風の行方",
+  "わがままコレクション",
+  "人魚のバカンス",
+  "君と僕の関係",
+  "イイカゲンのススメ",
+  "ここにいたこと",
+  "ぽんこつブルース",
+  "やさしくありたい",
+  "トイプードルと君の物語",
+  "あの頃、好きだった人",
+  "LOVE ASH",
 ];
 
 const ALBUM_APPLE_RANGES = [
-  [292706927, 292706927], // 109 (Team A)
-  [365242896, 365242934], // 神曲たち
-  [557508600, 557508693], // 1830m
-  [586836392, 586948702], // Team A/K/B/ひまわり組 劇場公演アルバム
-  [592654345, 592654377], // Team 4 1st Stage 僕の太陽
-  [793025507, 793576450], // 次の足跡
-  [955709951, 956101004], // ここがロドスだ、ここで跳べ!
-  [1057080429, 1057113990], // 0と1の間
-  [1194428395, 1194927072], // サムネイル
-  [1333450458, 1333900210], // 僕たちは、あの日の夜明けを知っている
-  [1529845182, 1529845197], // ここにいたこと
-  [1536115312, 1536124047], // SET LIST 完全盤 / ただいま恋愛中 / ひまわり組
-  [1785084007, 1785084294], // なんてったってAKB48
-  [1856281427, 1856281721], // 18th Stage ここからだ
-  [6823147670, 6823148256], // 誇りの丘
-  [6836652452, 6836652621], // Team A 7th Stage M.T.に捧ぐ
+  [292706927, 292706927],
+  [365242896, 365242934],
+  [557508600, 557508693],
+  [586836392, 586948702],
+  [592654345, 592654377],
+  [793025507, 793576450],
+  [955709951, 956101004],
+  [1057080429, 1057113990],
+  [1194428395, 1194927072],
+  [1333450458, 1333900210],
+  [1529845182, 1529845197],
+  [1536115312, 1536124047],
+  [1785084007, 1785084294],
+  [1856281427, 1856281721],
+  [6823147670, 6823148256],
+  [6836652452, 6836652621],
 ];
 
 const TEAM_SURPRISE_RANGES = [
@@ -458,7 +499,7 @@ const toKeySet = (arr) =>
 const kickoffSet = toKeySet(KICKOFF_2027_TITLES);
 const singleMainSet = toKeySet(SINGLE_MAIN_TITLES);
 const reiwaExtraSet = toKeySet(REIWA_EXTRA_TITLES);
-const albumExtraSet = toKeySet(ALBUM_EXTRA_TITLES);
+const albumOnlyYtSet = toKeySet(ALBUM_ONLY_YT_TITLES);
 const top100RankMap = new Map(
   TOP_100_RANKED.map((t, idx) => [normalize(cleanSongTitle(t)), idx]),
 );
@@ -469,23 +510,31 @@ function songKey(song) {
 
 function isAlbumSong(song) {
   const key = songKey(song);
-  if (albumExtraSet.has(key)) return true;
+  if (albumOnlyYtSet.has(key)) return true;
   const apples = (song.apples || [song.apple])
     .map((a) => Number(a))
     .filter(Boolean);
   return apples.some((n) => inRanges(n, ALBUM_APPLE_RANGES));
 }
 
-function isSingleSong(song) {
+export function isSingleASide(song) {
   const key = songKey(song);
   if (singleMainSet.has(key)) return true;
   if (key.startsWith(normalize("鈴懸の木の道で"))) return true;
+  return song.release === "single-a";
+}
+
+export function isSingleSong(song) {
+  if (isSingleASide(song)) return true;
+  if (song.release === "single-b" || song.release === "single") return true;
+
+  const key = songKey(song);
+  if (albumOnlyYtSet.has(key)) return false;
 
   const apples = (song.apples || [song.apple])
     .map((a) => Number(a))
     .filter(Boolean);
 
-  // 擁有非專輯、非 Team Surprise 編號的曲目即屬單曲（表題＋c/w）
   if (
     apples.some(
       (n) =>
@@ -495,11 +544,14 @@ function isSingleSong(song) {
     return true;
   }
 
-  // 純 YouTube 條目（2016–2020 單曲劇場盤／c/w 曲）且不屬於專輯曲目
   if (!apples.length && song.video && !isAlbumSong(song)) {
     return true;
   }
   return false;
+}
+
+export function isSingleBSide(song) {
+  return !isSingleASide(song) && isSingleSong(song);
 }
 
 function isReiwaSong(song) {
@@ -536,6 +588,11 @@ export function filterByCategory(category, songs) {
           return ra - rb;
         })
         .slice(0, 100);
+    case "singlesA":
+      return songs.filter(isSingleASide);
+    case "singlesB":
+      return songs.filter(isSingleBSide);
+    case "singlesAll":
     case "singles":
       return songs.filter(isSingleSong);
     case "albums":

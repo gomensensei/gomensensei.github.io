@@ -13,6 +13,9 @@ import { createGame, sections } from "./engine.mjs";
 import { createCluePlayer, getItunesMeta } from "./sound.mjs";
 import { languages, locale, translate } from "./i18n.mjs";
 import { connectRoom, makeCode } from "./room.mjs";
+import { sfx, bindGlobalTapFeedback, startFireworks } from "./fx.mjs";
+
+bindGlobalTapFeedback();
 
 const $ = (id) => document.getElementById(id);
 const songById = new Map(library.map((s) => [s.id, s]));
@@ -43,6 +46,7 @@ let roomMetaInfo = null;
 const config = {
   mode: "classic",
   category: "all",
+  answerMode: "input",
   players: 2,
   counts: { intro: 5, outro: 5, trio: 5 },
 };
@@ -94,15 +98,22 @@ await refreshSources();
 let lang,
   screen = "setup",
   notice = "",
+  micNoticeKey = "",
+  micLiveText = "",
+  activeMicMode = null,
   room,
   roomAbort,
   connected = [],
   game,
   state,
   media,
-  mediaFailed = false;
+  mediaFailed = false,
+  stopFireworksFn = null,
+  flashTimer = null;
 let selected = [],
+  choiceSelections = {},
   recognition,
+  silenceTimer = null,
   loadToken = 0,
   clueAttempt = 0,
   audioPlaying = false,
@@ -124,7 +135,6 @@ function readLang() {
   try {
     return (
       localStorage.getItem("tool48_lang") ||
-      localStorage.setItem === undefined ||
       localStorage.getItem("gomensensei_fantools_lang")
     );
   } catch {
@@ -154,6 +164,37 @@ function message(key) {
   notice = key;
   $("notice").textContent = key ? t(key) : "";
 }
+function renderMicStatus() {
+  const el = $("micStatus");
+  if (!el) return;
+  const text = micLiveText || (micNoticeKey ? t(micNoticeKey) : "");
+  el.hidden = !text;
+  el.textContent = text;
+  $("dictate")?.classList.toggle("mic-active", activeMicMode === "dictate");
+  $("speak")?.classList.toggle("mic-active", activeMicMode === "speak");
+}
+function setMicStatus(key = "", live = "") {
+  micNoticeKey = key;
+  micLiveText = live;
+  renderMicStatus();
+}
+function stopCelebration() {
+  if (stopFireworksFn) {
+    stopFireworksFn();
+    stopFireworksFn = null;
+  }
+}
+function triggerMatchFlash(cls) {
+  const el = $("match");
+  if (!el) return;
+  el.classList.remove("flash-right", "flash-wrong");
+  void el.offsetWidth;
+  el.classList.add(cls);
+  clearTimeout(flashTimer);
+  flashTimer = setTimeout(() => {
+    el.classList.remove("flash-right", "flash-wrong");
+  }, 650);
+}
 function updateBodyMode() {
   document.body.classList.toggle(
     "tabletop-active",
@@ -163,6 +204,7 @@ function updateBodyMode() {
 function show(s) {
   screen = s;
   for (const id of ["setup", "lobby", "match"]) $(id).hidden = id !== s;
+  if (s !== "match") stopCelebration();
   updateBodyMode();
   window.scrollTo(0, 0);
 }
@@ -183,6 +225,15 @@ function aliveSeats() {
   return state.players
     .map((_, i) => i)
     .filter((i) => state.mode !== "survival" || state.players[i].lives > 0);
+}
+function canOthersAnswer() {
+  if (!state) return false;
+  return aliveSeats().some(
+    (seat) => seat !== state.owner && !state.attempted.includes(seat),
+  );
+}
+function releaseButtonLabel() {
+  return t(canOthersAnswer() ? "yield" : "giveUp");
 }
 function getSolvedIds() {
   return new Set((state?.solved || []).map((x) => x.id));
@@ -216,7 +267,7 @@ function pools(cat = config.category) {
     (s) => !blockedIds.has(s.id),
   );
   const ytIds = subset
-    .filter((s) => localSources.has(s.id) || s.video)
+    .filter((s) => localSources.has(s.id) || s.video || s.apple)
     .map((s) => s.id);
   const trioIds = subset
     .filter(
@@ -229,6 +280,11 @@ function pools(cat = config.category) {
     )
     .map((s) => s.id);
   return { intro: ytIds, outro: ytIds, trio: trioIds };
+}
+
+function choicePoolFor(cat = config.category) {
+  const subset = filterByCategory(cat, library);
+  return (subset.length >= 8 ? subset : library).map((s) => s.id);
 }
 
 function playableCount(cat = config.category) {
@@ -247,7 +303,10 @@ function valid() {
     return false;
   }
   try {
-    createGame(config, pools());
+    createGame(
+      { ...config, choicePool: choicePoolFor(config.category) },
+      pools(),
+    );
     return true;
   } catch {
     message("pool");
@@ -296,8 +355,25 @@ function setup() {
     }),
   );
 
+  $("answerModes").replaceChildren(
+    ...[
+      ["input", "⌨", "modeInput"],
+      ["choice", "④", "modeChoice"],
+    ].map(([val, icon, labelKey]) => {
+      const b = button("", () => {
+        config.answerMode = val;
+        setup();
+      });
+      b.setAttribute("aria-pressed", config.answerMode === val);
+      b.append(make("i", icon), make("span", t(labelKey)));
+      return b;
+    }),
+  );
+
   $("categories").replaceChildren(
     ...CATEGORIES.map((cat) => {
+      const wide =
+        cat === "kickoff2027" || cat === "singlesAll" || cat === "all";
       const b = button(
         "",
         () => {
@@ -305,7 +381,7 @@ function setup() {
           message("");
           setup();
         },
-        cat === "kickoff2027" || cat === "all" ? "cat-wide" : "",
+        wide ? "cat-wide" : "",
       );
       b.setAttribute("aria-pressed", config.category === cat);
       b.append(make("span", t("cat_" + cat)));
@@ -374,6 +450,7 @@ function translatePage() {
   if (screen === "lobby") lobbyInfo();
   if (state) render();
   message(notice);
+  renderMicStatus();
 }
 for (const [key, name] of Object.entries(languages))
   $("lang").add(new Option(name, key));
@@ -389,12 +466,19 @@ $("lang").onchange = () => {
   translatePage();
 };
 
-function stopMic() {
+function stopMic(clearNotice = true) {
+  clearTimeout(silenceTimer);
+  silenceTimer = null;
+  activeMicMode = null;
   if (recognition) {
     recognition.onend = recognition.onerror = recognition.onresult = null;
-    recognition.abort();
+    try {
+      recognition.abort();
+    } catch {}
     recognition = null;
   }
+  if (clearNotice) setMicStatus("", "");
+  else renderMicStatus();
 }
 function stopSound() {
   player.pause();
@@ -409,7 +493,8 @@ function resetMedia() {
   mediaFailed = false;
 }
 function leave(reason = "") {
-  stopMic();
+  stopCelebration();
+  stopMic(true);
   resetMedia();
   roomAbort?.abort();
   room?.close();
@@ -420,6 +505,7 @@ function leave(reason = "") {
   state = null;
   connected = [];
   selected = [];
+  choiceSelections = {};
   show("setup");
   setup();
   message(reason);
@@ -438,6 +524,7 @@ function broadcastLobby() {
     names: roomNames,
     mode: config.mode,
     category: config.category,
+    answerMode: config.answerMode,
     limit: config.players,
   };
   roomMetaInfo = payload;
@@ -449,14 +536,21 @@ function lobbyInfo() {
   if (!room) return;
   $("roomCode").textContent = room.code || "";
 
-  const activeMode = room.host ? config.mode : roomMetaInfo?.mode || config.mode;
+  const activeMode = room.host
+    ? config.mode
+    : roomMetaInfo?.mode || config.mode;
   const activeCat = room.host
     ? config.category
     : roomMetaInfo?.category || config.category;
+  const activeAns = room.host
+    ? config.answerMode
+    : roomMetaInfo?.answerMode || config.answerMode;
   const limit = room.host ? config.players : roomMetaInfo?.limit || "";
 
   $("roomMeta").textContent =
     t(activeMode) +
+    " · " +
+    t(activeAns === "choice" ? "modeChoice" : "modeInput") +
     " · " +
     t("cat_" + activeCat) +
     " · " +
@@ -478,8 +572,7 @@ function lobbyInfo() {
       const badge = make("b", "P" + (seatId + 1));
       badge.dataset.seat = seatId;
       const nm = cleanName(roomNames[seatId], seatId);
-      const text =
-        nm + (seatId === room.seat ? " (" + t("you") + ")" : "");
+      const text = nm + (seatId === room.seat ? " (" + t("you") + ")" : "");
       row.append(badge, make("span", text));
       return row;
     }),
@@ -512,6 +605,7 @@ $("lobbyName").oninput = () => {
 
 async function roomOpen(host, code) {
   player.unlock();
+  sfx.unlock();
   if (host && !valid()) return;
   show("lobby");
   $("joinForm").hidden = true;
@@ -523,6 +617,7 @@ async function roomOpen(host, code) {
     ? {
         mode: config.mode,
         category: config.category,
+        answerMode: config.answerMode,
         limit: config.players,
       }
     : null;
@@ -605,34 +700,74 @@ function broadcast() {
   if (room?.host) room.broadcast({ type: "state", state: game.state });
   applyState(structuredClone(game.state));
 }
+
 function applyState(s) {
-  const changed = state?.number !== s.number,
-    phase = state?.phase;
+  const prevNumber = state?.number;
+  const prevPhase = state?.phase;
+  const prevLastSig = state?.last
+    ? prevNumber + ":" + (state.attempted?.length ?? 0)
+    : "";
+  const changed = prevNumber !== s.number;
+
   if (changed) {
     resetMedia();
     selected = [];
+    choiceSelections = {};
     answerFlipped = false;
     $("query").value = "";
   }
-  if (changed || phase !== s.phase) {
-    stopMic();
+  if (changed || prevPhase !== s.phase) {
+    stopMic(true);
     message("");
   }
   if (s.phase !== "listen" && s.phase !== "prepare") stopSound();
-  if (s.phase === "answer" && phase !== "answer") {
+  if (s.phase === "answer" && prevPhase !== "answer") {
     selected = [];
+    choiceSelections = {};
     answerFlipped = false;
     $("query").value = "";
   }
+
   state = s;
   if (screen !== "match") show("match");
   else updateBodyMode();
+
+  // 同步觸發搶答、答對、答錯、完場勝利音效及煙花
+  const nextLastSig = s.last
+    ? s.number + ":" + (s.attempted?.length ?? 0)
+    : "";
+  if (prevPhase === "listen" && s.phase === "answer") {
+    sfx.buzz();
+  } else if (s.last && nextLastSig !== prevLastSig) {
+    if (s.last.right) {
+      sfx.right();
+      triggerMatchFlash("flash-right");
+    } else if (s.last.hits > 0) {
+      sfx.partial();
+      triggerMatchFlash("flash-right");
+    } else {
+      sfx.wrong();
+      triggerMatchFlash("flash-wrong");
+    }
+  }
+
+  if (s.phase === "end") {
+    if (prevPhase !== "end") {
+      sfx.win();
+      stopCelebration();
+      stopFireworksFn = startFireworks($("fireworks"));
+    }
+  } else {
+    stopCelebration();
+  }
+
   render();
-  if (phase === "answer" && s.phase === "listen" && media) play();
+  if (prevPhase === "answer" && s.phase === "listen" && media) play();
 }
 
 async function start() {
   player.unlock();
+  sfx.unlock();
   if (!valid() || (room && (!room.host || connected.length !== config.players)))
     return;
   const names = room
@@ -643,7 +778,14 @@ async function start() {
         cleanName(localNames[i], i),
       );
   seatAngles = defaultAnglesFor(config.players);
-  game = createGame({ ...config, names }, pools());
+  game = createGame(
+    {
+      ...config,
+      names,
+      choicePool: choicePoolFor(config.category),
+    },
+    pools(),
+  );
   nextRound();
 }
 $("start").onclick = start;
@@ -682,6 +824,7 @@ async function retryClue(badIds = []) {
 
 async function nextRound() {
   player.unlock();
+  sfx.unlock();
   if (!game?.next()) return;
   clueAttempt = 0;
   ready = new Set();
@@ -862,6 +1005,14 @@ function buzz(id) {
   if (owner()) claim(id, state.number);
   else room.send({ type: "buzz", n: state.number });
 }
+function releaseOrGiveUp() {
+  if (!state || state.phase !== "answer") return;
+  if (owner()) {
+    if (game.yieldTurn(state.owner, state.number)) broadcast();
+  } else {
+    room.send({ type: "yield", n: state.number });
+  }
+}
 function toggleSkip(seat) {
   if (!state || !["listen", "prepare"].includes(state.phase)) return;
   if (owner()) {
@@ -875,7 +1026,14 @@ function skipLabelFor(seat) {
   const votes = state?.skipVotes || [];
   const voted = votes.includes(seat);
   if (req.length <= 1) return t("skip");
-  return t(voted ? "skipVoted" : "skip") + " (" + votes.length + "/" + req.length + ")";
+  return (
+    t(voted ? "skipVoted" : "skip") +
+    " (" +
+    votes.length +
+    "/" +
+    req.length +
+    ")"
+  );
 }
 
 function submit(id, ids, n) {
@@ -917,9 +1075,69 @@ function buildSolvedNodes(solvedList) {
   return nodes;
 }
 
+function renderChoicesUI() {
+  const wrap = $("choiceArea");
+  wrap.replaceChildren();
+  const groups = state?.choiceGroups || [];
+  const wrongSet = new Set(state?.wrongChoices || []);
+  const isTrio = state?.section === "trio";
+
+  const selectedValues = new Set(Object.values(choiceSelections));
+
+  for (const group of groups) {
+    const card = make("div", undefined, "choice-group");
+    if (isTrio) {
+      card.append(make("div", t("songSlot", group.slot), "choice-slot-title"));
+    }
+    const grid = make("div", undefined, "choice-grid");
+    group.options.forEach((optId, idx) => {
+      const song =
+        songById.get(optId) || rawLibrary.find((v) => v.id === optId);
+      const label = song ? song.title : optId;
+      const eliminated = wrongSet.has(optId);
+      const pickedHere = choiceSelections[group.slot] === optId;
+      const pickedElsewhere = !pickedHere && selectedValues.has(optId);
+
+      const btn = button(
+        "",
+        () => {
+          if (!myTurn() || eliminated) return;
+          if (!isTrio) {
+            sendAnswer([optId]);
+            return;
+          }
+          if (choiceSelections[group.slot] === optId) {
+            delete choiceSelections[group.slot];
+          } else {
+            for (const k of Object.keys(choiceSelections)) {
+              if (choiceSelections[k] === optId) delete choiceSelections[k];
+            }
+            choiceSelections[group.slot] = optId;
+          }
+          answerUI();
+        },
+        "choice-btn" +
+          (pickedHere ? " selected" : "") +
+          (eliminated ? " eliminated" : ""),
+      );
+      btn.disabled = eliminated || pickedElsewhere;
+      btn.setAttribute("aria-pressed", pickedHere ? "true" : "false");
+      btn.append(
+        make("b", eliminated ? "✗" : ["A", "B", "C", "D"][idx] || "•"),
+        make("span", label),
+      );
+      grid.append(btn);
+    });
+    card.append(grid);
+    wrap.append(card);
+  }
+}
+
 function answerUI() {
   const solvedIds = getSolvedIds();
   const max = maxAnswerCount();
+  const isChoice = state?.answerMode === "choice";
+  const isTrio = state?.section === "trio";
 
   const ansSolved = $("answerSolved");
   const solvedNodes = buildSolvedNodes(state?.solved);
@@ -927,13 +1145,25 @@ function answerUI() {
   ansSolved.replaceChildren(...solvedNodes);
 
   const hintEl = $("trioHint");
-  if (state?.section === "trio") {
+  if (isTrio) {
     hintEl.hidden = false;
     hintEl.textContent = t("trioHint", max);
   } else {
     hintEl.hidden = true;
   }
 
+  $("choiceArea").hidden = !isChoice;
+  $("inputArea").hidden = isChoice;
+
+  if (isChoice) {
+    renderChoicesUI();
+    $("submit").hidden = !isTrio;
+    const chosenCount = Object.keys(choiceSelections).length;
+    $("submit").disabled = chosenCount < 1 || chosenCount > max;
+    return;
+  }
+
+  $("submit").hidden = false;
   $("chips").replaceChildren(
     ...selected.map((s) =>
       button(
@@ -961,10 +1191,9 @@ function answerUI() {
     $("suggest").append(make("small", t("related")), ...related.map(suggest));
 
   const totalCount = selected.length + (q.trim() ? 1 : 0);
-  $("submit").disabled =
-    state?.section === "trio"
-      ? totalCount < 1 || totalCount > max
-      : totalCount !== 1;
+  $("submit").disabled = isTrio
+    ? totalCount < 1 || totalCount > max
+    : totalCount !== 1;
 }
 
 $("query").oninput = () => {
@@ -973,9 +1202,14 @@ $("query").oninput = () => {
 };
 $("answer").onsubmit = (e) => {
   e.preventDefault();
+  const max = maxAnswerCount();
+  if (state?.answerMode === "choice") {
+    const ids = Object.values(choiceSelections).filter(Boolean);
+    if (ids.length >= 1 && ids.length <= max) sendAnswer(ids);
+    return;
+  }
   const solvedIds = getSolvedIds();
   const available = library.filter((s) => !solvedIds.has(s.id));
-  const max = maxAnswerCount();
   const ids = selected.map((s) => s.id),
     q = $("query").value.trim();
   if (q && ids.length < max) {
@@ -988,57 +1222,189 @@ $("answer").onsubmit = (e) => {
   if (ok) sendAnswer(ids);
 };
 
-function speech(direct) {
-  if (!myTurn()) return;
-  stopMic();
-  const ASR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!ASR) {
-    message("micFail");
+async function speech(direct) {
+  if (!myTurn() || state?.answerMode === "choice") return;
+
+  const targetMode = direct ? "speak" : "dictate";
+  // iPhone / 行動裝置支援「講完再撳一下即刻完成辨識」
+  if (recognition && activeMicMode === targetMode) {
+    clearTimeout(silenceTimer);
+    try {
+      recognition.stop();
+    } catch {
+      stopMic(true);
+    }
     return;
   }
+
+  stopMic(false);
+  const ASR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!ASR) {
+    setMicStatus("micUnsupported", "");
+    return;
+  }
+
+  stopSound();
+  await sfx.suspend();
+
   const rec = (recognition = new ASR());
-  rec.lang = $("voiceLang").value;
-  rec.interimResults = false;
+  activeMicMode = targetMode;
+  rec.lang = $("voiceLang").value || "ja-JP";
+  rec.continuous = false;
+  rec.interimResults = true;
   rec.maxAlternatives = 5;
-  const number = state.number,
-    playerSeat = state.owner;
-  rec.onresult = (e) => {
-    if (!myTurn() || state.number !== number || state.owner !== playerSeat)
+
+  const roundNum = state.number;
+  const playerSeat = state.owner;
+  let latestText = "";
+  let latestAlts = [];
+  let finalized = false;
+
+  function applyTranscript(alts, primaryText) {
+    if (finalized) return;
+    finalized = true;
+    clearTimeout(silenceTimer);
+    if (!myTurn() || state.number !== roundNum || state.owner !== playerSeat)
       return;
+
+    const cleanPrimary = String(primaryText || "").trim();
+    const candidates = [
+      ...new Set(
+        [...alts, cleanPrimary].map((s) => String(s || "").trim()).filter(Boolean),
+      ),
+    ];
+    if (!candidates.length) {
+      setMicStatus("micFail", "");
+      return;
+    }
+
     const solvedIds = getSolvedIds();
     const available = library.filter((s) => !solvedIds.has(s.id));
-    const alternatives = Array.from(e.results[0], (r) => r.transcript.trim());
+
     if (!direct) {
-      $("query").value = alternatives[0];
-      $("query").dispatchEvent(new Event("input"));
-      message("");
-      return;
-    }
-    const found = alternatives
-      .map((text) => matches(text, available, true)[0])
-      .find(Boolean);
-    if (!found) {
-      $("query").value = alternatives[0];
+      $("query").value = candidates[0];
       if (maxAnswerCount() === 1) selected = [];
       answerUI();
-      message("micFail");
+      setMicStatus("", "");
       return;
     }
-    message("");
+
+    const found =
+      candidates.map((txt) => matches(txt, available, true)[0]).find(Boolean) ||
+      candidates
+        .map((txt) => {
+          const m = matches(txt, available, false);
+          return m.length === 1 ? m[0] : null;
+        })
+        .find(Boolean);
+
+    if (!found) {
+      $("query").value = candidates[0];
+      if (maxAnswerCount() === 1) selected = [];
+      answerUI();
+      setMicStatus("micFail", "");
+      return;
+    }
+
+    setMicStatus("", "");
     addSong(found);
-    if (selected.length === maxAnswerCount())
+    if (selected.length === maxAnswerCount()) {
       sendAnswer(selected.map((s) => s.id));
+    }
+  }
+
+  rec.onresult = (e) => {
+    if (!myTurn() || state.number !== roundNum || state.owner !== playerSeat)
+      return;
+
+    const pieces = [];
+    const altBucket = [];
+    let allFinal = true;
+
+    for (let i = 0; i < e.results.length; i++) {
+      const res = e.results[i];
+      if (!res.isFinal) allFinal = false;
+      if (res[0]?.transcript) pieces.push(res[0].transcript.trim());
+      for (let j = 0; j < res.length; j++) {
+        const tStr = res[j]?.transcript?.trim();
+        if (tStr) altBucket.push(tStr);
+      }
+    }
+
+    latestText = pieces.join(" ").trim();
+    latestAlts = altBucket;
+
+    if (latestText) {
+      if (!direct) {
+        $("query").value = latestText;
+        if (maxAnswerCount() === 1) selected = [];
+        answerUI();
+      }
+      setMicStatus("", "🎤 「" + latestText + "」");
+    }
+
+    clearTimeout(silenceTimer);
+    if (allFinal && latestText) {
+      applyTranscript(latestAlts, latestText);
+      try {
+        rec.stop();
+      } catch {}
+    } else if (latestText) {
+      // iOS Safari 靜音自動結算計時器
+      silenceTimer = setTimeout(() => {
+        try {
+          rec.stop();
+        } catch {}
+      }, 1500);
+    }
   };
-  rec.onerror = () => message("micFail");
-  rec.onend = () => {
+
+  rec.onerror = (ev) => {
+    clearTimeout(silenceTimer);
+    activeMicMode = null;
     if (recognition === rec) recognition = null;
-    if (notice === "mic") message("");
+    const code = ev?.error || "";
+    if (code === "aborted") {
+      if (!finalized && latestText) applyTranscript(latestAlts, latestText);
+      else setMicStatus("", "");
+      return;
+    }
+    if (code === "not-allowed" || code === "service-not-allowed") {
+      setMicStatus("micPermission", "");
+      return;
+    }
+    if (!finalized && latestText) {
+      applyTranscript(latestAlts, latestText);
+      return;
+    }
+    setMicStatus("micFail", "");
   };
+
+  rec.onend = () => {
+    clearTimeout(silenceTimer);
+    if (recognition === rec) {
+      recognition = null;
+      activeMicMode = null;
+    }
+    // iOS Safari 結束時若未標記 isFinal，直接採用最後擷取到嘅語音文字
+    if (!finalized && latestText) {
+      applyTranscript(latestAlts, latestText);
+      return;
+    }
+    if (micNoticeKey === "mic" || micLiveText) {
+      setMicStatus("", "");
+    } else {
+      renderMicStatus();
+    }
+  };
+
   try {
-    message("mic");
+    setMicStatus("mic", "");
     rec.start();
   } catch {
-    message("micFail");
+    activeMicMode = null;
+    recognition = null;
+    setMicStatus("micPermission", "");
   }
 }
 $("dictate").onclick = () => speech(false);
@@ -1177,9 +1543,8 @@ function buildRevealContent({ compact = false } = {}) {
   return frag;
 }
 
-function buildEndRankings() {
-  const frag = document.createDocumentFragment();
-  const ranking = state.players
+function computeRankedPlayers() {
+  const sorted = state.players
     .map((p, i) => ({ ...p, id: i }))
     .sort(
       (a, b) =>
@@ -1187,29 +1552,89 @@ function buildEndRankings() {
         b.points - a.points,
     );
   let rank = 1;
-  ranking.forEach((p, i) => {
-    const prev = ranking[i - 1];
+  return sorted.map((p, i) => {
+    const prev = sorted[i - 1];
     if (
       prev &&
       (p.points !== prev.points ||
         (state.mode === "survival" && p.lives !== prev.lives))
-    )
+    ) {
       rank = i + 1;
-    frag.append(
-      make(
-        "div",
-        rank + " · " + p.name + " " + p.points + " pt",
-        "ranking",
-      ),
-    );
+    }
+    return { ...p, rank };
   });
-  return frag;
+}
+
+function buildEndPodium({ compact = false } = {}) {
+  const wrap = make(
+    "div",
+    undefined,
+    compact ? "end-celebration compact" : "end-celebration",
+  );
+  const ranked = computeRankedPlayers();
+  const winners = ranked.filter((p) => p.rank === 1);
+  const bannerText =
+    ranked.length === 1
+      ? t("soloFinish", ranked[0].points)
+      : t("champion", winners.map((w) => w.name).join(" & "));
+  wrap.append(make("div", "🏆 " + bannerText, "champion-banner"));
+
+  const podium = make("div", undefined, "podium");
+  // 頒獎台視覺排列：亞軍(左) · 冠軍(中) · 季軍(右)
+  const slots =
+    ranked.length === 1
+      ? [{ entry: ranked[0], step: 1 }]
+      : ranked.length === 2
+        ? [
+            { entry: ranked[1], step: 2 },
+            { entry: ranked[0], step: 1 },
+          ]
+        : [
+            { entry: ranked[1], step: 2 },
+            { entry: ranked[0], step: 1 },
+            { entry: ranked[2], step: 3 },
+          ];
+
+  const medals = { 1: "👑", 2: "🥈", 3: "🥉" };
+  for (const { entry, step } of slots) {
+    const col = make("div", undefined, "podium-col step-" + step);
+    const info = make("div", undefined, "podium-player");
+    const medal = medals[entry.rank] || "🎖";
+    info.append(
+      make("span", medal, "podium-medal"),
+      make("strong", entry.name, "podium-name"),
+      make("small", entry.points + " pt", "podium-pts"),
+    );
+    const block = make("div", undefined, "podium-block");
+    block.dataset.seat = entry.id;
+    block.append(make("b", String(entry.rank)));
+    col.append(info, block);
+    podium.append(col);
+  }
+  wrap.append(podium);
+
+  if (!compact || ranked.length > 3) {
+    const list = make("div", undefined, "ranking-list");
+    for (const p of ranked) {
+      const row = make("div", undefined, "ranking");
+      const extra =
+        state.mode === "survival"
+          ? " · " + "♥".repeat(p.lives) + "♡".repeat(3 - p.lives)
+          : "";
+      row.append(
+        make("span", "#" + p.rank + " " + p.name),
+        make("b", p.points + " pt" + extra),
+      );
+      list.append(row);
+    }
+    wrap.append(list);
+  }
+  return wrap;
 }
 
 function stagePromptText() {
   const { phase } = state;
-  if (phase === "answer")
-    return playerName(state.owner) + " · " + t("answer");
+  if (phase === "answer") return playerName(state.owner) + " · " + t("answer");
   if (phase === "reveal")
     return t(state.reason === "skip" ? "skipResult" : state.reason);
   return t(
@@ -1235,14 +1660,21 @@ function renderTabletop() {
         : t(state.reason === "skip" ? "skipResult" : state.reason);
 
     const topHalf = make("div", undefined, "tt-summary tt-rot-180");
-    const topScores = make("div", undefined, "tt-scores");
-    topScores.append(...buildScoreStrip());
+    if (phase === "reveal") {
+      const topScores = make("div", undefined, "tt-scores");
+      topScores.append(...buildScoreStrip());
+      topHalf.append(
+        make("h2", statusHeading),
+        topScores,
+        buildRevealContent({ compact: true }),
+      );
+    } else {
+      topHalf.append(
+        make("h2", statusHeading),
+        buildEndPodium({ compact: true }),
+      );
+    }
     topHalf.append(
-      make("h2", statusHeading),
-      topScores,
-      phase === "reveal"
-        ? buildRevealContent({ compact: true })
-        : buildEndRankings(),
       button(
         t(phase === "end" ? "again" : "next"),
         phase === "end" ? () => leave() : nextRound,
@@ -1251,14 +1683,21 @@ function renderTabletop() {
     );
 
     const bottomHalf = make("div", undefined, "tt-summary");
-    const botScores = make("div", undefined, "tt-scores");
-    botScores.append(...buildScoreStrip());
+    if (phase === "reveal") {
+      const botScores = make("div", undefined, "tt-scores");
+      botScores.append(...buildScoreStrip());
+      bottomHalf.append(
+        make("h2", statusHeading),
+        botScores,
+        buildRevealContent({ compact: false }),
+      );
+    } else {
+      bottomHalf.append(
+        make("h2", statusHeading),
+        buildEndPodium({ compact: false }),
+      );
+    }
     bottomHalf.append(
-      make("h2", statusHeading),
-      botScores,
-      phase === "reveal"
-        ? buildRevealContent({ compact: false })
-        : buildEndRankings(),
       button(
         t(phase === "end" ? "again" : "next"),
         phase === "end" ? () => leave() : nextRound,
@@ -1271,8 +1710,7 @@ function renderTabletop() {
   }
 
   board.dataset.view = "cells";
-  const order =
-    n === 2 ? [1, 0] : n === 3 ? [1, 2, 0] : [2, 3, 0, 1];
+  const order = n === 2 ? [1, 0] : n === 3 ? [1, 2, 0] : [2, 3, 0, 1];
 
   for (const seat of order) {
     const p = state.players[seat];
@@ -1437,17 +1875,7 @@ function render() {
         ),
       );
     }
-    tools.append(
-      button(
-        t("yield"),
-        () => {
-          if (owner()) {
-            if (game.yieldTurn(state.owner, state.number)) broadcast();
-          } else room.send({ type: "yield", n: state.number });
-        },
-        "mini-btn",
-      ),
-    );
+    tools.append(button(releaseButtonLabel(), releaseOrGiveUp, "mini-btn"));
     answerUI();
   } else {
     $("answer").dataset.angle = "0";
@@ -1460,27 +1888,19 @@ function render() {
 
   $("sectionTitle").textContent =
     phase === "end" ? t("finish") : t(state.section);
-  $("scores").replaceChildren(...buildScoreStrip());
-  $("stage").classList.toggle("moving", phase === "listen" && audioPlaying);
-  $("stageText").textContent = stagePromptText();
+  $("scores").hidden = phase === "end";
+  $("stage").hidden = phase === "end";
+  if (phase !== "end") {
+    $("scores").replaceChildren(...buildScoreStrip());
+    $("stage").classList.toggle("moving", phase === "listen" && audioPlaying);
+    $("stageText").textContent = stagePromptText();
+  }
 
   const solvedBox = $("solvedBox");
   const solvedNodes =
     phase !== "reveal" && phase !== "end" ? buildSolvedNodes(state.solved) : [];
   solvedBox.hidden = !solvedNodes.length;
   solvedBox.replaceChildren(...solvedNodes);
-
-  if (phase === "answer" && owner() && !showAns) {
-    act.append(
-      button(
-        t("yield"),
-        () => {
-          if (game.yieldTurn(state.owner, state.number)) broadcast();
-        },
-        "back",
-      ),
-    );
-  }
 
   if (phase === "listen") {
     state.players.forEach((p, i) => {
@@ -1537,7 +1957,7 @@ function render() {
   }
 
   if (phase === "end") {
-    result.append(buildEndRankings());
+    result.append(buildEndPodium({ compact: false }));
     act.append(button(t("again"), () => leave(), "primary"));
   }
 }
@@ -1549,7 +1969,8 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 window.addEventListener("pagehide", () => {
-  stopMic();
+  stopCelebration();
+  stopMic(true);
   stopSound();
   room?.close();
 });

@@ -2,12 +2,14 @@ import { cleanSongTitle, normalize } from "./songs.mjs";
 
 const INTRO_TRIO_SECONDS = 30;
 const OUTRO_SECONDS = 15;
+const TRIO_VOLUME = 0.5;
 const clipSecondsFor = (section) =>
   section === "outro" ? OUTRO_SECONDS : INTRO_TRIO_SECONDS;
 
 const SILENT_WAV =
   "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
 const NON_VOCAL_RE = /(?:off\s*vocal|カラオケ|instrumental)/i;
+const MV_TITLE_RE = /(?:\bMV\b|Music\s*Video|【MV|PV|予告|ダイジェスト)/i;
 
 const itunesCache = new Map();
 let ytApiPromise = null;
@@ -85,7 +87,7 @@ function jsonpRequest(url, signal) {
 async function fetchItunesJson(url, signal) {
   try {
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 5500);
+    const timer = setTimeout(() => ctrl.abort(), 5000);
     const onAbort = () => ctrl.abort();
     signal?.addEventListener("abort", onAbort, { once: true });
     try {
@@ -196,8 +198,6 @@ function getYtWrap() {
     wrap = document.createElement("div");
     wrap.id = "yt-player-wrap";
     wrap.setAttribute("aria-hidden", "true");
-    wrap.style.cssText =
-      "position:fixed;top:-9999px;left:-9999px;width:200px;height:200px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1";
     document.body.append(wrap);
   }
   return wrap;
@@ -208,12 +208,19 @@ function createYouTubeSlot(index, onClipEnded) {
   let ytInstance = null;
   let start = 0;
   let end = INTRO_TRIO_SECONDS;
+  let slotVol = 100;
   let generation = 0;
   let playingActive = false;
   let stopTimer;
   let pollTimer;
   const stateListeners = new Set();
   const errorListeners = new Set();
+
+  function forceLowQuality(p) {
+    try {
+      p.setPlaybackQuality?.("small");
+    } catch {}
+  }
 
   function ensurePlayer() {
     if (playerPromise) return playerPromise;
@@ -242,6 +249,7 @@ function createYouTubeSlot(index, onClipEnded) {
             modestbranding: 1,
             playsinline: 1,
             rel: 0,
+            vq: "small",
             origin: location.origin,
           },
           events: {
@@ -251,10 +259,12 @@ function createYouTubeSlot(index, onClipEnded) {
               try {
                 p.mute();
                 p.setVolume(0);
+                forceLowQuality(p);
               } catch {}
               resolve(p);
             },
             onStateChange: (e) => {
+              if (e.data === 3 || e.data === 1) forceLowQuality(p);
               if (!playingActive && e.data === 1 && stateListeners.size === 0) {
                 try {
                   p.pauseVideo();
@@ -296,6 +306,7 @@ function createYouTubeSlot(index, onClipEnded) {
     pause(false);
     start = 0;
     end = INTRO_TRIO_SECONDS;
+    slotVol = 100;
   }
 
   function unlock() {
@@ -305,27 +316,30 @@ function createYouTubeSlot(index, onClipEnded) {
         try {
           yt.mute();
           yt.setVolume(0);
+          forceLowQuality(yt);
         } catch {}
       })
       .catch(() => {});
   }
 
-  async function prepare(videoId, section, cue, signal) {
+  async function prepare(videoId, section, cue, allowMvFallback, signal) {
     clear();
     const current = generation;
     const clipLen = clipSecondsFor(section);
+    slotVol = section === "trio" ? Math.round(TRIO_VOLUME * 100) : 100;
     const yt = await ensurePlayer();
     if (signal?.aborted || current !== generation) throw Error("aborted");
 
     yt.mute();
     yt.setVolume(0);
+    forceLowQuality(yt);
 
-    const duration = await new Promise((resolve, reject) => {
+    const meta = await new Promise((resolve, reject) => {
       const startedAt = performance.now();
       let probeTimer;
       const timeout = setTimeout(
         () => finish(reject, Error("yt prepare timeout")),
-        9500,
+        8500,
       );
 
       function finish(fn, val) {
@@ -343,16 +357,26 @@ function createYouTubeSlot(index, onClipEnded) {
         finish(reject, Error("yt-error-" + code));
       }
       function tryResolve(state) {
-        const loadedId = yt.getVideoData?.()?.video_id;
-        if (loadedId && loadedId !== videoId) return;
+        const data = yt.getVideoData?.() || {};
+        if (data.video_id && data.video_id !== videoId) return;
         const dur = Number(yt.getDuration?.() || 0);
         if (!Number.isFinite(dur) || dur <= 0) return;
-        if (state === 1 || performance.now() - startedAt >= 1600) {
-          finish(resolve, dur);
+        // 優先等到 state === 1（已解碼出第一幀音訊），電腦版開播即刻出聲唔會吞指令
+        const elapsed = performance.now() - startedAt;
+        if (
+          state === 1 ||
+          (state === 2 && elapsed >= 650) ||
+          elapsed >= 1750
+        ) {
+          finish(resolve, {
+            duration: dur,
+            title: String(data.title || ""),
+            author: String(data.author || ""),
+          });
         }
       }
       function onState(state) {
-        if (state === 1 || state === 3 || state === 5 || state === 2) {
+        if (state === 1 || state === 2 || state === 3 || state === 5) {
           tryResolve(state);
         }
       }
@@ -362,31 +386,56 @@ function createYouTubeSlot(index, onClipEnded) {
       signal?.addEventListener("abort", onAbort, { once: true });
       probeTimer = setInterval(
         () => tryResolve(yt.getPlayerState?.()),
-        100,
+        55,
       );
 
       try {
-        yt.loadVideoById({ videoId, startSeconds: 0 });
+        yt.loadVideoById({
+          videoId,
+          startSeconds: 0,
+          suggestedQuality: "small",
+        });
       } catch (err) {
         finish(reject, err);
       }
     });
 
     if (signal?.aborted || current !== generation) throw Error("aborted");
-    if (duration < 20 || duration > 480) throw Error("yt-drama-length");
+    const { duration, title: ytTitle, author: ytAuthor } = meta;
+    if (duration < 20 || duration > 520) throw Error("yt-drama-length");
 
-    start =
-      section === "trio"
-        ? Number.isFinite(cue) && cue >= 0 && cue + clipLen <= duration
+    const isTopicAudio = /-\s*Topic$/i.test(ytAuthor);
+    const isMvVideo =
+      !isTopicAudio && (MV_TITLE_RE.test(ytTitle) || duration > 375);
+
+    if (isMvVideo && allowMvFallback) {
+      throw Error("yt-is-mv");
+    }
+
+    if (section === "trio") {
+      start =
+        Number.isFinite(cue) && cue >= 0 && cue + clipLen <= duration
           ? cue
-          : Math.max(0, Math.min(duration - clipLen, duration * 0.35))
-        : section === "outro"
-          ? Math.max(0, duration - clipLen)
-          : 0;
+          : Math.max(0, Math.min(duration - clipLen, duration * 0.35));
+    } else if (section === "outro") {
+      start = isMvVideo
+        ? Math.max(0, duration - clipLen - 22)
+        : Math.max(0, duration - clipLen);
+    } else {
+      start = isMvVideo ? Math.min(32, Math.max(0, duration * 0.14)) : 0;
+    }
     end = Math.min(duration, start + clipLen);
 
+    if (start > 0.4) {
+      yt.seekTo(start, true);
+      await new Promise((r) => setTimeout(r, 220));
+    }
     yt.pauseVideo();
-    if (start > 0) yt.seekTo(start, true);
+    if (start === 0) {
+      try {
+        yt.seekTo(0, true);
+      } catch {}
+    }
   }
 
   async function play() {
@@ -396,17 +445,23 @@ function createYouTubeSlot(index, onClipEnded) {
     if (current !== generation) throw Error("stale");
 
     playingActive = true;
-    yt.seekTo(start, true);
+    forceLowQuality(yt);
+    const nowPos = Number(yt.getCurrentTime?.() ?? -99);
+    if (!Number.isFinite(nowPos) || Math.abs(nowPos - start) > 0.65) {
+      yt.seekTo(start, true);
+    }
     yt.unMute();
-    yt.setVolume(100);
+    yt.setVolume(slotVol);
     yt.playVideo();
 
     await new Promise((resolve, reject) => {
       const startedAt = performance.now();
+      let lastKick = startedAt;
+      let kicks = 0;
       let checkTimer;
       const maxTimer = setTimeout(
         () => done(reject, Error("yt play timeout")),
-        7000,
+        6500,
       );
 
       function done(fn, val) {
@@ -422,7 +477,17 @@ function createYouTubeSlot(index, onClipEnded) {
       function check() {
         const st = yt.getPlayerState?.();
         if (st === 1) return done(resolve);
-        if (st !== 3 && performance.now() - startedAt > 1800) {
+        const now = performance.now();
+        if (kicks < 4 && now - lastKick > 240 && st !== 1 && st !== 3) {
+          kicks++;
+          lastKick = now;
+          try {
+            yt.unMute();
+            yt.setVolume(slotVol);
+            yt.playVideo();
+          } catch {}
+        }
+        if (st !== 3 && now - startedAt > 2600) {
           return done(reject, Error("autoplay blocked"));
         }
       }
@@ -432,7 +497,7 @@ function createYouTubeSlot(index, onClipEnded) {
 
       stateListeners.add(onState);
       errorListeners.add(onErr);
-      checkTimer = setInterval(check, 70);
+      checkTimer = setInterval(check, 50);
       check();
     });
 
@@ -441,6 +506,8 @@ function createYouTubeSlot(index, onClipEnded) {
       throw Error("stale");
     }
 
+    yt.unMute();
+    yt.setVolume(slotVol);
     setQuizMediaSession();
 
     const monitor = () => {
@@ -472,6 +539,7 @@ function createAudioSlot(onClipEnded) {
   audio.playsInline = true;
   let start = 0;
   let end = 0;
+  let slotVolume = 1;
   let generation = 0;
   let active = false;
   let unlocked = false;
@@ -490,6 +558,7 @@ function createAudioSlot(onClipEnded) {
     pause(false);
     start = 0;
     end = 0;
+    slotVolume = 1;
   }
 
   function unlock() {
@@ -531,8 +600,9 @@ function createAudioSlot(onClipEnded) {
     clear();
     const current = generation;
     const clipLen = clipSecondsFor(section);
+    slotVolume = section === "trio" ? TRIO_VOLUME : 1;
     audio.muted = false;
-    audio.volume = 1;
+    audio.volume = slotVolume;
     const metadata = waitFor("loadedmetadata", signal);
     audio.src = url;
     audio.load();
@@ -549,9 +619,14 @@ function createAudioSlot(onClipEnded) {
     if (section === "trio") {
       start = isPreview
         ? 0
-        : Number.isFinite(cue) && cue >= 0 && cue + clipLen <= audio.duration + 0.1
+        : Number.isFinite(cue) &&
+            cue >= 0 &&
+            cue + clipLen <= audio.duration + 0.1
           ? cue
-          : Math.max(0, Math.min(audio.duration - clipLen, audio.duration * 0.35));
+          : Math.max(
+              0,
+              Math.min(audio.duration - clipLen, audio.duration * 0.35),
+            );
     } else if (section === "outro") {
       start = Math.max(0, audio.duration - clipLen);
     } else {
@@ -588,7 +663,7 @@ function createAudioSlot(onClipEnded) {
     pause(false);
     active = true;
     audio.muted = false;
-    audio.volume = 1;
+    audio.volume = slotVolume;
     audio.currentTime = start;
     try {
       await audio.play();
@@ -697,12 +772,50 @@ export function createCluePlayer({ onEnded } = {}) {
           signal,
         );
         activeSlots = [audioSlots[0]];
-      } else if (track.video) {
-        await ytSlot.prepare(track.video, section, track.cue, signal);
-        activeSlots = [ytSlot];
-      } else {
-        throw Error("no video");
+        return;
       }
+
+      if (track.video) {
+        try {
+          await ytSlot.prepare(track.video, section, track.cue, true, signal);
+          activeSlots = [ytSlot];
+          return;
+        } catch (ytErr) {
+          if (signal.aborted) throw ytErr;
+          const meta = await getItunesMeta(track, signal).catch(() => null);
+          if (meta?.previewUrl) {
+            await audioSlots[0].prepare(
+              meta.previewUrl,
+              section,
+              0,
+              true,
+              signal,
+            );
+            activeSlots = [audioSlots[0]];
+            return;
+          }
+          if (ytErr?.message === "yt-is-mv") {
+            await ytSlot.prepare(
+              track.video,
+              section,
+              track.cue,
+              false,
+              signal,
+            );
+            activeSlots = [ytSlot];
+            return;
+          }
+          throw ytErr;
+        }
+      }
+
+      const meta = await getItunesMeta(track, signal);
+      if (meta?.previewUrl) {
+        await audioSlots[0].prepare(meta.previewUrl, section, 0, true, signal);
+        activeSlots = [audioSlots[0]];
+        return;
+      }
+      throw Error("no video");
     } catch (e) {
       clear();
       const err = Error(e?.message || "clue unavailable");

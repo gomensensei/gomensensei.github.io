@@ -47,7 +47,10 @@ function buildQuizSongs(list) {
       byBase.get(baseKey) || (item.video ? byVideo.get(item.video) : undefined);
 
     if (existing) {
-      if (!existing.video && item.video) {
+      if (item.audioVideo) {
+        existing.video = item.audioVideo;
+        existing.audioVideo = item.audioVideo;
+      } else if (!existing.video && item.video) {
         existing.video = item.video;
         byVideo.set(item.video, existing);
       }
@@ -55,6 +58,7 @@ function buildQuizSongs(list) {
       if (item.apple && !existing.apples.includes(item.apple)) {
         existing.apples.push(item.apple);
       }
+      if (!existing.release && item.release) existing.release = item.release;
       if (item.year && (!existing.year || item.year < existing.year)) {
         existing.year = item.year;
       }
@@ -85,7 +89,9 @@ function buildQuizSongs(list) {
       year: item.year,
       apple: item.apple,
       apples: item.apple ? [item.apple] : [],
-      video: item.video,
+      video: item.audioVideo || item.video,
+      audioVideo: item.audioVideo || "",
+      release: item.release || "",
       aliases,
       sourceIds: [item.id],
     };

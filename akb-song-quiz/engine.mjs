@@ -6,7 +6,15 @@ function cleanName(raw, index) {
 }
 
 export function createGame(
-  { mode, category = "all", counts, players, names = [] },
+  {
+    mode,
+    category = "all",
+    answerMode = "input",
+    counts,
+    players,
+    names = [],
+    choicePool = [],
+  },
   pools,
   rand = Math.random,
 ) {
@@ -22,11 +30,21 @@ export function createGame(
   });
   if (!plan.length) throw Error("count");
 
+  const allDistractors = [
+    ...new Set([
+      ...choicePool,
+      ...(pools.intro || []),
+      ...(pools.outro || []),
+      ...(pools.trio || []),
+    ]),
+  ];
+
   const bags = {};
   const banned = new Set();
   const s = {
     mode,
     category,
+    answerMode: answerMode === "choice" ? "choice" : "input",
     total: plan.length,
     number: 0,
     players: Array.from({ length: players }, (_, i) => ({
@@ -37,17 +55,62 @@ export function createGame(
     phase: "lobby",
     solved: [],
     skipVotes: [],
+    choiceGroups: [],
+    wrongChoices: [],
   };
+
   let answer = [];
+  let internalGroups = [];
+
+  function shuffle(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function buildChoicesForAnswer() {
+    if (s.answerMode !== "choice") {
+      internalGroups = [];
+      return;
+    }
+    const used = new Set(answer);
+    const pool = shuffle(allDistractors.filter((id) => !used.has(id)));
+    let cursor = 0;
+    internalGroups = answer.map((correctId, idx) => {
+      const distractors = [];
+      while (distractors.length < 3 && cursor < pool.length) {
+        const d = pool[cursor++];
+        if (!used.has(d)) {
+          used.add(d);
+          distractors.push(d);
+        }
+      }
+      return {
+        slot: idx + 1,
+        targetId: correctId,
+        options: shuffle([correctId, ...distractors]),
+      };
+    });
+  }
+
+  function syncVisibleChoices() {
+    if (s.answerMode !== "choice" || s.phase !== "answer") {
+      s.choiceGroups = [];
+      return;
+    }
+    const solvedSet = new Set(s.solved.map((x) => x.id));
+    s.choiceGroups = internalGroups
+      .filter((g) => !solvedSet.has(g.targetId))
+      .map((g) => ({ slot: g.slot, options: [...g.options] }));
+  }
 
   function refill(key) {
-    const available = [...new Set(pools[key] || [])].filter(
-      (id) => !banned.has(id),
+    const available = shuffle(
+      [...new Set(pools[key] || [])].filter((id) => !banned.has(id)),
     );
-    for (let i = available.length - 1; i > 0; i--) {
-      const j = Math.floor(rand() * (i + 1));
-      [available[i], available[j]] = [available[j], available[i]];
-    }
     bags[key] = available;
     return available;
   }
@@ -90,6 +153,7 @@ export function createGame(
       reason,
       owner: null,
       skipVotes: [],
+      choiceGroups: [],
     });
   }
 
@@ -107,6 +171,7 @@ export function createGame(
       if (!["lobby", "reveal"].includes(s.phase)) return false;
       if (s.number && over()) {
         s.phase = "end";
+        s.choiceGroups = [];
         return true;
       }
       const key = plan[s.number % plan.length];
@@ -117,6 +182,7 @@ export function createGame(
         if (!id) throw Error("pool");
         answer.push(id);
       }
+      buildChoicesForAnswer();
       Object.assign(s, {
         section: key,
         number: s.number + 1,
@@ -126,6 +192,8 @@ export function createGame(
         answer: [],
         solved: [],
         skipVotes: [],
+        choiceGroups: [],
+        wrongChoices: [],
         reason: "",
         last: null,
       });
@@ -143,7 +211,9 @@ export function createGame(
         nextAnswer.push(id);
       }
       answer = nextAnswer;
+      buildChoicesForAnswer();
       s.skipVotes = [];
+      s.wrongChoices = [];
       return true;
     },
     open() {
@@ -160,6 +230,7 @@ export function createGame(
       )
         return false;
       Object.assign(s, { phase: "answer", owner: player, skipVotes: [] });
+      syncVisibleChoices();
       return true;
     },
     submit(player, number, ids) {
@@ -188,6 +259,7 @@ export function createGame(
             s.solved.push({ id, player });
           } else {
             misses++;
+            if (!s.wrongChoices.includes(id)) s.wrongChoices.push(id);
           }
         }
 
@@ -204,6 +276,7 @@ export function createGame(
         s.attempted.push(player);
         s.owner = null;
         s.skipVotes = [];
+        s.choiceGroups = [];
 
         const allSolved = s.solved.length >= answer.length;
         const allTried = s.players.every(
@@ -217,16 +290,26 @@ export function createGame(
         return true;
       }
 
-      const right =
-        ids.length === answer.length && answer.every((id) => ids.includes(id));
+      const pickedId = String(ids[0] ?? "");
+      const right = ids.length === answer.length && answer.includes(pickedId);
+      if (!right && pickedId && !s.wrongChoices.includes(pickedId)) {
+        s.wrongChoices.push(pickedId);
+      }
       const delta = right ? 1 : -1;
       p.points += delta;
       if (!right && mode === "survival") p.lives--;
       if (right) s.solved = [{ id: answer[0], player }];
-      s.last = { player, right, delta, hits: right ? 1 : 0, misses: right ? 0 : 1 };
+      s.last = {
+        player,
+        right,
+        delta,
+        hits: right ? 1 : 0,
+        misses: right ? 0 : 1,
+      };
       s.attempted.push(player);
       s.owner = null;
       s.skipVotes = [];
+      s.choiceGroups = [];
       if (
         right ||
         (mode === "survival" && over()) ||
@@ -243,6 +326,7 @@ export function createGame(
       s.owner = null;
       s.last = null;
       s.skipVotes = [];
+      s.choiceGroups = [];
       if (s.players.every((_, i) => !alive(i) || s.attempted.includes(i)))
         reveal(s.solved.length > 0 ? "partial" : "skip");
       else s.phase = "listen";

@@ -24,6 +24,14 @@ body {
 [hidden] {
   display: none !important;
 }
+.fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 60;
+}
 header,
 main {
   width: min(100%, 490px);
@@ -49,6 +57,7 @@ header {
   color: white;
   text-decoration: none;
   font-weight: 900;
+  transition: transform 0.14s ease;
 }
 .brand b {
   background: var(--pink);
@@ -175,9 +184,30 @@ button {
   cursor: pointer;
   font-weight: 760;
   touch-action: manipulation;
+  transition:
+    transform 0.13s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.13s ease,
+    background-color 0.13s ease,
+    filter 0.13s ease;
+}
+@media (hover: hover) {
+  button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.03);
+    box-shadow: 0 4px 0 var(--ink);
+  }
+  button.back:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: none;
+  }
+  .brand:hover,
+  .playlist-link:hover {
+    transform: translateY(-1px);
+  }
 }
 button:active:not(:disabled) {
-  transform: translateY(2px);
+  transform: translateY(2px) scale(0.98) !important;
+  box-shadow: 0 0 0 var(--ink) !important;
 }
 button:disabled {
   opacity: 0.45;
@@ -238,6 +268,34 @@ button[aria-pressed="true"] {
   color: white;
 }
 
+.answer-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.answer-modes button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  padding: 8px 10px;
+  font-size: 0.84rem;
+  line-height: 1.25;
+  box-shadow: 0 2px 0 var(--ink);
+}
+.answer-modes i {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--gold);
+  color: var(--ink);
+  font-style: normal;
+  font-weight: 900;
+}
+
 .block-head {
   display: flex;
   flex-wrap: wrap;
@@ -262,6 +320,7 @@ button[aria-pressed="true"] {
   border: 1px solid var(--ink);
   text-decoration: none;
   font-size: 0.75rem;
+  transition: transform 0.13s ease;
 }
 .categories {
   display: grid;
@@ -301,6 +360,7 @@ button[aria-pressed="true"] {
 .seg button {
   width: 44px;
   padding: 0;
+  box-shadow: 0 2px 0 var(--ink);
 }
 
 .name-section {
@@ -468,6 +528,13 @@ footer a,
 .eyeline {
   margin-top: 0;
 }
+#match.flash-right {
+  animation: flashRight 0.55s ease-out;
+}
+#match.flash-wrong {
+  animation: flashWrong 0.48s ease-out;
+}
+
 #scores,
 .tt-scores {
   display: flex;
@@ -597,7 +664,7 @@ footer a,
   color: white;
 }
 
-/* 作答面板與桌面對戰彈窗 */
+/* 作答面板與 4 選 1 選擇題 */
 .answer-head {
   display: flex;
   align-items: center;
@@ -625,7 +692,7 @@ footer a,
   overflow-y: auto;
 }
 .answer-wrap.modal #answer {
-  width: min(100%, 440px);
+  width: min(100%, 460px);
   max-height: 90svh;
   overflow-y: auto;
   background: #fcf1da;
@@ -642,6 +709,81 @@ footer a,
 }
 #answer[data-angle="-90"] {
   transform: rotate(-90deg);
+}
+
+.choice-area {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+.choice-group {
+  background: #fff8e6;
+  border: 1.5px solid #1e245433;
+  border-radius: 10px;
+  padding: 8px;
+}
+.choice-slot-title {
+  font-size: 0.78rem;
+  font-weight: 850;
+  margin-bottom: 6px;
+  color: #51546b;
+}
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+.choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  box-shadow: 0 2px 0 var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+.choice-btn b {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  font-size: 0.8rem;
+}
+.choice-btn.selected {
+  background: var(--ink);
+  color: white;
+}
+.choice-btn.selected b {
+  background: var(--pink);
+}
+.choice-btn.eliminated {
+  text-decoration: line-through;
+  background: #f0e8d8;
+  opacity: 0.5;
+}
+
+/* 語音輸入即時狀態顯示 */
+.mic-active {
+  background: #d9386a !important;
+  color: white !important;
+  animation: micPulse 1s ease-in-out infinite;
+}
+.mic-status {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #ffe4ae;
+  border: 1px solid var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.45;
 }
 
 #answer label,
@@ -679,13 +821,124 @@ footer a,
   margin: 6px 0;
   font-size: 1rem;
 }
-.ranking {
-  padding: 8px 0;
-  border-bottom: 1px dashed var(--ink);
-  font-weight: 700;
-}
 .voice-lang {
   justify-content: flex-start;
+}
+
+/* 完場結算頒獎台與排名 */
+.end-celebration {
+  display: grid;
+  gap: 14px;
+  margin-top: 6px;
+}
+.champion-banner {
+  background: linear-gradient(135deg, #ffe799, #f873a0 65%, #a3e2d5);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: center;
+  font-size: 1.08rem;
+  font-weight: 900;
+  box-shadow: 0 3px 0 var(--ink);
+  animation: arrive 0.45s ease-out;
+}
+.podium {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 8px 0;
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  min-height: 196px;
+  overflow: hidden;
+}
+.end-celebration.compact .podium {
+  min-height: 150px;
+  padding-top: 8px;
+}
+.podium-col {
+  flex: 1;
+  max-width: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.podium-player {
+  color: white;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding-bottom: 6px;
+}
+.podium-medal {
+  font-size: 1.45rem;
+  line-height: 1.1;
+}
+.podium-name {
+  font-size: 0.88rem;
+  word-break: break-word;
+}
+.podium-pts {
+  font-size: 0.76rem;
+  color: var(--gold);
+  font-weight: 800;
+}
+.podium-block {
+  width: 100%;
+  border-radius: 10px 10px 0 0;
+  border: 2px solid #ffffff40;
+  border-bottom: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font-size: 1.4rem;
+  font-weight: 900;
+  transform-origin: bottom;
+  animation: riseUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.step-1 .podium-block {
+  height: 92px;
+  background: linear-gradient(180deg, #ffe28a, #f873a0);
+  animation-delay: 0.12s;
+}
+.step-2 .podium-block {
+  height: 66px;
+  background: linear-gradient(180deg, #d8f5ee, #89d5c6);
+  animation-delay: 0.04s;
+}
+.step-3 .podium-block {
+  height: 48px;
+  background: linear-gradient(180deg, #ffe3be, #e5a96c);
+  animation-delay: 0.2s;
+}
+.end-celebration.compact .step-1 .podium-block {
+  height: 64px;
+}
+.end-celebration.compact .step-2 .podium-block {
+  height: 46px;
+}
+.end-celebration.compact .step-3 .podium-block {
+  height: 34px;
+}
+.ranking-list {
+  background: #fffdf5;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  padding: 4px 12px;
+}
+.ranking {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px dashed #1e245440;
+  font-weight: 750;
+}
+.ranking:last-child {
+  border-bottom: 0;
 }
 
 /* 手機／平板非連線鏡像分割桌面版面 (2格 / 4格) */
@@ -840,7 +1093,7 @@ footer a,
   gap: 8px;
 }
 
-/* 開估答案與縮圖 */
+/* 畫面外隱藏 YouTube 容器與開估縮圖 */
 #yt-player-wrap {
   position: fixed;
   top: -9999px;
@@ -923,11 +1176,55 @@ footer a,
     opacity: 1;
   }
 }
+@keyframes riseUp {
+  from {
+    transform: scaleY(0.1);
+    opacity: 0;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+@keyframes micPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 #d9386a66;
+  }
+  50% {
+    box-shadow: 0 0 0 6px #d9386a00;
+  }
+}
+@keyframes flashRight {
+  0% {
+    box-shadow: inset 0 0 0 6px #3cc499;
+  }
+  100% {
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+}
+@keyframes flashWrong {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-5px);
+    box-shadow: inset 0 0 0 5px #e05274;
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }
@@ -935,8 +1232,9 @@ footer a,
   .sheet {
     padding: 11px;
   }
-  .modes button {
-    gap: 3px;
+  .modes button,
+  .answer-modes button {
+    gap: 5px;
   }
   .seg button {
     width: 40px;
