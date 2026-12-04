@@ -2,7 +2,7 @@ import { cleanSongTitle, normalize } from "./songs.mjs";
 
 const INTRO_TRIO_SECONDS = 30;
 const OUTRO_SECONDS = 15;
-const TRIO_VOLUME = 0.5;
+const TRIO_VOLUME = 0.25;
 const clipSecondsFor = (section) =>
   section === "outro" ? OUTRO_SECONDS : INTRO_TRIO_SECONDS;
 
