@@ -14,15 +14,6 @@ const MV_TITLE_RE = /(?:\bMV\b|Music\s*Video|【MV|PV|予告|ダイジェスト)
 const itunesCache = new Map();
 let ytApiPromise = null;
 
-export function isIOSDevice() {
-  if (typeof navigator === "undefined") return false;
-  const ua = navigator.userAgent || "";
-  return (
-    /iPad|iPhone|iPod/.test(ua) ||
-    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
-  );
-}
-
 function isAutoplayError(err) {
   if (!err) return false;
   if (err.name === "NotAllowedError") return true;
@@ -244,6 +235,8 @@ function getYtWrap() {
     wrap.setAttribute("aria-hidden", "true");
     document.body.append(wrap);
   }
+  wrap.style.cssText =
+    "position:fixed;bottom:0;right:0;width:2px;height:2px;opacity:0.001;pointer-events:none;overflow:hidden;z-index:-1";
   return wrap;
 }
 
@@ -354,7 +347,6 @@ function createYouTubeSlot(index, onClipEnded) {
   }
 
   function unlock() {
-    if (isIOSDevice()) return;
     ensurePlayer()
       .then((yt) => {
         if (playingActive) return;
@@ -367,7 +359,7 @@ function createYouTubeSlot(index, onClipEnded) {
       .catch(() => {});
   }
 
-  async function prepare(videoId, section, cue, allowMvFallback, signal) {
+  async function prepare(videoId, section, cue, signal) {
     clear();
     const current = generation;
     const clipLen = clipSecondsFor(section);
@@ -384,7 +376,7 @@ function createYouTubeSlot(index, onClipEnded) {
       let probeTimer;
       const timeout = setTimeout(
         () => finish(reject, Error("yt prepare timeout")),
-        8000,
+        8500,
       );
 
       function finish(fn, val) {
@@ -451,10 +443,6 @@ function createYouTubeSlot(index, onClipEnded) {
     const isTopicAudio = /-\s*Topic$/i.test(ytAuthor);
     const isMvVideo =
       !isTopicAudio && (MV_TITLE_RE.test(ytTitle) || duration > 375);
-
-    if (isMvVideo && allowMvFallback) {
-      throw Error("yt-is-mv");
-    }
 
     if (section === "trio") {
       start =
@@ -826,14 +814,12 @@ export function createCluePlayer({ onEnded } = {}) {
     }
   }
 
-  const ytSlots = [0, 1, 2].map((i) => createYouTubeSlot(i, handleSlotEnded));
+  const ytSlot = createYouTubeSlot(0, handleSlotEnded);
   const audioSlots = [0, 1, 2].map(() => createAudioSlot(handleSlotEnded));
 
-  if (!isIOSDevice()) {
-    loadYouTubeAPI()
-      .then(() => ytSlots[0].unlock())
-      .catch(() => {});
-  }
+  loadYouTubeAPI()
+    .then(() => ytSlot.unlock())
+    .catch(() => {});
 
   function pause() {
     shield.stop();
@@ -844,7 +830,7 @@ export function createCluePlayer({ onEnded } = {}) {
     abortCtrl?.abort();
     abortCtrl = null;
     shield.stop();
-    ytSlots.forEach((y) => y.clear());
+    ytSlot.clear();
     audioSlots.forEach((a) => a.clear());
     activeSlots = [];
     finishedCount = 0;
@@ -852,7 +838,7 @@ export function createCluePlayer({ onEnded } = {}) {
 
   function unlock() {
     shield.unlock();
-    ytSlots[0].unlock();
+    ytSlot.unlock();
     audioSlots.forEach((a) => a.unlock());
   }
 
@@ -864,47 +850,26 @@ export function createCluePlayer({ onEnded } = {}) {
     clear();
     abortCtrl = new AbortController();
     const { signal } = abortCtrl;
-    const preferPureAudio = forceAudio || isIOSDevice();
 
     if (section === "trio") {
-      const preparedSlots = Array(tracks.length).fill(null);
+      const chosen = audioSlots.slice(0, tracks.length);
       const results = await Promise.allSettled(
         tracks.map(async (track, i) => {
           if (track.localUrl) {
-            await audioSlots[i].prepare(
+            await chosen[i].prepare(
               track.localUrl,
               "trio",
               track.cue,
               false,
               signal,
             );
-            preparedSlots[i] = audioSlots[i];
             return;
           }
-
           const previewUrl =
             track.previewUrl ||
-            (await getItunesMeta(track, signal).catch(() => null))?.previewUrl;
-          if (previewUrl) {
-            await audioSlots[i].prepare(previewUrl, "trio", 0, true, signal);
-            preparedSlots[i] = audioSlots[i];
-            return;
-          }
-
-          // 電腦與 Android 若該曲無 iTunes 試聽，自動改用獨立 YouTube 副歌軌道（28% 音量）補位
-          if (!preferPureAudio && track.video) {
-            await ytSlots[i].prepare(
-              track.video,
-              "trio",
-              track.cue,
-              false,
-              signal,
-            );
-            preparedSlots[i] = ytSlots[i];
-            return;
-          }
-
-          throw Error("no trio source");
+            (await getItunesMeta(track, signal))?.previewUrl;
+          if (!previewUrl) throw Error("no itunes preview");
+          await chosen[i].prepare(previewUrl, "trio", 0, true, signal);
         }),
       );
       const failed = results
@@ -916,7 +881,7 @@ export function createCluePlayer({ onEnded } = {}) {
         err.badIds = failed;
         throw err;
       }
-      activeSlots = preparedSlots;
+      activeSlots = chosen;
       return;
     }
 
@@ -947,7 +912,7 @@ export function createCluePlayer({ onEnded } = {}) {
         return;
       }
 
-      if (preferPureAudio) {
+      if (forceAudio) {
         const meta = await getItunesMeta(track, signal);
         if (!meta?.previewUrl) throw Error("no itunes preview");
         await audioSlots[0].prepare(meta.previewUrl, section, 0, true, signal);
@@ -957,8 +922,8 @@ export function createCluePlayer({ onEnded } = {}) {
 
       if (track.video) {
         try {
-          await ytSlots[0].prepare(track.video, section, track.cue, true, signal);
-          activeSlots = [ytSlots[0]];
+          await ytSlot.prepare(track.video, section, track.cue, signal);
+          activeSlots = [ytSlot];
           return;
         } catch (ytErr) {
           if (signal.aborted) throw ytErr;
@@ -972,17 +937,6 @@ export function createCluePlayer({ onEnded } = {}) {
               signal,
             );
             activeSlots = [audioSlots[0]];
-            return;
-          }
-          if (ytErr?.message === "yt-is-mv") {
-            await ytSlots[0].prepare(
-              track.video,
-              section,
-              track.cue,
-              false,
-              signal,
-            );
-            activeSlots = [ytSlots[0]];
             return;
           }
           throw ytErr;

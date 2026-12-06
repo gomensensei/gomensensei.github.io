@@ -10,7 +10,7 @@ import {
   filterByCategory,
 } from "./categories.mjs";
 import { createGame, sections } from "./engine.mjs";
-import { createCluePlayer, getItunesMeta, isIOSDevice } from "./sound.mjs";
+import { createCluePlayer, getItunesMeta } from "./sound.mjs";
 import { languages, locale, translate } from "./i18n.mjs";
 import { connectRoom, makeCode } from "./room.mjs";
 import { sfx, bindGlobalTapFeedback, startFireworks } from "./fx.mjs";
@@ -286,20 +286,17 @@ function pools(cat = config.category, forOnline = Boolean(room)) {
   const subset = filterByCategory(cat, library).filter(
     (s) => !blockedIds.has(s.id),
   );
-  const pureAudioOnly = forOnline || isIOSDevice();
+  // 連線對戰優先使用統一 iTunes .m4a 音軌，確保 iPhone 與 Android 同步零時差；單機可使用完整 YouTube + Apple 曲庫
   const mainIds = subset
     .filter((s) =>
-      pureAudioOnly
+      forOnline
         ? localSources.has(s.id) || Boolean(s.apple)
         : localSources.has(s.id) || Boolean(s.video) || Boolean(s.apple),
     )
     .map((s) => s.id);
+  // 聖德太子三曲同播只抽具備 iTunes 試聽或本地音檔的曲目，保證三軌同時快速開聲
   const trioIds = subset
-    .filter((s) =>
-      pureAudioOnly
-        ? localSources.has(s.id) || Boolean(s.apple)
-        : localSources.has(s.id) || Boolean(s.apple) || Boolean(s.video),
-    )
+    .filter((s) => localSources.has(s.id) || Boolean(s.apple))
     .map((s) => s.id);
   return { intro: mainIds, outro: mainIds, trio: trioIds };
 }
@@ -310,12 +307,12 @@ function choicePoolFor(cat = config.category) {
 }
 
 function playableCount(cat = config.category) {
-  const p = pools(cat);
+  const p = pools(cat, false);
   return new Set([...p.intro, ...p.trio]).size;
 }
 
 function hasAudio() {
-  const p = pools();
+  const p = pools(config.category, false);
   return p.intro.length > 0 || p.outro.length > 0 || p.trio.length >= 3;
 }
 
@@ -1060,6 +1057,7 @@ function readySeat(id) {
   }
 }
 function seatHeard(id) {
+  blockedSeats.delete(id);
   if (blockedSeats.size > 0) return;
   heard.add(id);
   if (!armed && (!room || heard.size === config.players)) {
@@ -1083,11 +1081,19 @@ async function play(expectedSeq = playSeq) {
   const token = loadToken;
   try {
     await player.play();
-    if (token === loadToken && expectedSeq === playSeq && state?.phase === "listen") {
+    if (
+      token === loadToken &&
+      expectedSeq === playSeq &&
+      state?.phase === "listen"
+    ) {
       audible();
     }
   } catch (err) {
-    if (token !== loadToken || expectedSeq !== playSeq || state?.phase !== "listen")
+    if (
+      token !== loadToken ||
+      expectedSeq !== playSeq ||
+      state?.phase !== "listen"
+    )
       return;
     audioPlaying = false;
     if (err?.autoplayBlocked) {
@@ -1104,8 +1110,8 @@ async function play(expectedSeq = playSeq) {
   }
 }
 
+// 關鍵修復：iPhone 用家撳解鎖掣嗰一下，必須喺同一點擊事件內直接呼叫 play()，唔可以等網絡來回先播
 function tapToUnlockAndSync() {
-  player.unlock();
   sfx.unlock();
   localAutoplayBlocked = false;
   message("");
@@ -1115,12 +1121,23 @@ function tapToUnlockAndSync() {
   }
   if (room.host) {
     blockedSeats.delete(0);
-    if (blockedSeats.size === 0) scheduleRoomPlay(true);
-    else render();
-  } else {
-    room.send({ type: "unblocked", n: state.number });
+    if (blockedSeats.size === 0) {
+      const seq = ++playSeq;
+      room.broadcast({
+        type: "play",
+        n: state.number,
+        seq,
+        rearm: true,
+        delays: {},
+      });
+      play(seq);
+    }
     render();
+    return;
   }
+  room.send({ type: "unblocked", n: state.number });
+  play(playSeq);
+  render();
 }
 
 function receive(id, msg) {
@@ -1163,11 +1180,10 @@ function receive(id, msg) {
     }
     if (msg.type === "unblocked" && state.phase === "listen") {
       blockedSeats.delete(id);
-      if (blockedSeats.size === 0 && !localAutoplayBlocked) {
-        scheduleRoomPlay(true);
-      } else {
-        render();
+      if (blockedSeats.size === 0 && !localAutoplayBlocked && !audioPlaying) {
+        play(playSeq);
       }
+      render();
     }
     if (msg.type === "heard" && state.phase === "listen") seatHeard(id);
     if (msg.type === "buzz" && armed) claim(id, msg.n);
@@ -2133,7 +2149,11 @@ function render() {
   if (phase === "listen") {
     if (localAutoplayBlocked) {
       act.append(
-        button(t("tapUnlockPlay"), tapToUnlockAndSync, "primary unlock-play-btn"),
+        button(
+          t("tapUnlockPlay"),
+          tapToUnlockAndSync,
+          "primary unlock-play-btn",
+        ),
       );
     } else {
       state.players.forEach((p, i) => {
