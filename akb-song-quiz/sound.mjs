@@ -2,7 +2,7 @@ import { cleanSongTitle, normalize } from "./songs.mjs";
 
 const INTRO_TRIO_SECONDS = 30;
 const OUTRO_SECONDS = 15;
-const TRIO_VOLUME = 0.25;
+const TRIO_VOLUME = 0.35;
 const clipSecondsFor = (section) =>
   section === "outro" ? OUTRO_SECONDS : INTRO_TRIO_SECONDS;
 
@@ -13,6 +13,22 @@ const MV_TITLE_RE = /(?:\bMV\b|Music\s*Video|【MV|PV|予告|ダイジェスト)
 
 const itunesCache = new Map();
 let ytApiPromise = null;
+
+export function isIOSDevice() {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent || "";
+  return (
+    /iPad|iPhone|iPod/.test(ua) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+  );
+}
+
+function isAutoplayError(err) {
+  if (!err) return false;
+  if (err.name === "NotAllowedError") return true;
+  const msg = String(err.message || err);
+  return /notallowed|autoplay|user gesture|permission/i.test(msg);
+}
 
 function setQuizMediaSession() {
   if (!navigator.mediaSession) return;
@@ -39,15 +55,26 @@ function setQuizMediaSession() {
 function createShieldAudio() {
   const a = new Audio(SILENT_WAV);
   a.loop = true;
+  a.muted = false;
   a.volume = 0.001;
   a.playsInline = true;
+  let blessed = false;
   return {
     unlock() {
-      a.play()
-        .then(() => a.pause())
-        .catch(() => {});
+      if (blessed) return;
+      a.muted = false;
+      a.volume = 0.001;
+      const p = a.play();
+      if (p !== undefined) {
+        p.then(() => {
+          blessed = true;
+          a.pause();
+        }).catch(() => {});
+      }
     },
     start() {
+      a.muted = false;
+      a.volume = 0.001;
       a.play().catch(() => {});
       setQuizMediaSession();
     },
@@ -64,7 +91,7 @@ function jsonpRequest(url, signal) {
     const script = document.createElement("script");
     const timer = setTimeout(
       () => cleanup(() => reject(Error("itunes timeout"))),
-      8000,
+      7000,
     );
     function cleanup(done) {
       clearTimeout(timer);
@@ -87,7 +114,7 @@ function jsonpRequest(url, signal) {
 async function fetchItunesJson(url, signal) {
   try {
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 5000);
+    const timer = setTimeout(() => ctrl.abort(), 4500);
     const onAbort = () => ctrl.abort();
     signal?.addEventListener("abort", onAbort, { once: true });
     try {
@@ -111,17 +138,26 @@ export async function getItunesMeta(song, signal) {
 
   const task = (async () => {
     let picked = null;
-    if (song.apple) {
+    const appleIds = [
+      ...new Set(
+        [...(song.apples || []), song.apple].map((x) => String(x || "").trim()).filter(Boolean),
+      ),
+    ];
+
+    if (appleIds.length) {
       const url =
         "https://itunes.apple.com/lookup?id=" +
-        encodeURIComponent(song.apple) +
+        encodeURIComponent(appleIds.slice(0, 6).join(",")) +
         "&country=jp";
       const data = await fetchItunesJson(url, signal);
       picked = (data?.results || []).find(
-        (r) =>
-          (r.previewUrl || r.artworkUrl100) &&
-          !NON_VOCAL_RE.test(r.trackName || ""),
+        (r) => r.previewUrl && !NON_VOCAL_RE.test(r.trackName || ""),
       );
+      if (!picked) {
+        picked = (data?.results || []).find(
+          (r) => r.artworkUrl100 && !NON_VOCAL_RE.test(r.trackName || ""),
+        );
+      }
     }
 
     if (!picked?.previewUrl && song.title) {
@@ -310,6 +346,7 @@ function createYouTubeSlot(index, onClipEnded) {
   }
 
   function unlock() {
+    if (isIOSDevice()) return;
     ensurePlayer()
       .then((yt) => {
         if (playingActive) return;
@@ -339,7 +376,7 @@ function createYouTubeSlot(index, onClipEnded) {
       let probeTimer;
       const timeout = setTimeout(
         () => finish(reject, Error("yt prepare timeout")),
-        8500,
+        8000,
       );
 
       function finish(fn, val) {
@@ -361,12 +398,11 @@ function createYouTubeSlot(index, onClipEnded) {
         if (data.video_id && data.video_id !== videoId) return;
         const dur = Number(yt.getDuration?.() || 0);
         if (!Number.isFinite(dur) || dur <= 0) return;
-        // 優先等到 state === 1（已解碼出第一幀音訊），電腦版開播即刻出聲唔會吞指令
         const elapsed = performance.now() - startedAt;
         if (
           state === 1 ||
           (state === 2 && elapsed >= 650) ||
-          elapsed >= 1750
+          elapsed >= 1700
         ) {
           finish(resolve, {
             duration: dur,
@@ -459,10 +495,11 @@ function createYouTubeSlot(index, onClipEnded) {
       let lastKick = startedAt;
       let kicks = 0;
       let checkTimer;
-      const maxTimer = setTimeout(
-        () => done(reject, Error("yt play timeout")),
-        6500,
-      );
+      const maxTimer = setTimeout(() => {
+        const e = Error("autoplay blocked");
+        e.autoplayBlocked = true;
+        done(reject, e);
+      }, 4500);
 
       function done(fn, val) {
         clearTimeout(maxTimer);
@@ -487,8 +524,10 @@ function createYouTubeSlot(index, onClipEnded) {
             yt.playVideo();
           } catch {}
         }
-        if (st !== 3 && now - startedAt > 2600) {
-          return done(reject, Error("autoplay blocked"));
+        if (st !== 3 && now - startedAt > 2400) {
+          const e = Error("autoplay blocked");
+          e.autoplayBlocked = true;
+          return done(reject, e);
         }
       }
       function onState(st) {
@@ -537,11 +576,14 @@ function createAudioSlot(onClipEnded) {
   const audio = new Audio();
   audio.preload = "auto";
   audio.playsInline = true;
+  audio.setAttribute("playsinline", "");
+  audio.setAttribute("webkit-playsinline", "");
   let start = 0;
   let end = 0;
   let slotVolume = 1;
   let generation = 0;
   let active = false;
+  let hasSource = false;
   let unlocked = false;
   let timer;
 
@@ -556,40 +598,81 @@ function createAudioSlot(onClipEnded) {
   function clear() {
     generation++;
     pause(false);
+    hasSource = false;
     start = 0;
     end = 0;
     slotVolume = 1;
   }
 
+  // WebKit 必須以 muted = false 有聲模式觸發 play() 先會真正解除 iOS 自動播放限制
   function unlock() {
     if (unlocked || active) return;
+    const unlockGen = generation;
+    audio.muted = false;
+    if (hasSource) {
+      const prevVol = slotVolume;
+      audio.volume = 0.001;
+      const p = audio.play();
+      if (p !== undefined) {
+        p.then(() => {
+          unlocked = true;
+          if (generation === unlockGen && !active) {
+            audio.pause();
+            try {
+              audio.currentTime = start;
+            } catch {}
+            audio.volume = prevVol;
+          }
+        }).catch(() => {
+          audio.volume = prevVol;
+        });
+      }
+      return;
+    }
+
+    audio.volume = 0.01;
     audio.src = SILENT_WAV;
-    audio.muted = true;
-    audio
-      .play()
-      .then(() => {
-        audio.pause();
-        audio.muted = false;
+    const p = audio.play();
+    if (p !== undefined) {
+      p.then(() => {
         unlocked = true;
-      })
-      .catch(() => {
-        audio.muted = false;
-      });
+        if (generation === unlockGen && !active && !hasSource) {
+          audio.pause();
+          audio.currentTime = 0;
+        }
+      }).catch(() => {});
+    }
   }
 
-  function waitFor(event, signal) {
+  function waitForMetadata(signal) {
     return new Promise((resolve, reject) => {
+      if (Number.isFinite(audio.duration) && audio.duration > 0 && audio.readyState >= 1) {
+        return resolve();
+      }
       const finish = (fn, value) => {
         clearTimeout(timeout);
-        audio.removeEventListener(event, success);
+        audio.removeEventListener("loadedmetadata", success);
+        audio.removeEventListener("canplay", success);
+        audio.removeEventListener("durationchange", onDur);
         audio.removeEventListener("error", fail);
         signal?.removeEventListener("abort", fail);
         fn(value);
       };
-      const success = () => finish(resolve);
+      const success = () => {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          finish(resolve);
+        }
+      };
+      const onDur = () => {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          finish(resolve);
+        }
+      };
       const fail = () => finish(reject, Error("clue unavailable"));
-      const timeout = setTimeout(fail, 10000);
-      audio.addEventListener(event, success);
+      const timeout = setTimeout(fail, 8000);
+      audio.addEventListener("loadedmetadata", success);
+      audio.addEventListener("canplay", success);
+      audio.addEventListener("durationchange", onDur);
       audio.addEventListener("error", fail);
       signal?.addEventListener("abort", fail);
       if (signal?.aborted) fail();
@@ -603,10 +686,13 @@ function createAudioSlot(onClipEnded) {
     slotVolume = section === "trio" ? TRIO_VOLUME : 1;
     audio.muted = false;
     audio.volume = slotVolume;
-    const metadata = waitFor("loadedmetadata", signal);
+    hasSource = true;
+
+    const metaPromise = waitForMetadata(signal);
     audio.src = url;
     audio.load();
-    await metadata;
+    await metaPromise;
+
     if (
       current !== generation ||
       signal?.aborted ||
@@ -634,12 +720,24 @@ function createAudioSlot(onClipEnded) {
     }
 
     end = Math.min(audio.duration, start + clipLen);
+
+    // iOS Safari 暫停狀態下 seek 遠端串流未必即時派發 seeked，設 350ms 上限避免卡死
     if (start > 0) {
-      const seek = waitFor("seeked", signal);
-      audio.currentTime = start;
-      await seek;
+      await new Promise((resolve) => {
+        const done = () => {
+          clearTimeout(t);
+          audio.removeEventListener("seeked", done);
+          resolve();
+        };
+        const t = setTimeout(done, 350);
+        audio.addEventListener("seeked", done, { once: true });
+        try {
+          audio.currentTime = start;
+        } catch {
+          done();
+        }
+      });
     }
-    unlocked = true;
   }
 
   audio.addEventListener("timeupdate", () => {
@@ -664,21 +762,44 @@ function createAudioSlot(onClipEnded) {
     active = true;
     audio.muted = false;
     audio.volume = slotVolume;
-    audio.currentTime = start;
+    try {
+      if (Math.abs((audio.currentTime || 0) - start) > 0.25) {
+        audio.currentTime = start;
+      }
+    } catch {}
     try {
       await audio.play();
+      unlocked = true;
     } catch (err) {
       active = false;
+      if (isAutoplayError(err)) {
+        unlocked = false;
+        const blockErr = Error("autoplay blocked");
+        blockErr.autoplayBlocked = true;
+        throw blockErr;
+      }
       throw err;
     }
     if (current !== generation) {
       pause(false);
       throw Error("stale");
     }
+    try {
+      if (start > 0 && Math.abs((audio.currentTime || 0) - start) > 1.2) {
+        audio.currentTime = start;
+      }
+    } catch {}
     setQuizMediaSession();
   }
 
-  return { prepare, play, pause: () => pause(false), clear, unlock };
+  return {
+    prepare,
+    play,
+    pause: () => pause(false),
+    clear,
+    unlock,
+    isUnlocked: () => unlocked,
+  };
 }
 
 export function createCluePlayer({ onEnded } = {}) {
@@ -698,9 +819,11 @@ export function createCluePlayer({ onEnded } = {}) {
   const ytSlot = createYouTubeSlot(0, handleSlotEnded);
   const audioSlots = [0, 1, 2].map(() => createAudioSlot(handleSlotEnded));
 
-  loadYouTubeAPI()
-    .then(() => ytSlot.unlock())
-    .catch(() => {});
+  if (!isIOSDevice()) {
+    loadYouTubeAPI()
+      .then(() => ytSlot.unlock())
+      .catch(() => {});
+  }
 
   function pause() {
     shield.stop();
@@ -723,10 +846,15 @@ export function createCluePlayer({ onEnded } = {}) {
     audioSlots.forEach((a) => a.unlock());
   }
 
-  async function prepare(tracks, section) {
+  function isUnlocked() {
+    return audioSlots.every((a) => a.isUnlocked());
+  }
+
+  async function prepare(tracks, section, { forceAudio = false } = {}) {
     clear();
     abortCtrl = new AbortController();
     const { signal } = abortCtrl;
+    const preferPureAudio = forceAudio || isIOSDevice();
 
     if (section === "trio") {
       const chosen = audioSlots.slice(0, tracks.length);
@@ -742,9 +870,10 @@ export function createCluePlayer({ onEnded } = {}) {
             );
             return;
           }
-          const meta = await getItunesMeta(track, signal);
-          if (!meta?.previewUrl) throw Error("no itunes preview");
-          await chosen[i].prepare(meta.previewUrl, "trio", 0, true, signal);
+          const previewUrl =
+            track.previewUrl || (await getItunesMeta(track, signal))?.previewUrl;
+          if (!previewUrl) throw Error("no itunes preview");
+          await chosen[i].prepare(previewUrl, "trio", 0, true, signal);
         }),
       );
       const failed = results
@@ -771,6 +900,27 @@ export function createCluePlayer({ onEnded } = {}) {
           false,
           signal,
         );
+        activeSlots = [audioSlots[0]];
+        return;
+      }
+
+      if (track.previewUrl) {
+        await audioSlots[0].prepare(
+          track.previewUrl,
+          section,
+          0,
+          true,
+          signal,
+        );
+        activeSlots = [audioSlots[0]];
+        return;
+      }
+
+      // iPhone / iPad 或線上對戰直接使用原生 Audio 串流，避開跨網域 IFrame 封鎖與時間差
+      if (preferPureAudio) {
+        const meta = await getItunesMeta(track, signal);
+        if (!meta?.previewUrl) throw Error("no itunes preview");
+        await audioSlots[0].prepare(meta.previewUrl, section, 0, true, signal);
         activeSlots = [audioSlots[0]];
         return;
       }
@@ -836,5 +986,5 @@ export function createCluePlayer({ onEnded } = {}) {
     }
   }
 
-  return { unlock, clear, pause, prepare, play };
+  return { unlock, isUnlocked, clear, pause, prepare, play };
 }

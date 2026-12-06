@@ -1096,14 +1096,20 @@ footer a,
 /* 畫面外隱藏 YouTube 容器與開估縮圖 */
 #yt-player-wrap {
   position: fixed;
-  top: -9999px;
-  left: -9999px;
-  width: 200px;
-  height: 200px;
-  opacity: 0;
+  bottom: 0;
+  right: 0;
+  width: 2px;
+  height: 2px;
+  opacity: 0.001;
   pointer-events: none;
   overflow: hidden;
   z-index: -1;
+}
+.unlock-play-btn {
+  background: var(--pink) !important;
+  color: var(--ink) !important;
+  font-weight: 900;
+  animation: micPulse 1.1s ease-in-out infinite;
 }
 .reveal-grid {
   display: grid;

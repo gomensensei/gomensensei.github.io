@@ -1,4 +1,4 @@
-export const languages = {
+exportexport const languages = {
   "zh-HK": "繁體中文",
   "zh-Hans": "简体中文",
   en: "English",
@@ -102,6 +102,8 @@ const rows = {
   prepare:
     "正在準備音訊…|正在准备音频…|Preparing audio…|音源を準備中…|음원 준비 중…|กำลังเตรียมเสียง…|Menyiapkan audio…",
   play: "播放題目|播放题目|Play clue|出題音を再生|문제 재생|เล่นเสียงโจทย์|Putar soal",
+  tapUnlockPlay:
+    "🔊 點擊啟用音訊並同步播放|🔊 点击启用音频并同步播放|🔊 Tap to enable audio & sync play|🔊 タップして音声を有効化し同時再生|🔊 탭하여 오디오 활성화 및 동시 재생|🔊 แตะเพื่อเปิดเสียงและเล่นพร้อมกัน|🔊 Ketuk untuk aktifkan audio & putar serentak",
   replay:
     "重播|重播|Replay|もう一度聴く|다시 듣기|เล่นซ้ำ|Putar ulang",
   listen:

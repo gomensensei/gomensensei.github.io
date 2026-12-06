@@ -10,7 +10,7 @@ import {
   filterByCategory,
 } from "./categories.mjs";
 import { createGame, sections } from "./engine.mjs";
-import { createCluePlayer, getItunesMeta } from "./sound.mjs";
+import { createCluePlayer, getItunesMeta, isIOSDevice } from "./sound.mjs";
 import { languages, locale, translate } from "./i18n.mjs";
 import { connectRoom, makeCode } from "./room.mjs";
 import { sfx, bindGlobalTapFeedback, startFireworks } from "./fx.mjs";
@@ -20,6 +20,7 @@ bindGlobalTapFeedback();
 const $ = (id) => document.getElementById(id);
 const songById = new Map(library.map((s) => [s.id, s]));
 const blockedIds = new Set();
+const SYNC_LEAD_MS = 220;
 
 function readSavedName() {
   try {
@@ -42,6 +43,8 @@ let myOnlineName = readSavedName();
 const localNames = [myOnlineName, "", "", ""];
 let roomNames = {};
 let roomMetaInfo = null;
+let peerRtt = {};
+let pingInterval = null;
 
 const config = {
   mode: "classic",
@@ -108,6 +111,10 @@ let lang,
   state,
   media,
   mediaFailed = false,
+  localAutoplayBlocked = false,
+  blockedSeats = new Set(),
+  syncPlayTimer = null,
+  playSeq = 0,
   stopFireworksFn = null,
   flashTimer = null;
 let selected = [],
@@ -128,6 +135,20 @@ const player = createCluePlayer({
     audioPlaying = false;
     if (state) render();
   },
+});
+
+// iOS Safari 必須於 touchend 或 click 觸發解鎖先會獲得持久音訊授權
+function unlockOnGesture() {
+  if (!player.isUnlocked()) player.unlock();
+  sfx.unlock();
+}
+document.addEventListener("touchend", unlockOnGesture, {
+  capture: true,
+  passive: true,
+});
+document.addEventListener("click", unlockOnGesture, {
+  capture: true,
+  passive: true,
 });
 
 const hash = new URLSearchParams(location.hash.slice(1));
@@ -262,12 +283,17 @@ function rotateSeatAngle(seat) {
   render();
 }
 
-function pools(cat = config.category) {
+function pools(cat = config.category, forOnline = Boolean(room)) {
   const subset = filterByCategory(cat, library).filter(
     (s) => !blockedIds.has(s.id),
   );
-  const ytIds = subset
-    .filter((s) => localSources.has(s.id) || s.video || s.apple)
+  const pureAudioOnly = forOnline || isIOSDevice();
+  const mainIds = subset
+    .filter((s) =>
+      pureAudioOnly
+        ? localSources.has(s.id) || s.apple || s.title
+        : localSources.has(s.id) || s.video || s.apple,
+    )
     .map((s) => s.id);
   const trioIds = subset
     .filter(
@@ -276,10 +302,10 @@ function pools(cat = config.category) {
           Number.isFinite(chorusCues[s.id]) &&
           chorusCues[s.id] >= 0) ||
         s.apple ||
-        s.video,
+        s.title,
     )
     .map((s) => s.id);
-  return { intro: ytIds, outro: ytIds, trio: trioIds };
+  return { intro: mainIds, outro: mainIds, trio: trioIds };
 }
 
 function choicePoolFor(cat = config.category) {
@@ -297,7 +323,7 @@ function hasAudio() {
   return p.intro.length > 0 || p.outro.length > 0 || p.trio.length >= 3;
 }
 
-function valid() {
+function valid(forOnline = Boolean(room)) {
   if (!hasAudio()) {
     message("noAudio");
     return false;
@@ -305,7 +331,7 @@ function valid() {
   try {
     createGame(
       { ...config, choicePool: choicePoolFor(config.category) },
-      pools(),
+      pools(config.category, forOnline),
     );
     return true;
   } catch {
@@ -481,19 +507,39 @@ function stopMic(clearNotice = true) {
   else renderMicStatus();
 }
 function stopSound() {
+  clearTimeout(syncPlayTimer);
+  syncPlayTimer = null;
   player.pause();
   audioPlaying = false;
 }
 function resetMedia() {
   loadToken++;
+  playSeq++;
   stopSound();
   player.clear();
   media = null;
   armed = false;
   mediaFailed = false;
+  localAutoplayBlocked = false;
+  blockedSeats = new Set();
+}
+function stopPingLoop() {
+  clearInterval(pingInterval);
+  pingInterval = null;
+  peerRtt = {};
+}
+function startPingLoop() {
+  stopPingLoop();
+  if (!room?.host) return;
+  const sendPing = () => {
+    if (room?.host) room.broadcast({ type: "ping", t: performance.now() });
+  };
+  sendPing();
+  pingInterval = setInterval(sendPing, 3500);
 }
 function leave(reason = "") {
   stopCelebration();
+  stopPingLoop();
   stopMic(true);
   resetMedia();
   roomAbort?.abort();
@@ -606,7 +652,7 @@ $("lobbyName").oninput = () => {
 async function roomOpen(host, code) {
   player.unlock();
   sfx.unlock();
-  if (host && !valid()) return;
+  if (host && !valid(true)) return;
   show("lobby");
   $("joinForm").hidden = true;
   message("connecting");
@@ -640,6 +686,7 @@ async function roomOpen(host, code) {
             if (!ids.includes(Number(key))) delete roomNames[key];
           }
           broadcastLobby();
+          if (room) room.broadcast({ type: "ping", t: performance.now() });
         }
         lobbyInfo();
       },
@@ -655,6 +702,7 @@ async function roomOpen(host, code) {
     if (host) {
       roomNames[0] = cleanName(myOnlineName, 0);
       broadcastLobby();
+      startPingLoop();
     } else {
       roomNames[room.seat] = cleanName(myOnlineName, room.seat);
       room.send({ type: "name", name: myOnlineName });
@@ -680,6 +728,8 @@ function joinForm() {
 $("join").onclick = joinForm;
 $("joinForm").onsubmit = (e) => {
   e.preventDefault();
+  player.unlock();
+  sfx.unlock();
   myOnlineName = $("joinName").value.trim();
   localNames[0] = myOnlineName;
   savePreferredName(myOnlineName);
@@ -695,6 +745,48 @@ $("copy").onclick = async () => {
     $("roomCode").textContent = url.href;
   }
 };
+
+// 房主計算每位玩家網絡延遲並同步排程開播，消除兩機時間差
+function scheduleRoomPlay(rearm = false) {
+  if (!room?.host || state?.phase !== "listen") return;
+  const seq = ++playSeq;
+  blockedSeats = new Set();
+  localAutoplayBlocked = false;
+  if (rearm) {
+    armed = false;
+    heard = new Set();
+  }
+  const delays = {};
+  for (const seatId of connected) {
+    if (seatId === 0) continue;
+    const halfRtt = Math.min(SYNC_LEAD_MS, Math.round((peerRtt[seatId] ?? 90) / 2));
+    delays[seatId] = Math.max(0, SYNC_LEAD_MS - halfRtt);
+  }
+  room.broadcast({
+    type: "play",
+    n: state.number,
+    seq,
+    rearm,
+    delays,
+  });
+  clearTimeout(syncPlayTimer);
+  syncPlayTimer = setTimeout(() => {
+    if (seq === playSeq && state?.phase === "listen") {
+      play(seq);
+    }
+  }, SYNC_LEAD_MS);
+  render();
+}
+
+function handleSeatPlayBlocked(seatId) {
+  if (!room?.host || state?.phase !== "listen") return;
+  blockedSeats.add(seatId);
+  armed = false;
+  heard = new Set();
+  stopSound();
+  room.broadcast({ type: "pauseSync", n: state.number });
+  render();
+}
 
 function broadcast() {
   if (room?.host) room.broadcast({ type: "state", state: game.state });
@@ -732,7 +824,6 @@ function applyState(s) {
   if (screen !== "match") show("match");
   else updateBodyMode();
 
-  // 同步觸發搶答、答對、答錯、完場勝利音效及煙花
   const nextLastSig = s.last
     ? s.number + ":" + (s.attempted?.length ?? 0)
     : "";
@@ -762,13 +853,19 @@ function applyState(s) {
   }
 
   render();
-  if (prevPhase === "answer" && s.phase === "listen" && media) play();
+  if (prevPhase === "answer" && s.phase === "listen" && media) {
+    if (!room) play();
+    else if (room.host) scheduleRoomPlay(false);
+  }
 }
 
 async function start() {
   player.unlock();
   sfx.unlock();
-  if (!valid() || (room && (!room.host || connected.length !== config.players)))
+  if (
+    !valid(Boolean(room)) ||
+    (room && (!room.host || connected.length !== config.players))
+  )
     return;
   const names = room
     ? Array.from({ length: config.players }, (_, i) =>
@@ -784,21 +881,73 @@ async function start() {
       names,
       choicePool: choicePoolFor(config.category),
     },
-    pools(),
+    pools(config.category, Boolean(room)),
   );
   nextRound();
 }
 $("start").onclick = start;
 $("roomStart").onclick = start;
 
+// 連線模式由房主預先解析統一 .m4a 串流網址，確保 iPhone 與 Android 播放完全相同音源
+async function resolveOnlinePreviewUrls(ids) {
+  const settled = await Promise.all(
+    ids.map(async (id) => {
+      const local = localSources.get(id);
+      if (local) return { id, url: local, ok: true };
+      const song = songById.get(id);
+      if (!song) return { id, url: "", ok: false };
+      try {
+        const meta = await getItunesMeta(song);
+        if (meta?.previewUrl) return { id, url: meta.previewUrl, ok: true };
+      } catch {}
+      return { id, url: "", ok: false };
+    }),
+  );
+  const badIds = settled.filter((x) => !x.ok).map((x) => x.id);
+  return {
+    badIds,
+    urls: settled.map((x) => x.url),
+  };
+}
+
 async function dispatchClue() {
+  if (!state || state.phase !== "prepare") return;
+  const roundNum = state.number;
+
+  if (room?.host) {
+    while (clueAttempt < 10) {
+      const ids = game.clue;
+      const { badIds, urls } = await resolveOnlinePreviewUrls(ids);
+      if (!state || state.number !== roundNum || state.phase !== "prepare")
+        return;
+      if (!badIds.length) {
+        const packet = {
+          type: "clue",
+          n: state.number,
+          attempt: clueAttempt,
+          ids,
+          urls,
+        };
+        room.broadcast(packet);
+        await prepare(packet);
+        return;
+      }
+      for (const id of badIds) blockedIds.add(id);
+      if (!game.replace(badIds)) break;
+      clueAttempt++;
+    }
+    mediaFailed = true;
+    message("mediaFail");
+    render();
+    return;
+  }
+
   const packet = {
     type: "clue",
     n: state.number,
     attempt: clueAttempt,
     ids: game.clue,
   };
-  room?.broadcast(packet);
   await prepare(packet);
 }
 
@@ -808,7 +957,7 @@ async function retryClue(badIds = []) {
     !owner() ||
     !game ||
     state?.phase !== "prepare" ||
-    clueAttempt >= 8 ||
+    clueAttempt >= 10 ||
     !game.replace(badIds)
   ) {
     mediaFailed = true;
@@ -844,34 +993,43 @@ async function prepare(packet) {
   const token = ++loadToken;
   media = packet;
   mediaFailed = false;
+  localAutoplayBlocked = false;
   try {
     const ids = packet.ids || [packet.id];
     const expected = state.section === "trio" ? 3 : 1;
     if (ids.length !== expected) throw Error("unavailable");
 
-    const tracks = ids.map((id) => {
+    const tracks = ids.map((id, idx) => {
       const song = songById.get(id);
+      const sharedUrl = packet.urls?.[idx] || "";
+      const localUrl = localSources.get(id) || "";
       return {
         id,
         title: song?.title || "",
         apple: song?.apple || "",
+        apples: song?.apples || [],
         video: song?.video || "",
-        localUrl: localSources.get(id) || "",
+        localUrl,
+        previewUrl: !localUrl && sharedUrl ? sharedUrl : "",
         cue: chorusCues[id],
       };
     });
     if (tracks.some((tr) => !tr.title)) throw Error("unavailable");
 
-    await player.prepare(tracks, state.section);
+    await player.prepare(tracks, state.section, { forceAudio: Boolean(room) });
     if (token !== loadToken) return;
-    if (state.phase === "listen") play();
-    else if (owner()) readySeat(0);
-    else
+    if (state.phase === "listen") {
+      if (!room) play();
+      else if (room.host) scheduleRoomPlay(true);
+    } else if (owner()) {
+      readySeat(0);
+    } else {
       room.send({
         type: "ready",
         n: state.number,
         attempt: packet.attempt ?? 0,
       });
+    }
     render();
   } catch (error) {
     if (token !== loadToken) return;
@@ -900,11 +1058,15 @@ function readySeat(id) {
   ready.add(id);
   if ((!room || ready.size === config.players) && game.open()) {
     broadcast();
-    room?.broadcast({ type: "play", n: state.number });
-    play();
+    if (room?.host) {
+      scheduleRoomPlay(true);
+    } else {
+      play();
+    }
   }
 }
 function seatHeard(id) {
+  if (blockedSeats.size > 0) return;
   heard.add(id);
   if (!armed && (!room || heard.size === config.players)) {
     armed = true;
@@ -915,30 +1077,67 @@ function seatHeard(id) {
 function audible() {
   audioPlaying = true;
   mediaFailed = false;
+  localAutoplayBlocked = false;
   message("");
   if (owner()) seatHeard(0);
   else room.send({ type: "heard", n: state.number });
   render();
 }
 
-async function play() {
+async function play(expectedSeq = playSeq) {
   if (state?.phase !== "listen" || document.hidden) return;
   const token = loadToken;
   try {
     await player.play();
-    if (token === loadToken && state?.phase === "listen") audible();
-  } catch {
-    if (token === loadToken && state?.phase === "listen") {
-      audioPlaying = false;
-      message("mediaFail");
-      render();
+    if (token === loadToken && expectedSeq === playSeq && state?.phase === "listen") {
+      audible();
     }
+  } catch (err) {
+    if (token !== loadToken || expectedSeq !== playSeq || state?.phase !== "listen")
+      return;
+    audioPlaying = false;
+    if (err?.autoplayBlocked) {
+      localAutoplayBlocked = true;
+      if (room) {
+        if (room.host) handleSeatPlayBlocked(0);
+        else room.send({ type: "playBlocked", n: state.number });
+      }
+      render();
+      return;
+    }
+    message("mediaFail");
+    render();
+  }
+}
+
+function tapToUnlockAndSync() {
+  player.unlock();
+  sfx.unlock();
+  localAutoplayBlocked = false;
+  message("");
+  if (!room) {
+    play();
+    return;
+  }
+  if (room.host) {
+    blockedSeats.delete(0);
+    if (blockedSeats.size === 0) scheduleRoomPlay(true);
+    else render();
+  } else {
+    room.send({ type: "unblocked", n: state.number });
+    render();
   }
 }
 
 function receive(id, msg) {
   if (!room) return;
   if (room.host) {
+    if (msg.type === "pong" && Number.isFinite(msg.t)) {
+      const rtt = Math.max(0, Math.min(1200, performance.now() - msg.t));
+      peerRtt[id] =
+        peerRtt[id] !== undefined ? peerRtt[id] * 0.6 + rtt * 0.4 : rtt;
+      return;
+    }
     if (msg.type === "name") {
       roomNames[id] = cleanName(msg.name, id);
       if (game) {
@@ -965,8 +1164,19 @@ function receive(id, msg) {
     ) {
       retryClue(Array.isArray(msg.badIds) ? msg.badIds : []);
     }
+    if (msg.type === "playBlocked" && state.phase === "listen") {
+      handleSeatPlayBlocked(id);
+    }
+    if (msg.type === "unblocked" && state.phase === "listen") {
+      blockedSeats.delete(id);
+      if (blockedSeats.size === 0 && !localAutoplayBlocked) {
+        scheduleRoomPlay(true);
+      } else {
+        render();
+      }
+    }
     if (msg.type === "heard" && state.phase === "listen") seatHeard(id);
-    if (msg.type === "buzz" && armed && heard.has(id)) claim(id, msg.n);
+    if (msg.type === "buzz" && armed) claim(id, msg.n);
     if (
       msg.type === "answer" &&
       Array.isArray(msg.ids) &&
@@ -980,6 +1190,10 @@ function receive(id, msg) {
     return;
   }
 
+  if (msg.type === "ping") {
+    room.send({ type: "pong", t: msg.t });
+    return;
+  }
   if (msg.type === "lobby") {
     roomMetaInfo = msg;
     if (msg.names && typeof msg.names === "object") {
@@ -990,7 +1204,24 @@ function receive(id, msg) {
   }
   if (msg.type === "state") applyState(msg.state);
   if (msg.type === "clue") prepare(msg);
-  if (msg.type === "play" && msg.n === state?.number) play();
+  if (msg.type === "pauseSync" && msg.n === state?.number) {
+    armed = false;
+    stopSound();
+    render();
+  }
+  if (msg.type === "play" && msg.n === state?.number) {
+    const seq = msg.seq ?? ++playSeq;
+    playSeq = seq;
+    if (msg.rearm) armed = false;
+    const waitMs = Math.max(0, Number(msg.delays?.[room.seat] ?? 0));
+    clearTimeout(syncPlayTimer);
+    syncPlayTimer = setTimeout(() => {
+      if (seq === playSeq && state?.phase === "listen") {
+        play(seq);
+      }
+    }, waitMs);
+    render();
+  }
   if (msg.type === "armed" && msg.n === state?.number) {
     armed = true;
     render();
@@ -1226,7 +1457,6 @@ async function speech(direct) {
   if (!myTurn() || state?.answerMode === "choice") return;
 
   const targetMode = direct ? "speak" : "dictate";
-  // iPhone / 行動裝置支援「講完再撳一下即刻完成辨識」
   if (recognition && activeMicMode === targetMode) {
     clearTimeout(silenceTimer);
     try {
@@ -1270,7 +1500,9 @@ async function speech(direct) {
     const cleanPrimary = String(primaryText || "").trim();
     const candidates = [
       ...new Set(
-        [...alts, cleanPrimary].map((s) => String(s || "").trim()).filter(Boolean),
+        [...alts, cleanPrimary]
+          .map((s) => String(s || "").trim())
+          .filter(Boolean),
       ),
     ];
     if (!candidates.length) {
@@ -1350,7 +1582,6 @@ async function speech(direct) {
         rec.stop();
       } catch {}
     } else if (latestText) {
-      // iOS Safari 靜音自動結算計時器
       silenceTimer = setTimeout(() => {
         try {
           rec.stop();
@@ -1386,7 +1617,6 @@ async function speech(direct) {
       recognition = null;
       activeMicMode = null;
     }
-    // iOS Safari 結束時若未標記 isFinal，直接採用最後擷取到嘅語音文字
     if (!finalized && latestText) {
       applyTranscript(latestAlts, latestText);
       return;
@@ -1580,7 +1810,6 @@ function buildEndPodium({ compact = false } = {}) {
   wrap.append(make("div", "🏆 " + bannerText, "champion-banner"));
 
   const podium = make("div", undefined, "podium");
-  // 頒獎台視覺排列：亞軍(左) · 冠軍(中) · 季軍(右)
   const slots =
     ranked.length === 1
       ? [{ entry: ranked[0], step: 1 }]
@@ -1637,6 +1866,9 @@ function stagePromptText() {
   if (phase === "answer") return playerName(state.owner) + " · " + t("answer");
   if (phase === "reveal")
     return t(state.reason === "skip" ? "skipResult" : state.reason);
+  if (phase === "listen" && (localAutoplayBlocked || blockedSeats.size > 0)) {
+    return localAutoplayBlocked ? t("tapUnlockPlay") : t("wait");
+  }
   return t(
     { end: "finish", listen: "listen", prepare: "prepare" }[phase] || "wait",
   );
@@ -1795,10 +2027,12 @@ function renderTabletop() {
       const subRow = make("div", undefined, "tt-subrow");
       if (phase === "listen") {
         subRow.append(
-          button(t(armed || audioPlaying ? "replay" : "play"), () => {
-            player.unlock();
-            play();
-          }),
+          localAutoplayBlocked
+            ? button(t("tapUnlockPlay"), tapToUnlockAndSync, "unlock-play-btn")
+            : button(t(armed || audioPlaying ? "replay" : "play"), () => {
+                player.unlock();
+                play();
+              }),
         );
       } else if (mediaFailed && media) {
         subRow.append(
@@ -1903,26 +2137,36 @@ function render() {
   solvedBox.replaceChildren(...solvedNodes);
 
   if (phase === "listen") {
-    state.players.forEach((p, i) => {
-      if (room && i !== room.seat) return;
-      const b = button(p.name + " · " + t("buzz"), () => buzz(i), "buzz");
-      b.dataset.seat = i;
-      b.onpointerdown = (e) => {
-        if (e.button === 0 && !b.disabled) buzz(i);
-      };
-      b.disabled = !armed || !p.lives || state.attempted.includes(i);
-      act.append(b);
-    });
-    act.append(
-      button(t(armed || audioPlaying ? "replay" : "play"), () => {
-        player.unlock();
-        play();
-      }),
-    );
-    if (room && audioPlaying && !armed) result.textContent = t("wait");
-    if (last)
+    if (localAutoplayBlocked) {
+      act.append(
+        button(t("tapUnlockPlay"), tapToUnlockAndSync, "primary unlock-play-btn"),
+      );
+    } else {
+      state.players.forEach((p, i) => {
+        if (room && i !== room.seat) return;
+        const b = button(p.name + " · " + t("buzz"), () => buzz(i), "buzz");
+        b.dataset.seat = i;
+        b.onpointerdown = (e) => {
+          if (e.button === 0 && !b.disabled) buzz(i);
+        };
+        b.disabled = !armed || !p.lives || state.attempted.includes(i);
+        act.append(b);
+      });
+      if (!room || armed) {
+        act.append(
+          button(t(armed || audioPlaying ? "replay" : "play"), () => {
+            player.unlock();
+            play();
+          }),
+        );
+      }
+    }
+    if (room && !armed && !localAutoplayBlocked) {
+      result.textContent = t("wait");
+    } else if (last) {
       result.textContent =
         playerName(last.player) + " " + formatDelta(last.delta);
+    }
   }
 
   if (mediaFailed && media && ["prepare", "listen"].includes(phase)) {
@@ -1970,6 +2214,7 @@ document.addEventListener("visibilitychange", () => {
 });
 window.addEventListener("pagehide", () => {
   stopCelebration();
+  stopPingLoop();
   stopMic(true);
   stopSound();
   room?.close();
