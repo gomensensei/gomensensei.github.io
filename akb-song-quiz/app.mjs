@@ -137,7 +137,6 @@ const player = createCluePlayer({
   },
 });
 
-// iOS Safari 必須於 touchend 或 click 觸發解鎖先會獲得持久音訊授權
 function unlockOnGesture() {
   if (!player.isUnlocked()) player.unlock();
   sfx.unlock();
@@ -291,18 +290,15 @@ function pools(cat = config.category, forOnline = Boolean(room)) {
   const mainIds = subset
     .filter((s) =>
       pureAudioOnly
-        ? localSources.has(s.id) || s.apple || s.title
-        : localSources.has(s.id) || s.video || s.apple,
+        ? localSources.has(s.id) || Boolean(s.apple)
+        : localSources.has(s.id) || Boolean(s.video) || Boolean(s.apple),
     )
     .map((s) => s.id);
   const trioIds = subset
-    .filter(
-      (s) =>
-        (localSources.has(s.id) &&
-          Number.isFinite(chorusCues[s.id]) &&
-          chorusCues[s.id] >= 0) ||
-        s.apple ||
-        s.title,
+    .filter((s) =>
+      pureAudioOnly
+        ? localSources.has(s.id) || Boolean(s.apple)
+        : localSources.has(s.id) || Boolean(s.apple) || Boolean(s.video),
     )
     .map((s) => s.id);
   return { intro: mainIds, outro: mainIds, trio: trioIds };
@@ -746,7 +742,6 @@ $("copy").onclick = async () => {
   }
 };
 
-// 房主計算每位玩家網絡延遲並同步排程開播，消除兩機時間差
 function scheduleRoomPlay(rearm = false) {
   if (!room?.host || state?.phase !== "listen") return;
   const seq = ++playSeq;
@@ -888,7 +883,6 @@ async function start() {
 $("start").onclick = start;
 $("roomStart").onclick = start;
 
-// 連線模式由房主預先解析統一 .m4a 串流網址，確保 iPhone 與 Android 播放完全相同音源
 async function resolveOnlinePreviewUrls(ids) {
   const settled = await Promise.all(
     ids.map(async (id) => {
@@ -915,7 +909,7 @@ async function dispatchClue() {
   const roundNum = state.number;
 
   if (room?.host) {
-    while (clueAttempt < 10) {
+    while (clueAttempt < 25) {
       const ids = game.clue;
       const { badIds, urls } = await resolveOnlinePreviewUrls(ids);
       if (!state || state.number !== roundNum || state.phase !== "prepare")
@@ -957,7 +951,7 @@ async function retryClue(badIds = []) {
     !owner() ||
     !game ||
     state?.phase !== "prepare" ||
-    clueAttempt >= 10 ||
+    clueAttempt >= 25 ||
     !game.replace(badIds)
   ) {
     mediaFailed = true;

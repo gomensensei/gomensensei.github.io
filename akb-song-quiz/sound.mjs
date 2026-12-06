@@ -2,7 +2,7 @@ import { cleanSongTitle, normalize } from "./songs.mjs";
 
 const INTRO_TRIO_SECONDS = 30;
 const OUTRO_SECONDS = 15;
-const TRIO_VOLUME = 0.35;
+const TRIO_VOLUME = 0.28;
 const clipSecondsFor = (section) =>
   section === "outro" ? OUTRO_SECONDS : INTRO_TRIO_SECONDS;
 
@@ -91,7 +91,7 @@ function jsonpRequest(url, signal) {
     const script = document.createElement("script");
     const timer = setTimeout(
       () => cleanup(() => reject(Error("itunes timeout"))),
-      7000,
+      6500,
     );
     function cleanup(done) {
       clearTimeout(timer);
@@ -114,7 +114,7 @@ function jsonpRequest(url, signal) {
 async function fetchItunesJson(url, signal) {
   try {
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 4500);
+    const timer = setTimeout(() => ctrl.abort(), 4000);
     const onAbort = () => ctrl.abort();
     signal?.addEventListener("abort", onAbort, { once: true });
     try {
@@ -140,7 +140,9 @@ export async function getItunesMeta(song, signal) {
     let picked = null;
     const appleIds = [
       ...new Set(
-        [...(song.apples || []), song.apple].map((x) => String(x || "").trim()).filter(Boolean),
+        [...(song.apples || []), song.apple]
+          .map((x) => String(x || "").trim())
+          .filter(Boolean),
       ),
     ];
 
@@ -163,22 +165,28 @@ export async function getItunesMeta(song, signal) {
     if (!picked?.previewUrl && song.title) {
       const clean = cleanSongTitle(song.title);
       const target = normalize(clean);
-      const url =
-        "https://itunes.apple.com/search?term=" +
-        encodeURIComponent("AKB48 " + clean) +
-        "&country=jp&media=music&entity=song&limit=8";
-      const data = await fetchItunesJson(url, signal);
-      const candidates = (data?.results || []).filter(
-        (r) => r.previewUrl && !NON_VOCAL_RE.test(r.trackName || ""),
-      );
-      picked =
-        candidates.find(
-          (r) => normalize(cleanSongTitle(r.trackName || "")) === target,
-        ) ||
-        candidates.find((r) =>
-          normalize(r.trackName || "").startsWith(target),
-        ) ||
-        picked;
+      for (const countryParam of ["&country=jp", ""]) {
+        const url =
+          "https://itunes.apple.com/search?term=" +
+          encodeURIComponent("AKB48 " + clean) +
+          countryParam +
+          "&media=music&entity=song&limit=8";
+        const data = await fetchItunesJson(url, signal);
+        const candidates = (data?.results || []).filter(
+          (r) => r.previewUrl && !NON_VOCAL_RE.test(r.trackName || ""),
+        );
+        const hit =
+          candidates.find(
+            (r) => normalize(cleanSongTitle(r.trackName || "")) === target,
+          ) ||
+          candidates.find((r) =>
+            normalize(r.trackName || "").startsWith(target),
+          );
+        if (hit) {
+          picked = hit;
+          break;
+        }
+      }
     }
 
     if (!picked) return { previewUrl: "", artworkUrl: "" };
@@ -604,7 +612,6 @@ function createAudioSlot(onClipEnded) {
     slotVolume = 1;
   }
 
-  // WebKit 必須以 muted = false 有聲模式觸發 play() 先會真正解除 iOS 自動播放限制
   function unlock() {
     if (unlocked || active) return;
     const unlockGen = generation;
@@ -646,7 +653,11 @@ function createAudioSlot(onClipEnded) {
 
   function waitForMetadata(signal) {
     return new Promise((resolve, reject) => {
-      if (Number.isFinite(audio.duration) && audio.duration > 0 && audio.readyState >= 1) {
+      if (
+        Number.isFinite(audio.duration) &&
+        audio.duration > 0 &&
+        audio.readyState >= 1
+      ) {
         return resolve();
       }
       const finish = (fn, value) => {
@@ -721,7 +732,6 @@ function createAudioSlot(onClipEnded) {
 
     end = Math.min(audio.duration, start + clipLen);
 
-    // iOS Safari 暫停狀態下 seek 遠端串流未必即時派發 seeked，設 350ms 上限避免卡死
     if (start > 0) {
       await new Promise((resolve) => {
         const done = () => {
@@ -816,12 +826,12 @@ export function createCluePlayer({ onEnded } = {}) {
     }
   }
 
-  const ytSlot = createYouTubeSlot(0, handleSlotEnded);
+  const ytSlots = [0, 1, 2].map((i) => createYouTubeSlot(i, handleSlotEnded));
   const audioSlots = [0, 1, 2].map(() => createAudioSlot(handleSlotEnded));
 
   if (!isIOSDevice()) {
     loadYouTubeAPI()
-      .then(() => ytSlot.unlock())
+      .then(() => ytSlots[0].unlock())
       .catch(() => {});
   }
 
@@ -834,7 +844,7 @@ export function createCluePlayer({ onEnded } = {}) {
     abortCtrl?.abort();
     abortCtrl = null;
     shield.stop();
-    ytSlot.clear();
+    ytSlots.forEach((y) => y.clear());
     audioSlots.forEach((a) => a.clear());
     activeSlots = [];
     finishedCount = 0;
@@ -842,7 +852,7 @@ export function createCluePlayer({ onEnded } = {}) {
 
   function unlock() {
     shield.unlock();
-    ytSlot.unlock();
+    ytSlots[0].unlock();
     audioSlots.forEach((a) => a.unlock());
   }
 
@@ -857,23 +867,44 @@ export function createCluePlayer({ onEnded } = {}) {
     const preferPureAudio = forceAudio || isIOSDevice();
 
     if (section === "trio") {
-      const chosen = audioSlots.slice(0, tracks.length);
+      const preparedSlots = Array(tracks.length).fill(null);
       const results = await Promise.allSettled(
         tracks.map(async (track, i) => {
           if (track.localUrl) {
-            await chosen[i].prepare(
+            await audioSlots[i].prepare(
               track.localUrl,
               "trio",
               track.cue,
               false,
               signal,
             );
+            preparedSlots[i] = audioSlots[i];
             return;
           }
+
           const previewUrl =
-            track.previewUrl || (await getItunesMeta(track, signal))?.previewUrl;
-          if (!previewUrl) throw Error("no itunes preview");
-          await chosen[i].prepare(previewUrl, "trio", 0, true, signal);
+            track.previewUrl ||
+            (await getItunesMeta(track, signal).catch(() => null))?.previewUrl;
+          if (previewUrl) {
+            await audioSlots[i].prepare(previewUrl, "trio", 0, true, signal);
+            preparedSlots[i] = audioSlots[i];
+            return;
+          }
+
+          // 電腦與 Android 若該曲無 iTunes 試聽，自動改用獨立 YouTube 副歌軌道（28% 音量）補位
+          if (!preferPureAudio && track.video) {
+            await ytSlots[i].prepare(
+              track.video,
+              "trio",
+              track.cue,
+              false,
+              signal,
+            );
+            preparedSlots[i] = ytSlots[i];
+            return;
+          }
+
+          throw Error("no trio source");
         }),
       );
       const failed = results
@@ -885,7 +916,7 @@ export function createCluePlayer({ onEnded } = {}) {
         err.badIds = failed;
         throw err;
       }
-      activeSlots = chosen;
+      activeSlots = preparedSlots;
       return;
     }
 
@@ -916,7 +947,6 @@ export function createCluePlayer({ onEnded } = {}) {
         return;
       }
 
-      // iPhone / iPad 或線上對戰直接使用原生 Audio 串流，避開跨網域 IFrame 封鎖與時間差
       if (preferPureAudio) {
         const meta = await getItunesMeta(track, signal);
         if (!meta?.previewUrl) throw Error("no itunes preview");
@@ -927,8 +957,8 @@ export function createCluePlayer({ onEnded } = {}) {
 
       if (track.video) {
         try {
-          await ytSlot.prepare(track.video, section, track.cue, true, signal);
-          activeSlots = [ytSlot];
+          await ytSlots[0].prepare(track.video, section, track.cue, true, signal);
+          activeSlots = [ytSlots[0]];
           return;
         } catch (ytErr) {
           if (signal.aborted) throw ytErr;
@@ -945,14 +975,14 @@ export function createCluePlayer({ onEnded } = {}) {
             return;
           }
           if (ytErr?.message === "yt-is-mv") {
-            await ytSlot.prepare(
+            await ytSlots[0].prepare(
               track.video,
               section,
               track.cue,
               false,
               signal,
             );
-            activeSlots = [ytSlot];
+            activeSlots = [ytSlots[0]];
             return;
           }
           throw ytErr;
