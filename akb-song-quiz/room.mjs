@@ -57,7 +57,7 @@ export async function connectRoom({
   }
   signal.addEventListener("abort", close, { once: true });
   const ready = new Promise((resolve, reject) => {
-    const timeout = later(() => fail("network"), 18000);
+    const timeout = later(() => fail("network"), 25000);
     function fail(reason) {
       if (closed) return;
       close();
@@ -100,7 +100,14 @@ export async function connectRoom({
       if (!closed) fail(e.type === "unavailable-id" ? "collision" : "network");
     });
     peer.on("disconnected", () => {
-      if (!closed) fail("network");
+      if (closed || peer.destroyed) return;
+      // Only signaling WebSocket dropped (common when switching apps on iOS);
+      // keep active WebRTC DataChannels alive and attempt to reconnect signaling.
+      try {
+        peer.reconnect();
+      } catch {
+        if (!links.size && seat === null) fail("network");
+      }
     });
     peer.on("open", () => {
       if (host) {
@@ -111,7 +118,7 @@ export async function connectRoom({
       }
       const conn = peer.connect("tool48-music-v3-" + code, {
         reliable: true,
-        serialization: "binary",
+        serialization: "json",
       });
       links.set(0, conn);
       conn.on("data", (m) => {
@@ -129,7 +136,7 @@ export async function connectRoom({
         }
         onData(0, m);
       });
-      conn.on("close", () => fail("left"));
+      conn.on("close", () => fail(seat === null ? "network" : "left"));
       conn.on("error", () => fail("network"));
     });
     peer.on("connection", (c) => {

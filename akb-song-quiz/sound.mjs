@@ -608,12 +608,49 @@ function createAudioSlot(onClipEnded) {
   let preparing = false;
   let hasSource = false;
   let unlocked = false;
+  let slotSection = "intro";
+  let slotCue = 0;
+  let slotIsPreview = true;
+  let metaPending = false;
+  let muteSafetyTimer;
   let timer;
+
+  function scheduleStopTimer() {
+    clearTimeout(timer);
+    if (!active || audio.paused) return;
+    timer = setTimeout(
+      () => pause(true),
+      Math.max(20, (end - (audio.currentTime || 0)) * 1000),
+    );
+  }
+
+  function applyResolvedDuration() {
+    const clipLen = clipSecondsFor(slotSection);
+    if (slotSection === "trio") {
+      start = slotIsPreview
+        ? 0
+        : Number.isFinite(slotCue) &&
+            slotCue >= 0 &&
+            slotCue + clipLen <= audio.duration + 0.1
+          ? slotCue
+          : Math.max(
+              0,
+              Math.min(audio.duration - clipLen, audio.duration * 0.35),
+            );
+    } else if (slotSection === "outro") {
+      start = Math.max(0, audio.duration - clipLen);
+    } else {
+      start = 0;
+    }
+    end = Math.min(audio.duration, start + clipLen);
+  }
 
   function pause(notify = false) {
     const wasActive = active;
     active = false;
     clearTimeout(timer);
+    clearTimeout(muteSafetyTimer);
+    audio.muted = false;
     audio.pause();
     if (notify && wasActive) onClipEnded?.();
   }
@@ -631,6 +668,10 @@ function createAudioSlot(onClipEnded) {
     pause(false);
     hasSource = false;
     preparing = false;
+    metaPending = false;
+    slotSection = "intro";
+    slotCue = 0;
+    slotIsPreview = true;
     start = 0;
     end = 0;
     slotVolume = 1;
@@ -670,14 +711,14 @@ function createAudioSlot(onClipEnded) {
     );
   }
 
-  function waitForMetadata(signal, expectedGen) {
+  function waitForMetadata(signal, expectedGen, allowDeferred) {
     return new Promise((resolve, reject) => {
       if (
         expectedGen === generation &&
         isRealDuration() &&
         audio.readyState >= 1
       ) {
-        return resolve();
+        return resolve(true);
       }
       const finish = (fn, value) => {
         clearTimeout(timeout);
@@ -685,25 +726,34 @@ function createAudioSlot(onClipEnded) {
         audio.removeEventListener("canplay", success);
         audio.removeEventListener("durationchange", onDur);
         audio.removeEventListener("error", fail);
-        signal?.removeEventListener("abort", fail);
+        signal?.removeEventListener("abort", abortFail);
         fn(value);
       };
       const success = () => {
         if (expectedGen !== generation) return fail();
-        if (isRealDuration()) finish(resolve);
+        if (isRealDuration()) finish(resolve, true);
       };
       const onDur = () => {
         if (expectedGen !== generation) return fail();
-        if (isRealDuration()) finish(resolve);
+        if (isRealDuration()) finish(resolve, true);
       };
+      const abortFail = () => finish(reject, Error("aborted"));
       const fail = () => finish(reject, Error("clue unavailable"));
-      const timeout = setTimeout(fail, 10000);
+      const onTimeout = () => {
+        if (allowDeferred && expectedGen === generation && !audio.error) {
+          // iOS Safari often defers loading new remote audio URLs until play() is called.
+          finish(resolve, false);
+        } else {
+          fail();
+        }
+      };
+      const timeout = setTimeout(onTimeout, allowDeferred ? 3000 : 9000);
       audio.addEventListener("loadedmetadata", success);
       audio.addEventListener("canplay", success);
       audio.addEventListener("durationchange", onDur);
       audio.addEventListener("error", fail);
-      signal?.addEventListener("abort", fail);
-      if (signal?.aborted) fail();
+      signal?.addEventListener("abort", abortFail);
+      if (signal?.aborted) abortFail();
     });
   }
 
@@ -711,6 +761,9 @@ function createAudioSlot(onClipEnded) {
     clear();
     const current = generation;
     const clipLen = clipSecondsFor(section);
+    slotSection = section;
+    slotCue = cue;
+    slotIsPreview = isPreview;
     slotVolume = section === "trio" ? TRIO_VOLUME : 1;
     audio.muted = false;
     audio.volume = slotVolume;
@@ -722,36 +775,24 @@ function createAudioSlot(onClipEnded) {
       // read stale duration/readyState from the silent unlock WAV.
       audio.src = url;
       audio.load();
-      await waitForMetadata(signal, current);
+      const metaReady = await waitForMetadata(signal, current, isPreview);
 
-      if (
-        current !== generation ||
-        signal?.aborted ||
-        !isRealDuration()
-      ) {
+      if (current !== generation || signal?.aborted) {
         throw Error("clue unavailable");
       }
 
-      if (section === "trio") {
-        start = isPreview
-          ? 0
-          : Number.isFinite(cue) &&
-              cue >= 0 &&
-              cue + clipLen <= audio.duration + 0.1
-            ? cue
-            : Math.max(
-                0,
-                Math.min(audio.duration - clipLen, audio.duration * 0.35),
-              );
-      } else if (section === "outro") {
-        start = Math.max(0, audio.duration - clipLen);
+      if (metaReady && isRealDuration()) {
+        metaPending = false;
+        applyResolvedDuration();
+      } else if (isPreview && !audio.error) {
+        metaPending = true;
+        start = section === "outro" ? clipLen : 0;
+        end = start + clipLen;
       } else {
-        start = 0;
+        throw Error("clue unavailable");
       }
 
-      end = Math.min(audio.duration, start + clipLen);
-
-      if (start > 0) {
+      if (start > 0 && !metaPending) {
         await new Promise((resolve) => {
           const done = () => {
             clearTimeout(t);
@@ -772,30 +813,46 @@ function createAudioSlot(onClipEnded) {
     }
   }
 
+  function syncDeferredMeta() {
+    if (!metaPending || !isRealDuration()) return;
+    metaPending = false;
+    applyResolvedDuration();
+    if (start > 0 && Math.abs((audio.currentTime || 0) - start) > 0.6) {
+      try {
+        audio.currentTime = start;
+      } catch {}
+    }
+    audio.muted = false;
+    clearTimeout(muteSafetyTimer);
+    if (active) scheduleStopTimer();
+  }
+
+  audio.addEventListener("loadedmetadata", syncDeferredMeta);
+  audio.addEventListener("durationchange", syncDeferredMeta);
   audio.addEventListener("timeupdate", () => {
     if (active && !audio.paused && audio.currentTime >= end) pause(true);
   });
   audio.addEventListener("ended", () => {
     if (active) pause(true);
   });
-  audio.addEventListener("playing", () => {
-    if (!active) return;
-    clearTimeout(timer);
-    timer = setTimeout(
-      () => pause(true),
-      Math.max(20, (end - audio.currentTime) * 1000),
-    );
-  });
+  audio.addEventListener("playing", scheduleStopTimer);
   audio.addEventListener("waiting", () => clearTimeout(timer));
 
   async function play() {
     const current = generation;
     pause(false);
     active = true;
-    audio.muted = false;
+    const hideIntroUntilSeek = metaPending && slotSection === "outro";
+    audio.muted = hideIntroUntilSeek;
     audio.volume = slotVolume;
+    if (hideIntroUntilSeek) {
+      clearTimeout(muteSafetyTimer);
+      muteSafetyTimer = setTimeout(() => {
+        audio.muted = false;
+      }, 1500);
+    }
     try {
-      if (Math.abs((audio.currentTime || 0) - start) > 0.25) {
+      if (!metaPending && Math.abs((audio.currentTime || 0) - start) > 0.25) {
         audio.currentTime = start;
       }
     } catch {}
@@ -804,6 +861,8 @@ function createAudioSlot(onClipEnded) {
       unlocked = true;
     } catch (err) {
       active = false;
+      clearTimeout(muteSafetyTimer);
+      audio.muted = false;
       if (isAutoplayError(err)) {
         unlocked = false;
         const blockErr = Error("autoplay blocked");
@@ -816,8 +875,13 @@ function createAudioSlot(onClipEnded) {
       pause(false);
       throw Error("stale");
     }
+    if (metaPending && isRealDuration()) syncDeferredMeta();
     try {
-      if (start > 0 && Math.abs((audio.currentTime || 0) - start) > 0.6) {
+      if (
+        !metaPending &&
+        start > 0 &&
+        Math.abs((audio.currentTime || 0) - start) > 0.6
+      ) {
         audio.currentTime = start;
       }
     } catch {}

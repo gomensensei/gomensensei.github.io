@@ -703,7 +703,15 @@ async function roomOpen(host, code) {
     lobbyInfo();
     message("");
   } catch (e) {
-    if (!ctrl.signal.aborted) leave(e.message === "full" ? "full" : "network");
+    if (!ctrl.signal.aborted) {
+      leave(
+        e.message === "full"
+          ? "full"
+          : e.message === "left"
+            ? "left"
+            : "network",
+      );
+    }
   }
 }
 
