@@ -775,7 +775,10 @@ function handleSeatPlayBlocked(seatId) {
   blockedSeats.add(seatId);
   armed = false;
   heard = new Set();
-  stopSound();
+  clearTimeout(syncPlayTimer);
+  syncPlayTimer = null;
+  audioPlaying = false;
+  player.rewind();
   room.broadcast({ type: "pauseSync", n: state.number });
   render();
 }
@@ -1077,7 +1080,17 @@ function audible() {
 }
 
 async function play(expectedSeq = playSeq) {
-  if (state?.phase !== "listen" || document.hidden) return;
+  if (state?.phase !== "listen") return;
+  if (document.hidden) {
+    audioPlaying = false;
+    localAutoplayBlocked = true;
+    if (room) {
+      if (room.host) handleSeatPlayBlocked(0);
+      else room.send({ type: "playBlocked", n: state.number });
+    }
+    render();
+    return;
+  }
   const token = loadToken;
   try {
     await player.play();
@@ -1180,8 +1193,21 @@ function receive(id, msg) {
     }
     if (msg.type === "unblocked" && state.phase === "listen") {
       blockedSeats.delete(id);
-      if (blockedSeats.size === 0 && !localAutoplayBlocked && !audioPlaying) {
-        play(playSeq);
+      if (blockedSeats.size > 0 || localAutoplayBlocked) {
+        // Another player is still blocked: pause the unblocked guest immediately after
+        // their tap-to-play gesture blessed WebKit so nobody listens ahead.
+        room.broadcast({ type: "pauseSync", n: state.number });
+      } else {
+        heard = new Set();
+        room.broadcast({
+          type: "play",
+          n: state.number,
+          seq: playSeq,
+          rearm: true,
+          delays: {},
+          skipSeat: id,
+        });
+        if (!audioPlaying) play(playSeq);
       }
       render();
     }
@@ -1216,13 +1242,20 @@ function receive(id, msg) {
   if (msg.type === "clue") prepare(msg);
   if (msg.type === "pauseSync" && msg.n === state?.number) {
     armed = false;
-    stopSound();
+    clearTimeout(syncPlayTimer);
+    syncPlayTimer = null;
+    audioPlaying = false;
+    player.rewind();
     render();
   }
   if (msg.type === "play" && msg.n === state?.number) {
     const seq = msg.seq ?? ++playSeq;
     playSeq = seq;
     if (msg.rearm) armed = false;
+    if (msg.skipSeat === room.seat && audioPlaying) {
+      render();
+      return;
+    }
     const waitMs = Math.max(0, Number(msg.delays?.[room.seat] ?? 0));
     clearTimeout(syncPlayTimer);
     syncPlayTimer = setTimeout(() => {
@@ -2223,6 +2256,12 @@ function render() {
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
     stopSound();
+    player.invalidateUnlock();
+    if (room && state?.phase === "listen" && !armed) {
+      localAutoplayBlocked = true;
+      if (room.host) handleSeatPlayBlocked(0);
+      else room.send({ type: "playBlocked", n: state.number });
+    }
     if (state) render();
   }
 });

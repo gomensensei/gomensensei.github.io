@@ -6,8 +6,31 @@ const TRIO_VOLUME = 0.28;
 const clipSecondsFor = (section) =>
   section === "outro" ? OUTRO_SECONDS : INTRO_TRIO_SECONDS;
 
-const SILENT_WAV =
-  "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+function makeSilentWav(samples = 400, rate = 8000) {
+  const buf = new ArrayBuffer(44 + samples * 2);
+  const v = new DataView(buf);
+  const w = (o, s) =>
+    [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF");
+  v.setUint32(4, 36 + samples * 2, true);
+  w(8, "WAVE");
+  w(12, "fmt ");
+  v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true);
+  v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true);
+  v.setUint32(28, rate * 2, true);
+  v.setUint16(32, 2, true);
+  v.setUint16(34, 16, true);
+  w(36, "data");
+  v.setUint32(40, samples * 2, true);
+  return (
+    "data:audio/wav;base64," +
+    btoa(String.fromCharCode(...new Uint8Array(buf)))
+  );
+}
+
+const SILENT_WAV = makeSilentWav();
 const NON_VOCAL_RE = /(?:off\s*vocal|カラオケ|instrumental)/i;
 const MV_TITLE_RE = /(?:\bMV\b|Music\s*Video|【MV|PV|予告|ダイジェスト)/i;
 
@@ -71,6 +94,9 @@ function createShieldAudio() {
     },
     stop() {
       a.pause();
+    },
+    invalidateUnlock() {
+      blessed = false;
     },
   };
 }
@@ -579,6 +605,7 @@ function createAudioSlot(onClipEnded) {
   let slotVolume = 1;
   let generation = 0;
   let active = false;
+  let preparing = false;
   let hasSource = false;
   let unlocked = false;
   let timer;
@@ -591,47 +618,41 @@ function createAudioSlot(onClipEnded) {
     if (notify && wasActive) onClipEnded?.();
   }
 
+  function rewind() {
+    pause(false);
+    if (!hasSource) return;
+    try {
+      audio.currentTime = start;
+    } catch {}
+  }
+
   function clear() {
     generation++;
     pause(false);
     hasSource = false;
+    preparing = false;
     start = 0;
     end = 0;
     slotVolume = 1;
   }
 
+  function invalidateUnlock() {
+    unlocked = false;
+  }
+
   function unlock() {
-    if (unlocked || active) return;
+    // Only unlock idle slots using the silent WAV; never trigger playback on a prepared song
+    // (on iOS Safari audio.volume is read-only, so playing a prepared track would leak audio).
+    if (unlocked || active || preparing || hasSource) return;
     const unlockGen = generation;
     audio.muted = false;
-    if (hasSource) {
-      const prevVol = slotVolume;
-      audio.volume = 0.001;
-      const p = audio.play();
-      if (p !== undefined) {
-        p.then(() => {
-          unlocked = true;
-          if (generation === unlockGen && !active) {
-            audio.pause();
-            try {
-              audio.currentTime = start;
-            } catch {}
-            audio.volume = prevVol;
-          }
-        }).catch(() => {
-          audio.volume = prevVol;
-        });
-      }
-      return;
-    }
-
     audio.volume = 0.01;
     audio.src = SILENT_WAV;
     const p = audio.play();
     if (p !== undefined) {
       p.then(() => {
         unlocked = true;
-        if (generation === unlockGen && !active && !hasSource) {
+        if (generation === unlockGen && !active && !preparing && !hasSource) {
           audio.pause();
           audio.currentTime = 0;
         }
@@ -639,11 +660,21 @@ function createAudioSlot(onClipEnded) {
     }
   }
 
-  function waitForMetadata(signal) {
+  function isRealDuration() {
+    const src = audio.currentSrc || audio.src || "";
+    return (
+      src !== SILENT_WAV &&
+      !src.startsWith("data:audio/wav") &&
+      Number.isFinite(audio.duration) &&
+      audio.duration >= 0.5
+    );
+  }
+
+  function waitForMetadata(signal, expectedGen) {
     return new Promise((resolve, reject) => {
       if (
-        Number.isFinite(audio.duration) &&
-        audio.duration > 0 &&
+        expectedGen === generation &&
+        isRealDuration() &&
         audio.readyState >= 1
       ) {
         return resolve();
@@ -658,17 +689,15 @@ function createAudioSlot(onClipEnded) {
         fn(value);
       };
       const success = () => {
-        if (Number.isFinite(audio.duration) && audio.duration > 0) {
-          finish(resolve);
-        }
+        if (expectedGen !== generation) return fail();
+        if (isRealDuration()) finish(resolve);
       };
       const onDur = () => {
-        if (Number.isFinite(audio.duration) && audio.duration > 0) {
-          finish(resolve);
-        }
+        if (expectedGen !== generation) return fail();
+        if (isRealDuration()) finish(resolve);
       };
       const fail = () => finish(reject, Error("clue unavailable"));
-      const timeout = setTimeout(fail, 8000);
+      const timeout = setTimeout(fail, 10000);
       audio.addEventListener("loadedmetadata", success);
       audio.addEventListener("canplay", success);
       audio.addEventListener("durationchange", onDur);
@@ -685,56 +714,61 @@ function createAudioSlot(onClipEnded) {
     slotVolume = section === "trio" ? TRIO_VOLUME : 1;
     audio.muted = false;
     audio.volume = slotVolume;
+    preparing = true;
     hasSource = true;
 
-    const metaPromise = waitForMetadata(signal);
-    audio.src = url;
-    audio.load();
-    await metaPromise;
+    try {
+      // Assign src and call load() BEFORE waiting for metadata so we never
+      // read stale duration/readyState from the silent unlock WAV.
+      audio.src = url;
+      audio.load();
+      await waitForMetadata(signal, current);
 
-    if (
-      current !== generation ||
-      signal?.aborted ||
-      !Number.isFinite(audio.duration) ||
-      audio.duration <= 0
-    ) {
-      throw Error("clue unavailable");
-    }
+      if (
+        current !== generation ||
+        signal?.aborted ||
+        !isRealDuration()
+      ) {
+        throw Error("clue unavailable");
+      }
 
-    if (section === "trio") {
-      start = isPreview
-        ? 0
-        : Number.isFinite(cue) &&
-            cue >= 0 &&
-            cue + clipLen <= audio.duration + 0.1
-          ? cue
-          : Math.max(
-              0,
-              Math.min(audio.duration - clipLen, audio.duration * 0.35),
-            );
-    } else if (section === "outro") {
-      start = Math.max(0, audio.duration - clipLen);
-    } else {
-      start = 0;
-    }
+      if (section === "trio") {
+        start = isPreview
+          ? 0
+          : Number.isFinite(cue) &&
+              cue >= 0 &&
+              cue + clipLen <= audio.duration + 0.1
+            ? cue
+            : Math.max(
+                0,
+                Math.min(audio.duration - clipLen, audio.duration * 0.35),
+              );
+      } else if (section === "outro") {
+        start = Math.max(0, audio.duration - clipLen);
+      } else {
+        start = 0;
+      }
 
-    end = Math.min(audio.duration, start + clipLen);
+      end = Math.min(audio.duration, start + clipLen);
 
-    if (start > 0) {
-      await new Promise((resolve) => {
-        const done = () => {
-          clearTimeout(t);
-          audio.removeEventListener("seeked", done);
-          resolve();
-        };
-        const t = setTimeout(done, 350);
-        audio.addEventListener("seeked", done, { once: true });
-        try {
-          audio.currentTime = start;
-        } catch {
-          done();
-        }
-      });
+      if (start > 0) {
+        await new Promise((resolve) => {
+          const done = () => {
+            clearTimeout(t);
+            audio.removeEventListener("seeked", done);
+            resolve();
+          };
+          const t = setTimeout(done, 450);
+          audio.addEventListener("seeked", done, { once: true });
+          try {
+            audio.currentTime = start;
+          } catch {
+            done();
+          }
+        });
+      }
+    } finally {
+      if (current === generation) preparing = false;
     }
   }
 
@@ -778,12 +812,12 @@ function createAudioSlot(onClipEnded) {
       }
       throw err;
     }
-    if (current !== generation) {
+    if (current !== generation || !active) {
       pause(false);
       throw Error("stale");
     }
     try {
-      if (start > 0 && Math.abs((audio.currentTime || 0) - start) > 1.2) {
+      if (start > 0 && Math.abs((audio.currentTime || 0) - start) > 0.6) {
         audio.currentTime = start;
       }
     } catch {}
@@ -794,8 +828,10 @@ function createAudioSlot(onClipEnded) {
     prepare,
     play,
     pause: () => pause(false),
+    rewind,
     clear,
     unlock,
+    invalidateUnlock,
     isUnlocked: () => unlocked,
   };
 }
@@ -824,6 +860,16 @@ export function createCluePlayer({ onEnded } = {}) {
   function pause() {
     shield.stop();
     activeSlots.forEach((p) => p.pause());
+  }
+
+  function rewind() {
+    shield.stop();
+    activeSlots.forEach((p) => p.rewind?.());
+  }
+
+  function invalidateUnlock() {
+    shield.invalidateUnlock();
+    audioSlots.forEach((a) => a.invalidateUnlock());
   }
 
   function clear() {
@@ -961,7 +1007,7 @@ export function createCluePlayer({ onEnded } = {}) {
   async function play() {
     if (!activeSlots.length) throw Error("not prepared");
     finishedCount = 0;
-    shield.start();
+    if (activeSlots.includes(ytSlot)) shield.start();
     try {
       await Promise.all(activeSlots.map((p) => p.play()));
     } catch (error) {
@@ -970,5 +1016,14 @@ export function createCluePlayer({ onEnded } = {}) {
     }
   }
 
-  return { unlock, isUnlocked, clear, pause, prepare, play };
+  return {
+    unlock,
+    invalidateUnlock,
+    isUnlocked,
+    clear,
+    pause,
+    rewind,
+    prepare,
+    play,
+  };
 }
