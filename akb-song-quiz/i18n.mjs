@@ -157,7 +157,7 @@ const rows = {
   rotateSeat:
     "旋轉座位方向|旋转座位方向|Rotate seat|向きを回転|좌석 회전|หมุนที่นั่ง|Putar kursi",
   you: "你|你|You|あなた|나|คุณ|Anda",
-  fan: "Tool48 非官方粉絲遊戲|Tool48 非官方粉丝游戏|Tool48 fan game|Tool48 非公式ファンゲーム|Tool48 비공식 팬 게임|แฟนเกม Tool48|Gim penggemar Tool48",
+ fan: "本非官方粉絲網站由粉絲 ゴメン先生(gomensensei) 製作。圖片及相關素材版權屬於 AKB48 與 DH Co., Ltd. 使用音源來自 YouTube Music 及 Apple Music 官方頻道。|本非官方粉丝网站由粉丝 ゴメン先生(gomensensei) 制作。图片及相关素材版权属于 AKB48 与 DH Co., Ltd. 使用音源来自 YouTube Music 及 Apple Music 官方频道。|This unofficial fan site is created by fan ゴメン先生 (gomensensei). Images and related materials are copyrighted by AKB48 and DH Co., Ltd. Audio sources are streamed from official YouTube Music and Apple Music channels.|本非公式ファンサイトはファンのゴメン先生（gomensensei）が制作しています。画像および関連素材の著作権は AKB48 および DH Co., Ltd. に帰属します。使用音源は YouTube Music および Apple Music の公式チャンネルより取得しています。|본 비공식 팬 사이트는 팬 ゴメン先生(gomensensei)이 제작했습니다. 이미지 및 관련 소재의 저작권은 AKB48 및 DH Co., Ltd.에 있으며, 사용된 음원은 YouTube Music 및 Apple Music 공식 채널에서 제공됩니다.|เว็บไซต์แฟนคลับอย่างไม่เป็นทางการนี้จัดทำโดยแฟนคลับ ゴメン先生 (gomensensei) ลิขสิทธิ์รูปภาพและสื่อที่เกี่ยวข้องเป็นของ AKB48 และ DH Co., Ltd. แหล่งเสียงที่ใช้มาจากช่องทางการของ YouTube Music และ Apple Music|Situs penggemar tidak resmi ini dibuat oleh penggemar ゴメン先生 (gomensensei). Hak cipta gambar dan materi terkait dimiliki oleh AKB48 dan DH Co., Ltd. Sumber audio berasal dari kanal resmi YouTube Music dan Apple Music.",
 };
 
 export function locale(value = "") {
