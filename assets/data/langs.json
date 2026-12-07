@@ -76,6 +76,10 @@
             {
               "label": "小遊戲",
               "url": "/akb_mini_games_2026/"
+            },
+            {
+              "label": "樂曲搶答",
+              "url": "/akb-song-quiz/"
             }
           ]
         },
@@ -148,6 +152,14 @@
         "label": "短時間互動",
         "visual": "game",
         "desc": "AKB48 主題小遊戲；本機遊玩，登入後可備份 level、XP 與成員圖鑑進度。"
+      },
+      {
+        "name": "AKB楽曲愛選手権",
+        "shortName": "樂曲搶答",
+        "url": "/akb-song-quiz/",
+        "label": "1–4 人競猜歌名",
+        "visual": "game",
+        "desc": "1–4 人競猜歌名"
       }
     ],
     "privacy": {
@@ -299,6 +311,10 @@
             {
               "label": "小游戏",
               "url": "/akb_mini_games_2026/"
+            },
+            {
+              "label": "乐曲抢答",
+              "url": "/akb-song-quiz/"
             }
           ]
         },
@@ -371,6 +387,14 @@
         "label": "短时间互动",
         "visual": "game",
         "desc": "AKB48 主题小游戏；本机游玩，登录后可备份 level、XP 与成员图鉴进度。"
+      },
+      {
+        "name": "AKB楽曲愛選手権",
+        "shortName": "乐曲抢答",
+        "url": "/akb-song-quiz/",
+        "label": "1–4 人竞猜歌名",
+        "visual": "game",
+        "desc": "1–4 人竞猜歌名"
       }
     ],
     "privacy": {
@@ -522,6 +546,10 @@
             {
               "label": "Games",
               "url": "/akb_mini_games_2026/"
+            },
+            {
+              "label": "Song Quiz",
+              "url": "/akb-song-quiz/"
             }
           ]
         },
@@ -594,6 +622,14 @@
         "label": "Quick interactions",
         "visual": "game",
         "desc": "Small AKB48-themed games with optional backup for level, XP, and member dex progress."
+      },
+      {
+        "name": "AKB楽曲愛選手権",
+        "shortName": "Song Quiz",
+        "url": "/akb-song-quiz/",
+        "label": "Name the song · 1–4 players",
+        "visual": "game",
+        "desc": "Name the song · 1–4 players"
       }
     ],
     "privacy": {
@@ -745,6 +781,10 @@
             {
               "label": "ミニゲーム",
               "url": "/akb_mini_games_2026/"
+            },
+            {
+              "label": "楽曲愛選手権",
+              "url": "/akb-song-quiz/"
             }
           ]
         },
@@ -817,6 +857,14 @@
         "label": "短時間で遊べる",
         "visual": "game",
         "desc": "AKB48 テーマのミニゲーム。level、XP、メンバー図鑑進捗を任意でバックアップできます。"
+      },
+      {
+        "name": "AKB楽曲愛選手権",
+        "shortName": "楽曲愛選手権",
+        "url": "/akb-song-quiz/",
+        "label": "1〜4人で早押し対戦",
+        "visual": "game",
+        "desc": "1〜4人で早押し対戦"
       }
     ],
     "privacy": {
@@ -968,6 +1016,10 @@
             {
               "label": "미니 게임",
               "url": "/akb_mini_games_2026/"
+            },
+            {
+              "label": "악곡 퀴즈",
+              "url": "/akb-song-quiz/"
             }
           ]
         },
@@ -1040,6 +1092,14 @@
         "label": "짧은 인터랙션",
         "visual": "game",
         "desc": "AKB48 테마 미니 게임이며 level, XP, 멤버 도감 진행도를 선택적으로 백업할 수 있습니다."
+      },
+      {
+        "name": "AKB楽曲愛選手権",
+        "shortName": "악곡 퀴즈",
+        "url": "/akb-song-quiz/",
+        "label": "1~4인 노래 맞히기",
+        "visual": "game",
+        "desc": "1~4인 노래 맞히기"
       }
     ],
     "privacy": {
@@ -1191,6 +1251,10 @@
             {
               "label": "Games",
               "url": "/akb_mini_games_2026/"
+            },
+            {
+              "label": "เกมทายเพลง",
+              "url": "/akb-song-quiz/"
             }
           ]
         },
@@ -1263,6 +1327,14 @@
         "label": "เล่นสั้น ๆ",
         "visual": "game",
         "desc": "มินิเกมธีม AKB48 พร้อมตัวเลือกสำรอง level, XP และความคืบหน้า member dex"
+      },
+      {
+        "name": "AKB楽曲愛選手権",
+        "shortName": "เกมทายเพลง",
+        "url": "/akb-song-quiz/",
+        "label": "ทายชื่อเพลง 1–4 คน",
+        "visual": "game",
+        "desc": "ทายชื่อเพลง 1–4 คน"
       }
     ],
     "privacy": {
@@ -1414,6 +1486,10 @@
             {
               "label": "Games",
               "url": "/akb_mini_games_2026/"
+            },
+            {
+              "label": "Kuis Lagu",
+              "url": "/akb-song-quiz/"
             }
           ]
         },
@@ -1486,6 +1562,14 @@
         "label": "Interaksi singkat",
         "visual": "game",
         "desc": "Game kecil bertema AKB48 dengan backup opsional untuk level, XP, dan progres member dex."
+      },
+      {
+        "name": "AKB楽曲愛選手権",
+        "shortName": "Kuis Lagu",
+        "url": "/akb-song-quiz/",
+        "label": "Tebak lagu · 1–4 pemain",
+        "visual": "game",
+        "desc": "Tebak lagu · 1–4 pemain"
       }
     ],
     "privacy": {
@@ -1561,3 +1645,4 @@
     }
   }
 }
+
