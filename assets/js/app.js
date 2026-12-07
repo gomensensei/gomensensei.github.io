@@ -11,6 +11,11 @@
     const LEGACY_LANG_KEY = "gomensensei_fantools_lang";
     const SUPABASE_URL = "https://jappifgnjssqxvjodgiv.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_oXfJyHkRtn1BHBw-9ictBQ__01qBCZg";
+    const GUIDE_PATHS = {
+        "/penlightlist/": "penlight", "/akb-garapon/": "garapon", "/akb-seatmap/": "seat",
+        "/48-ticket-generator/": "ticket", "/AKB-MBTI-with-wota/": "mbti",
+        "/akb_mini_games_2026/": "games", "/akb-song-quiz/": "quiz"
+    };
     const DASHBOARD_CARDS = [
         { key: "penlight", url: "/penlightlist/" },
         { key: "garapon", url: "/akb-garapon/" },
@@ -105,8 +110,12 @@
     }
 
     async function init() {
-        langs = await fetchJsonSafe("assets/data/langs.json?v=20260703d", {});
+        langs = await fetchJsonSafe("assets/data/langs.json?v=20261208public", {});
 
+        if (!langs[DEFAULT_LANG] && document.getElementById("book")) {
+            document.querySelector(".book-error").hidden = false;
+            return;
+        }
         if (!langs[currentLang]) currentLang = DEFAULT_LANG;
         bindEvents();
         applyLanguage(currentLang);
@@ -179,6 +188,33 @@
         renderPage(data, page);
         updateMeta(data, page);
         updateActiveNav(page);
+        document.querySelectorAll("[data-i18n-aria]").forEach(node => {
+            const label = getByPath(data, node.dataset.i18nAria);
+            if (label) node.setAttribute("aria-label", label);
+        });
+        const guideTools = (data.tools || []).filter(tool => GUIDE_PATHS[tool.url])
+            .map(tool => ({ ...tool, id: GUIDE_PATHS[tool.url] }));
+        const index = document.querySelector("[data-guide-index]");
+        if (index) {
+            index.setAttribute("aria-label", data.guide.title);
+            index.replaceChildren(...guideTools.map(tool => {
+                const link = document.createElement("a");
+                link.href = "guide.html?tool=" + tool.id;
+                link.textContent = tool.shortName || tool.name;
+                return link;
+            }));
+        }
+        const games = document.querySelector("[data-game-guides]");
+        if (games) {
+            games.setAttribute("aria-label", data.handbook.gameIndex);
+            games.replaceChildren(...Object.entries(data.handbook.gameNames).map(([id, name]) => {
+                const link = document.createElement("a");
+                link.href = "guide.html?tool=games&lesson=" + id;
+                link.textContent = name;
+                return link;
+            }));
+        }
+        document.dispatchEvent(new CustomEvent("tool48-language", { detail: { lang, tools: guideTools } }));
         renderAccountPanel();
         renderDashboard();
 

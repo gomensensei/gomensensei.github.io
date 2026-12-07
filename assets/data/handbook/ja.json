@@ -1,0 +1,718 @@
+{
+  "replay": {
+    "prevSection": "前の区間",
+    "nextSection": "次の区間",
+    "sections": "操作の流れ",
+    "focus": "操作箇所を拡大",
+    "overview": "画面全体を表示",
+    "seek": "再生位置を選択",
+    "transcript": "操作説明をすべて読む",
+    "screenText": "ツールの画面",
+    "grid": "人数を選び、増減ボタンで枠を一つずつ調整します。減らすときは末尾のメンバーを確認しましょう。",
+    "roster": "枠を押してメンバーを選ぶと、その枠に写真が入ります。枠の × で外し、表題も編集できます。",
+    "orderExport": "応援色または期別で並べ替え、その順番で名簿をダウンロードします。",
+    "localList": "端末保存を開いて名簿を保存します。次回、同じブラウザーで読み込むと編集を続けられます。",
+    "login": "メール確認後、アドレスとパスワードでログインします。同じメニューから再設定メールの送信やログアウトができます。",
+    "performance": "公演と日付を設定します。一覧にない公演は「その他」を選び、公演名を入力します。",
+    "shareDraw": "匿名集計に含めるかを選んで保存します。ダウンロードで現在の内容を画像にでき、クリアすると新たに入力できます。",
+    "editCopy": "編集で元のフォームが開き、更新すると同じ記録に反映されます。複製を押すと一覧にもう1件追加されます。",
+    "backup": "個別の記録は画像で保存できます。一覧全体のバックアップには書き出しと読み込みを使います。削除前に1件か全件かを確認します。",
+    "simPlay": "ハンドルを押さえて円を描くように回し、出た玉の色を確認します。",
+    "simReview": "玉が出るたびに履歴、回数、当選率が更新されます。リセットで最初から試せます。",
+    "map": "地図を拡大して座席か立ち位置を選びます。マークが選択先に移るので、位置を確認してから詳細を入力します。",
+    "seatShare": "場所と公演を確認し、座席図を保存するか共有リンクをコピーします。選択をクリアして別の場所を指定できます。",
+    "ranges": "入場順に番号の組を押します。もう一度押すと取り消され、後の順番が繰り上がります。自分の組はダブルタップで印を付けます。",
+    "lotterySave": "入力した順番を画像で保存できます。ログイン後は記録を保存し、集計への提供も選べます。",
+    "visibility": "記録の公開・非公開を切り替えてラベルを確認します。削除するときは公演と日付を確認します。",
+    "chartRead": "絞り込んだ結果から平均巡、日付、連続する番号の組を比較し、自分の組の位置を確認します。",
+    "ticketStyle": "背景文字と影を調整し、ロゴの2行を入力します。券面で色と文字の見やすさを確認します。",
+    "ticketEvent": "公演名と記念メッセージを入れ、日付、時刻、券番号を入力します。それぞれ券面の該当箇所に反映されます。",
+    "config": "現在の設定を書き出します。このファイルを読み込むと、同じチケットの編集を再開できます。",
+    "slots": "ログインして空き枠に保存します。続きは保存済みの枠から読み込みます。上書きや削除の前に枠番号を確認します。",
+    "resultShare": "見せたい相手を選んでから、画像を保存するかリンクをコピーするか、Xで共有します。",
+    "aboutMusic": "「このテストについて」を開くと説明を読めます。上部の音楽ボタンでBGMを切り替えます。",
+    "gameStart": "スタートを押して推しを選び、決定すると遊び方が開きます。",
+    "gameMode": "遊び方を閉じてモードを選びます。クラシックでは8種のゲームを順番に遊びます。",
+    "chooseGame": "フリーモードでこのゲームを選び、スタートを押します。",
+    "puzzle": "中央のピースを続けて2回押すと90度回転します。次に左上、その隣の順に押すと位置が入れ替わり、写真が完成します。",
+    "memory": "1枚めくって写真を覚え、同じ写真のカードをめくります。揃った2枚は表のままなので、次のペアを探します。",
+    "quizFormat": "形式を選びます。クラシックとチャレンジは問題数が固定で、サバイバルは残りライフで進行します。フリーでは部門ごとの問題数を決めます。",
+    "quizCounts": "イントロ、アウトロ、3曲同時の問題数を設定します。0にした部門は出題されません。",
+    "tabletop": "同じ端末で遊ぶときは各席を自分の方に回転できます。反対側のプレイヤーが回答するときは入力パネルも反転できます。",
+    "chorusScore": "分かった曲名を送信すると、正解済みの曲が並びます。残りの曲はほかのプレイヤーが早押しで答えられます。",
+    "joinRoom": "参加者は名前とルームコードを入力します。待機画面で参加者を確認し、全員そろったらホストが開始します。"
+  },
+  "words": {
+    "guide": "使い方ガイド",
+    "updates": "更新日記",
+    "guideLead": "ツールやゲームを選ぶと、操作を順番に確認できます。",
+    "updatesLead": "ツールや月で絞り込めます。新しい更新から順に表示します。",
+    "tool": "ツール・ゲーム",
+    "lesson": "操作別の目次",
+    "prev": "前の手順",
+    "next": "次の手順",
+    "play": "再生",
+    "pause": "一時停止",
+    "replay": "最初から再生",
+    "open": "ツールを開く",
+    "steps": "手順",
+    "example": "操作例",
+    "month": "月",
+    "all": "すべて",
+    "empty": "この条件に合う更新はありません。",
+    "hub": "トップページ",
+    "tap": "「{a}」を押します。",
+    "type": "「{a}」に「{b}」と入力します。",
+    "pick": "「{a}」で「{b}」を選びます。",
+    "toggle": "「{a}」でオン・オフを切り替えます。",
+    "drag": "「{a}」を調整し、プレビューで確認します。",
+    "view": "「{a}」を確認します。",
+    "save": "「{a}」でファイルを保存します。",
+    "listen": "「{a}」の音を聴き、曲が分かったら早押しします。",
+    "cast": "出演メンバー表を作る",
+    "castHelp": "日程から出演者を読み込めます。空の公演テンプレートや期別の一覧から始めて、各枠を入れ替えることもできます。",
+    "slot": "メンバー枠",
+    "removeMember": "枠の ×",
+    "layoutHelp": "画像に載せる項目と色の表し方を選び、並べ替えて保存します。",
+    "colors": "黄色・ピンク",
+    "listHelp": "端末保存は同じ端末で読み込めます。ログインすると複数のリストや公演を保存し、既定のリストを選べます。",
+    "confirm": "対象を確認",
+    "drawHelp": "例では1回500円を3回引き、合計1,500円です。2ショット当選時はメンバーも記録できます。",
+    "recordsHelp": "保存済みの記録を編集・複製できます。書き出しで一覧を保存し、削除の際は対象件数を確認してください。",
+    "statsHelp": "統計への利用が許可された記録から、公演ごとの当選率や支出、景品を確認できます。",
+    "seatHelp": "座席表を拡大して座席か立見エリアを選び、公演情報を入力します。番号と巡目は任意です。",
+    "signedHelp": "ログインして保存済みの記録を選び、読み込み・更新・削除ができます。",
+    "undoRange": "もう一度押すと解除され、以降の巡目が順に詰まります。",
+    "ownRange": "自分の番号帯を2回押すと自分の印が付きます。",
+    "chartHelp": "期間・公演を絞り、自分またはみんなの記録を選ぶと番号帯ごとの入場順を確認できます。",
+    "ticketHelp": "メンバーを選んで推し色を反映し、背景やロゴ、文字色を調整します。",
+    "swapColors": "A色とB色を交換",
+    "fieldsHelp": "券面の項目を順に入力します。枠を有効にしてURLを入力するとQRコードを追加できます。",
+    "adjustHelp": "詳細設定で対象の行を選び、位置・大きさ・字間・影を券面のプレビューで確認します。",
+    "exportHelp": "ダウンロードを開き、3形式から選びます。印刷はPDFと必要に応じて塗り足し、共有は小さいPNGが使えます。",
+    "testHelp": "各ページ10問です。中立の回答もスライダーに触れて確定し、6ページ回答すると結果が出ます。",
+    "neutralQuestion": "次の質問",
+    "matchHelp": "タイプと相性上位3人を見たら、別のメンバーを選んでグラフと解説を確認できます。",
+    "answer": "回答",
+    "watchLight": "動く光の輪から見える顔の特徴を探します。",
+    "earlier": "2人を見比べ、先に加入したほうを押します。",
+    "orderHelp": "加入が早い順に4人を押します。4人目で採点される前なら、もう一度押して取り消せます。",
+    "detailHelp": "拡大された一部分を見て、写っているメンバーの名前を選びます。",
+    "memoryHelp": "1枚めくり、写真と位置を覚えてから次の1枚をめくります。",
+    "rotateHelp": "同じピースを2回押すと90度回転します。",
+    "swapHelp": "1枚を押してから別の1枚を押すと位置が入れ替わります。",
+    "puzzleEnd": "9枚すべての位置と向きが合うと写真が完成します。",
+    "colorHelp": "ペンライトの色を見て、対応するメンバーを選びます。",
+    "survivalHelp": "1つ選んで挑戦します。ラウンドが進むほど制限時間が短くなります。",
+    "scoreHelp": "クラシックでは結果カードに名前を入れてランキングを共有できます。ホームの図鑑では解放済みメンバーを確認できます。",
+    "progressHelp": "ログインするとレベル・スコア・図鑑の進捗が自動で統合・保存されます。",
+    "quizSetup": "ルール・回答方法・出題範囲を選び、人数と名前を設定します。1台で1〜4人が遊べます。",
+    "classicHelp": "3種目を各5問、合計15問です。",
+    "challengeHelp": "各種目10問、合計30問です。",
+    "heartsHelp": "各自ハート3個で、誤答すると1個減ります。1人なら0で終了、複数人なら最後まで残った人の勝ちです。",
+    "roundHelp": "曲が分かったら早押し。正解は1点、誤答はマイナス1点です。通常問題で誤答や辞退があると、まだ答えていない人が早押しできます。",
+    "skipHelp": "複数人では参加中の全員がパスすると次の問題へ進みます。",
+    "chorusHelp": "3曲のサビが同時に流れます。1〜3曲を回答し、未正解の曲は他の人も答えられます。",
+    "answerHelp": "4択または検索候補から回答します。対応ブラウザーではマイクを許可し、音声入力や音声回答もできます。",
+    "roomHelp": "ホストが人数とルールを設定し、コードかリンクを共有します。参加者が名前を入力し、全員そろったら、ホストが開始します。",
+    "retry": "再試行",
+    "loadFail": "内容を読み込めませんでした。",
+    "skip": "本文へ移動",
+    "menu": "メニュー",
+    "accountTitle": "アカウント作成とログイン",
+    "accountHelp": "端末間で記録を使いたい場合はアカウントを作成し、メールを確認してログインします。パスワードを忘れたらメールアドレスを入力して再設定できます。",
+    "shareOptional": "この記録を匿名統計に使ってよい場合だけチェックします。",
+    "pinch": "2本指で地図を拡大",
+    "holdSave": "iPhoneではプレビュー画像を長押しして保存します。",
+    "choose4": "4つの曲名から1つ選ぶと、通常問題はすぐに採点されます。",
+    "passwordReset": "パスワードを忘れた場合",
+    "yui": "小栗 有以",
+    "erii": "千葉 恵里",
+    "airi": "佐藤 綺星",
+    "yuna": "秋山 由奈",
+    "question": "生写真を交換する際、 自分から相手に推しの最近の話題を振る。"
+  },
+  "labels": {
+    "penlight": {
+      "schedule_expand_btn": "一覧表示",
+      "opt_schedule": "-- 最新の公演リストを読み込む --",
+      "schedule_collapse_btn": "閉じる",
+      "preset_placeholder": "-- テンプレート読み込み (空枠) --",
+      "opt_reset": "「RESET」公演 (8人)",
+      "ctrl_gen_load": "期生で一括読み込み",
+      "ctrl_grid": "グリッド(枠数)設定",
+      "btn_8": "8 人",
+      "btn_plus": "1枠 増",
+      "btn_minus": "1枠 減",
+      "modal_title": "メンバー選択",
+      "title_placeholder": "公演名を入力してください...",
+      "ctrl_display": "表示設定",
+      "cfg_photo": "顔写真を表示",
+      "cfg_gen": "期生を表示",
+      "cfg_name": "名前を表示",
+      "cfg_nick": "ニックネームを表示",
+      "ctrl_color_mode": "カラー表示形式",
+      "mode_text": "シャドウテキスト (高コントラスト)",
+      "mode_block": "カラーブロック (斜め分割)",
+      "sort_color": "色順",
+      "sort_gen": "期生順",
+      "btn_download": "画像をダウンロード",
+      "local_save_title": "ローカル保存",
+      "local_save_btn": "ローカルに保存",
+      "local_load_btn": "ローカルを読み込み",
+      "cloud_sign_in": "ログイン",
+      "cloud_save_title": "クラウド保存",
+      "cloud_mark_default": "デフォルトにする",
+      "cloud_save_new_btn": "現在のリストをクラウド保存",
+      "cloud_follow_performance_btn": "公演を保存",
+      "cloud_refresh_btn": "更新",
+      "cloud_list_placeholder": "-- クラウドリストを選択 --",
+      "cloud_load_btn": "クラウドを読み込み",
+      "cloud_update_btn": "選択リストを更新",
+      "cloud_delete_btn": "選択リストを削除",
+      "accountNavGuest": "アカウント",
+      "cloud_create_account": "アカウント作成",
+      "cloud_nickname_placeholder": "ニックネーム",
+      "cloud_email_placeholder": "Tool48 Account メール",
+      "cloud_password_placeholder": "6文字以上のパスワード",
+      "cloud_signup_needs_confirm": "アカウントを作成しました。メール確認後にログインしてください。",
+      "cloud_signed_in": "ログインしました。",
+      "cloud_sign_out": "ログアウト",
+      "cloud_signed_out": "ログアウトしました。"
+    },
+    "garapon": {
+      "formTitle": "記録を入力",
+      "nameLabel": "名前（公開データでは匿名化）",
+      "dateLabel": "日期",
+      "performanceLabel": "公演",
+      "otherPerformance": "その他",
+      "customPerformanceLabel": "その他の公演名",
+      "spinCountLabel": "抽選回数",
+      "costTotalLabel": "消費総額",
+      "costHint": "1回 500円で自動計算",
+      "winCountLabel": "当たり",
+      "prizeLabel": "当選内容",
+      "twoShot": "2ショット撮影",
+      "memberLabel": "2ショット撮影メンバー",
+      "publicConsentTitle": "この記録を匿名の公開データとして統計に利用することに同意します",
+      "publicBadge": "公開統計に使用可",
+      "saveRecord": "保存する",
+      "tabRecords": "保存記録",
+      "downloadCurrent": "資料カードを作成",
+      "clearForm": "クリア",
+      "edit": "編集",
+      "updateRecord": "更新する",
+      "duplicate": "複製",
+      "download": "記録画像",
+      "exportJson": "記録を書き出す",
+      "importJson": "記録を読み込む",
+      "delete": "削除",
+      "confirmDelete": "この記録を削除しますか？",
+      "deleteAll": "全件削除",
+      "confirmDeleteAll": "端末内の全記録を削除しますか？",
+      "tabSimulator": "抽選模擬器",
+      "simGameOnly": "純粋なゲーム用シミュレーターです。実際の抽選確率や運営方式とは関係ありません。",
+      "simTitle": "ガラポン抽選模擬器",
+      "redBall": "赤玉",
+      "simHint": "ハンドルをつかんでゆっくり回してください。速すぎると玉は出ません。",
+      "simHistoryTitle": "直近50回の結果",
+      "simHistoryNote": "最新が上に表示されます。",
+      "simTotalTurns": "抽選回数",
+      "simWinRate": "当選率",
+      "simReset": "模擬器をリセット",
+      "tabPublic": "公開データ",
+      "publicTitle": "公開許可データの集計",
+      "pieTitle": "当選内容比率",
+      "winRateChartTitle": "公演別当選確率",
+      "memberHeatmapTitle": "メンバー別の2ショット分布",
+      "performanceRankingTitle": "公演別サマリー",
+      "avgSpend": "平均消費額",
+      "timelineTitle": "時間軸分析"
+    },
+    "seat": {
+      "tabSeatMemo": "座席メモ",
+      "zoomIn": "拡大",
+      "currentSelection": "現在の選択",
+      "selectHint": "座席または立見エリアをタップしてください。",
+      "zoomOut": "縮小",
+      "performance": "公演名",
+      "otherPerformance": "その他",
+      "customPerformanceLabel": "その他の公演名",
+      "eventDate": "イベント日時",
+      "displayName": "表示名（任意）",
+      "entryNumber": "番号（任意）",
+      "tourRound": "巡目（任意）",
+      "download": "画像を保存",
+      "copyLink": "共有リンクをコピー",
+      "copied": "リンクをコピーしました。",
+      "clear": "選択解除",
+      "noSelection": "まだ選択されていません",
+      "tabSeatRecords": "座席保存記録",
+      "accountNavGuest": "アカウント",
+      "cloudSignIn": "サインイン",
+      "saveCloud": "クラウド保存",
+      "recordSeat": "座席",
+      "refreshRecords": "更新",
+      "recordLoad": "読込",
+      "recordUpdate": "更新",
+      "recordDelete": "削除",
+      "confirmDelete": "この記録を削除しますか？",
+      "tabLotteryRecord": "抽選入場会",
+      "lotteryHelp": "呼ばれた順に番号帯を押します。再度押すと解除でき、自分の番号帯を2回押すと目印が付きます。",
+      "lotteryTitle": "抽選入場会",
+      "selfMark": "自分",
+      "lotteryPublicTitle": "公開データとして保存",
+      "publicBadge": "公開候補",
+      "downloadLottery": "画像出力",
+      "saveLotteryCloud": "ビンゴ記録を保存",
+      "tabLotterySaved": "ビンゴ記録",
+      "clearLottery": "クリア",
+      "lotteryNoMarks": "先に番号帯を選択してください。",
+      "lotterySavedTitle": "ビンゴ記録",
+      "lotteryLoadRecord": "読み込み",
+      "lotteryUpdateRecord": "更新",
+      "lotteryMakePublic": "公開する",
+      "lotteryPublicBadge": "公開データ",
+      "lotteryMakePrivate": "非公開に戻す",
+      "lotteryPrivateBadge": "自分用",
+      "lotteryDeleteRecord": "削除",
+      "lotteryConfirmDelete": "このビンゴ記録を削除しますか？",
+      "tabLotteryDistribution": "抽選入場会分布図",
+      "distributionTitle": "抽選入場会分布",
+      "filterYear": "年",
+      "filterMonth": "月",
+      "filterMonthPart": "月内区分",
+      "filterEarlyMonth": "月初",
+      "filterWeekday": "曜日",
+      "weekdayTue": "火",
+      "filterPerformance": "公演",
+      "filterPerformanceType": "公演タイプ",
+      "performanceTypeNormal": "通常公演",
+      "filterSource": "データ範囲",
+      "filterSourceMine": "自分のみ",
+      "refreshDistribution": "再読み込み",
+      "rangeOrderHeatmapTitle": "番号帯 × 呼び出し順ヒートマップ",
+      "averageOrderTitle": "平均呼び出し順",
+      "calendarBlockTitle": "日付・月別の番号帯傾向",
+      "consecutiveTitle": "隣接番号帯の連続呼び出し分析",
+      "selfLandingTitle": "自分の入場位置分析",
+      "selfVsAllTitle": "自分 vs 全体"
+    },
+    "ticket": {
+      "member_color": "推しメン設定",
+      "select_member": "メンバーを選択してください...",
+      "rect1Color": "ロゴ 背景色 (A色)",
+      "background_gradient_start": "チケット背景色 (B色)",
+      "background_text": "背景テキスト",
+      "bgTextColor": "背景文字色",
+      "shadow_color": "背景影の色",
+      "logo_line1": "ロゴ テキスト (1行目)",
+      "logo_line2": "ロゴ テキスト (2行目)",
+      "text_color": "文字色",
+      "event_birthday": "公演と生誕祭",
+      "event": "公演名",
+      "birthday_line1": "生誕祭 (1行目)",
+      "birthday_line2": "生誕祭 (2行目)",
+      "date_line1": "日付 (1行目)",
+      "date_line2": "時間とチケット代",
+      "ticket_number": "整理番号",
+      "postal_code": "郵便番号 / 氏名",
+      "show_qr_frame": "QR枠を表示",
+      "qr_code_url": "QRコードURL",
+      "border_color": "ボーダー色",
+      "footerTextColor": "ボーダー文字色",
+      "note": "他",
+      "venue": "劇場・場所",
+      "tel": "電話番号",
+      "advanced_mode": "詳細設定",
+      "background_settings": "背景設定",
+      "x": "X",
+      "y": "Y",
+      "size": "サイズ",
+      "spacing": "字間",
+      "lineHeight": "行間",
+      "bgTextOpacity": "文字透明度",
+      "shadowOpacity": "影透明度",
+      "shadowX": "影X",
+      "shadowY": "影Y",
+      "simple_mode": "簡易設定",
+      "logo_settings": "ロゴ設定",
+      "download_button": "ダウンロード",
+      "download_png_70": "ダウンロード 70 DPI (ウェブ用)",
+      "include_bleed": "裁ち落とし付き (+3mm)",
+      "download_pdf": "ダウンロード PDF (印刷用標準)",
+      "download_png_300": "ダウンロード 300 DPI (高品質画像)",
+      "save_settings": "保存",
+      "local_save_hint": "このチケット設定をJSONファイルとして保存または読み込みます。",
+      "export_config": "設定を保存",
+      "import_config": "設定を読込",
+      "accountNavGuest": "アカウント",
+      "cloudSignIn": "ログイン",
+      "cloudSaveNextEmpty": "次の空きスロットに保存",
+      "cloudSaveSlot": "保存",
+      "cloudLoadSlot": "読込",
+      "cloudOverwriteSlot": "上書き",
+      "cloudDeleteSlot": "削除"
+    },
+    "mbti": {
+      "start_btn": "診断を始める (全60問)",
+      "slider_agree": "非常にそう思う",
+      "slider_neutral": "どちらとも言えない",
+      "btn_next": "次へ",
+      "btn_prev": "前へ",
+      "btn_result": "結果を見る",
+      "oshi_analysis_title": "あなたの神推し分析",
+      "result_subtitle": "あなたのオタク人格",
+      "soulmate_title": "運命のパートナー Soulmate",
+      "compatibility_label": "相性度:",
+      "select_oshi_label": "神推しを選択 (レーダーチャート比較)",
+      "deep_analysis_label": "深層分析：",
+      "btn_back_best3": "Best 3 の結果に戻る",
+      "btn_download": "結果画像を保存",
+      "btn_copy_link": "結果リンクをコピー",
+      "copy_link_success": "診断結果のリンクをコピーしました！",
+      "btn_share_x": "𝕏でシェア",
+      "cloudSaveTitle": "アカウントとクラウド保存",
+      "accountNavGuest": "Tool48 Account",
+      "cloudSignIn": "ログイン",
+      "cloudSaveCurrent": "現在の結果をCloud保存",
+      "cloudLoadResults": "Cloud Resultsを読み込む",
+      "cloudViewResult": "表示",
+      "cloudDeleteResult": "削除",
+      "btn_about": "開発の裏側 / About Project",
+      "about_title": "開発者ノート",
+      "btn_music_off": "名残り桜：OFF",
+      "btn_music_on": "名残り桜：ON"
+    },
+    "games": {
+      "select_mode": "モード選択",
+      "oshi_select_desc": "選んだメンバーが登場するとスコアが1.5倍になります！",
+      "btn_start_game": "スタート",
+      "oshi_select_title": "神推しを選択",
+      "btn_confirm_oshi": "決定して開始",
+      "inst_title": "遊び方",
+      "btn_skip": "OK、始める！",
+      "mode_classic": "クラシック",
+      "desc_classic": "全8ゲームに挑戦してスコアを競おう！",
+      "mode_casual": "カジュアル",
+      "gn_mem": "メンバー神経衰弱",
+      "desc_casual": "1つのゲームを選んで気軽にプレイ。",
+      "mode_custom": "カスタム",
+      "gn_puz": "写真パズル",
+      "desc_custom": "好きなゲームを組み合わせよう。",
+      "mode_challenge": "サバイバル",
+      "gn_find": "推し探し",
+      "btn_start": "開始",
+      "gn_smile": "笑顔サーチ",
+      "inst_smile": "動くスポットライトから隠れたメンバーを当てよう。",
+      "gn_duel": "先輩は誰？",
+      "inst_duel": "2人のうち、加入時期が早い先輩を選ぼう。連続正解でCOMBO！",
+      "gn_sort": "先輩順ソート",
+      "inst_sort": "加入時期が早い先輩から順に4人選ぼう。早いほどPERFECTボーナス！",
+      "msg_perfect": "PERFECT!",
+      "inst_find": "飛び回るアイコンの中から目的のメンバーをタップ。難易度で妨害波紋が！",
+      "find_hint": "探して：",
+      "gn_macro": "部分解読",
+      "inst_macro": "拡大された写真からメンバーを当てよう。縮小前に答えると高得点！",
+      "inst_mem": "同じメンバーのカードを見つけてペアにしよう。連続正解でCOMBO獲得！",
+      "inst_puz": "ピースを2回タップで回転、違うピースをタップで入れ替えて写真を完成させよう。",
+      "gn_color": "推し色クイズ",
+      "inst_color": "推し色の組み合わせからメンバーを当てよう。神推し登場で1.5倍スコア！",
+      "total_score": "トータルスコア",
+      "bg_auto": "推しカラー (Auto)",
+      "ph_name": "名前を入力",
+      "btn_dl": "保存",
+      "btn_copy": "コピー",
+      "msg_copied": "コピーしました！",
+      "btn_share": "シェア",
+      "btn_back_home": "ホームへ",
+      "lb_title": "ランキング",
+      "btn_album": "メンバー図鑑",
+      "album_title": "メンバー図鑑",
+      "unlocked_count": "解放済みメンバー：",
+      "account_nav_guest": "アカウント",
+      "cloud_sign_in": "ログイン"
+    },
+    "quiz": {
+      "mode": "モード選択",
+      "classic": "クラシック",
+      "challenge": "チャレンジ",
+      "survival": "極限サバイバル",
+      "free": "フリー",
+      "countHint": "各種目0〜99問。0問にするとその種目をスキップします。",
+      "intro": "イントロドン",
+      "outro": "アウトロドン",
+      "trio": "聖徳太子ドン",
+      "answerModeLabel": "回答方式",
+      "modeChoice": "4択クイズ",
+      "category": "出題範囲・難易度",
+      "playlistLink": "プレイリスト ↗",
+      "players": "参加人数",
+      "playerNames": "プレイヤー名",
+      "start": "対戦スタート",
+      "prepare": "音源を準備中…",
+      "buzz": "早押し",
+      "answer": "解答中",
+      "search": "曲名・かな・ローマ字で検索",
+      "submit": "回答する",
+      "yield": "解答権を譲る",
+      "skip": "パス",
+      "skipVoted": "パス同意済",
+      "next": "次へ",
+      "replay": "もう一度聴く",
+      "listen": "この曲、わかった？",
+      "flipPanel": "⇅ 向きを反転",
+      "rotateSeat": "向きを回転",
+      "finish": "対戦結果",
+      "again": "もう一度遊ぶ",
+      "right": "正解！",
+      "modeInput": "曲名・かな・ローマ字検索",
+      "dictate": "音声入力",
+      "voiceNotice": "音声認識はブラウザーの機能を使用します（iPhoneはSafariで「音声入力」をオンにしてください）。",
+      "spoken": "認識言語",
+      "speak": "声で直接回答",
+      "room": "オンライン対戦",
+      "host": "部屋を作る",
+      "code": "招待コード",
+      "copy": "招待リンクをコピー",
+      "copied": "コピーしました",
+      "join": "部屋に入る",
+      "yourName": "あなたの名前",
+      "wait": "他のプレイヤーを待機中",
+      "leave": "退出",
+      "confirm": "この対戦を終了しますか？"
+    }
+  },
+  "entries": [
+    {
+      "date": "2026-12-08",
+      "tools": [
+        "hub"
+      ],
+      "text": "ホームに使い方と更新日記を追加しました。実際のツール画面で一連の操作を確認でき、一時停止、拡大、区間の選択ができます。"
+    },
+    {
+      "date": "2026-12-08",
+      "tools": [
+        "quiz"
+      ],
+      "text": "楽曲クイズに7言語のプレイガイドが加わりました。3種目・4ルール・得点・部屋の作り方を確認できます。"
+    },
+    {
+      "date": "2026-12-07",
+      "tools": [
+        "hub",
+        "quiz"
+      ],
+      "text": "トップから「AKB楽曲愛選手権」へ。1人でも、1台を囲んでも、オンラインの部屋でも早押しできます。"
+    },
+    {
+      "date": "2026-12-04",
+      "tools": [
+        "quiz"
+      ],
+      "text": "イントロ・アウトロ問題は早押しで再生が止まり、答え合わせで曲名と用意されているジャケットが表示されます。"
+    },
+    {
+      "date": "2026-12-04",
+      "tools": [
+        "quiz"
+      ],
+      "text": "1台で対戦するとき、席に合わせて操作ボタンを回転でき、向かい側の人は回答パネルも反転できます。"
+    },
+    {
+      "date": "2026-12-04",
+      "tools": [
+        "quiz"
+      ],
+      "text": "4択で曲を選ぶ方法と、曲名を検索して回答する方法を選べます。"
+    },
+    {
+      "date": "2026-12-01",
+      "tools": [
+        "seat"
+      ],
+      "text": "番号帯を解除した後も巡目が連番になります。5番目を選び直すと、新しい番号帯が5巡目になります。"
+    },
+    {
+      "date": "2026-11-26",
+      "tools": [
+        "mbti"
+      ],
+      "text": "22期生4人の性格解説を更新し、推定の根拠となった資料を読めるようにしました。"
+    },
+    {
+      "date": "2026-11-25",
+      "tools": [
+        "penlight"
+      ],
+      "text": "抜けていた10公演を日程に追加し、出演メンバーを選べるようにしました。"
+    },
+    {
+      "date": "2026-10-04",
+      "tools": [
+        "penlight"
+      ],
+      "text": "期別選択に22期生が加わり、まとめてペンライト表に入れられます。"
+    },
+    {
+      "date": "2026-10-03",
+      "tools": [
+        "penlight",
+        "garapon",
+        "ticket",
+        "mbti",
+        "games"
+      ],
+      "text": "ペンライト・ガラポン・チケット・性格診断・ミニゲームの名簿に22期生4人が加わりました。"
+    },
+    {
+      "date": "2026-08-21",
+      "tools": [
+        "garapon",
+        "seat"
+      ],
+      "text": "ガラポン・座席の記録で公演名を自由入力できます。立見Eの位置も修正しました。"
+    },
+    {
+      "date": "2026-08-21",
+      "tools": [
+        "penlight"
+      ],
+      "text": "「夢のポップスター」公演の8人用テンプレートが加わりました。"
+    },
+    {
+      "date": "2026-07-08",
+      "tools": [
+        "seat"
+      ],
+      "text": "入場抽選の保存一覧から、記録の読み込み・編集・公開統計への参加設定の変更ができます。"
+    },
+    {
+      "date": "2026-07-06",
+      "tools": [
+        "hub"
+      ],
+      "text": "スマホのホーム画面にTool48を追加して、次回からアイコンで開けます。"
+    },
+    {
+      "date": "2026-07-04",
+      "tools": [
+        "ticket"
+      ],
+      "text": "スマートフォンでチケットのプレビューを開き、画像を長押しして保存できます。"
+    },
+    {
+      "date": "2026-07-03",
+      "tools": [
+        "hub"
+      ],
+      "text": "ログインすると、保存したリスト・抽選・座席・チケット・ゲーム進捗をトップで確認し、各ツールに戻れます。"
+    },
+    {
+      "date": "2026-07-02",
+      "tools": [
+        "games"
+      ],
+      "text": "ログインするとレベルや解放済みのメンバー図鑑が保存され、別の端末でも収集を続けられます。"
+    },
+    {
+      "date": "2026-06-29",
+      "tools": [
+        "penlight"
+      ],
+      "text": "公演カレンダーを複数行に展開でき、リストの保存・読み込みも上部から行えます。"
+    },
+    {
+      "date": "2026-06-29",
+      "tools": [
+        "ticket"
+      ],
+      "text": "ログインするとチケットを3枠まで保存し、後から開いて編集・印刷できます。"
+    },
+    {
+      "date": "2026-06-29",
+      "tools": [
+        "mbti"
+      ],
+      "text": "相性診断の結果をアカウントに保存して、別の端末でも見返せるようになりました。"
+    },
+    {
+      "date": "2026-06-29",
+      "tools": [
+        "seat"
+      ],
+      "text": "月、上中下旬、公演で絞り込み、各番号グループが何巡目に入りやすいかを比べられます。"
+    },
+    {
+      "date": "2026-06-29",
+      "tools": [
+        "penlight"
+      ],
+      "text": "ログインすると、よく使うペンライト一覧を次回の既定リストに設定できます。"
+    },
+    {
+      "date": "2026-06-28",
+      "tools": [
+        "hub"
+      ],
+      "text": "トップに6つのツールへの入口と、公演前の準備・入場記録・日頃の応援に沿った案内をまとめました。"
+    },
+    {
+      "date": "2026-05-07",
+      "tools": [
+        "seat"
+      ],
+      "text": "座席メモの画像に番号と巡目を任意で追加できます。空欄の項目は共有する画像から省かれます。"
+    },
+    {
+      "date": "2026-05-07",
+      "tools": [
+        "garapon"
+      ],
+      "text": "シミュレーターのハンドルを回して玉を引き、抽選回数と当選率を確認できます。"
+    },
+    {
+      "date": "2026-05-03",
+      "tools": [
+        "seat"
+      ],
+      "text": "スマホで座席表をピンチ拡大し、iPhoneではプレビューを長押しして保存できます。簡体字・韓国語・タイ語・インドネシア語も加わりました。"
+    },
+    {
+      "date": "2026-04-02",
+      "tools": [
+        "games"
+      ],
+      "text": "ファン入門テストで8種類のミニゲームに挑戦できます。推しを選び、クラシックに挑戦して図鑑を埋められます。"
+    },
+    {
+      "date": "2026-03-24",
+      "tools": [
+        "penlight"
+      ],
+      "text": "期別でメンバーを読み込み、2色に分けた色面か色付き文字でペンライト表を作って保存できます。"
+    },
+    {
+      "date": "2026-03-24",
+      "tools": [
+        "penlight"
+      ],
+      "text": "ペンライトの色順に並べ替えて、近い色のメンバーをまとめて確認できます。"
+    },
+    {
+      "date": "2026-02-26",
+      "tools": [
+        "mbti"
+      ],
+      "text": "結果画面で別のメンバーを選び、同じグラフで自分との性格傾向を比べられます。"
+    },
+    {
+      "date": "2025-03-10",
+      "tools": [
+        "ticket"
+      ],
+      "text": "記念チケットの券面を確認して、印刷用または共有用の画像を保存できます。"
+    }
+  ]
+}

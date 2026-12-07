@@ -1,5 +1,24 @@
 {
   "zh-HK": {
+    "guide": {
+      "title": "使用教學",
+      "lead": "選擇工具或遊戲，逐步觀看操作示範。"
+    },
+    "updates": {
+      "title": "更新日記",
+      "lead": "按工具或月份尋找改動，最近的更新排在最前。"
+    },
+    "handbook": {
+      "gameIndex": "八款小遊戲玩法",
+      "gameNames": {"smile":"笑容探照燈","duel":"誰是前輩","sort":"前輩排序","find":"推し找出","macro":"局部解碼","mem":"成員對對碰","puz":"碎片拼圖","color":"應援色鑑定"},
+      "menu": "選單",
+      "skip": "跳至內容",
+      "tool": "工具或遊戲",
+      "month": "月份",
+      "open": "開啟工具",
+      "retry": "重試",
+      "loadFail": "暫時未能載入內容。"
+    },
     "meta": {
       "title": "Tool48",
       "description": "Tool48 是非官方 AKB48 粉絲工具入口；所有工具均可免登入使用，Tool48 Account 只作可選雲端保存、跨裝置備份與匿名公開統計。"
@@ -235,6 +254,25 @@
     }
   },
   "zh-Hans": {
+    "guide": {
+      "title": "使用教程",
+      "lead": "选择工具或游戏，逐步观看操作演示。"
+    },
+    "updates": {
+      "title": "更新日志",
+      "lead": "按工具或月份查找改动，最近的更新排在最前。"
+    },
+    "handbook": {
+      "gameIndex": "八款小游戏玩法",
+      "gameNames": {"smile":"笑容探照灯","duel":"谁是前辈","sort":"前辈排序","find":"寻找推し","macro":"局部解码","mem":"成员连连看","puz":"碎片拼图","color":"应援色鉴定"},
+      "menu": "菜单",
+      "skip": "跳至内容",
+      "tool": "工具或游戏",
+      "month": "月份",
+      "open": "打开工具",
+      "retry": "重试",
+      "loadFail": "暂时无法加载内容。"
+    },
     "meta": {
       "title": "Tool48",
       "description": "Tool48 是非官方 AKB48 粉丝工具入口；所有工具均可免登录使用，Tool48 Account 仅作为可选云端保存、跨设备备份与匿名公开统计。"
@@ -470,6 +508,25 @@
     }
   },
   "en": {
+    "guide": {
+      "title": "How to use Tool48",
+      "lead": "Pick a tool or game to watch its controls in action."
+    },
+    "updates": {
+      "title": "Update diary",
+      "lead": "Browse changes by tool or month, newest first."
+    },
+    "handbook": {
+      "gameIndex": "How to play the eight mini games",
+      "gameNames": {"smile":"Smile Spotlight","duel":"Who is Senpai","sort":"Senpai Sorter","find":"Find Oshi","macro":"Detail Decode","mem":"Memory Match","puz":"Photo Puzzle","color":"Oshi Color Guess"},
+      "menu": "Menu",
+      "skip": "Skip to content",
+      "tool": "Tool or game",
+      "month": "Month",
+      "open": "Open tool",
+      "retry": "Try again",
+      "loadFail": "This content could not be loaded."
+    },
     "meta": {
       "title": "Tool48",
       "description": "Tool48 is an unofficial AKB48 fan tools hub. Every tool works without login; Tool48 Account is optional cloud save, cross-device backup, and anonymous public stats."
@@ -705,6 +762,25 @@
     }
   },
   "ja": {
+    "guide": {
+      "title": "使い方ガイド",
+      "lead": "ツールやゲームを選ぶと、操作を順番に確認できます。"
+    },
+    "updates": {
+      "title": "更新日記",
+      "lead": "ツールや月で絞り込めます。新しい更新から順に表示します。"
+    },
+    "handbook": {
+      "gameIndex": "8つのミニゲームの遊び方",
+      "gameNames": {"smile":"笑顔サーチ","duel":"先輩は誰？","sort":"先輩順ソート","find":"推し探し","macro":"部分解読","mem":"メンバー神経衰弱","puz":"写真パズル","color":"推し色クイズ"},
+      "menu": "メニュー",
+      "skip": "本文へ移動",
+      "tool": "ツール・ゲーム",
+      "month": "月",
+      "open": "ツールを開く",
+      "retry": "再試行",
+      "loadFail": "内容を読み込めませんでした。"
+    },
     "meta": {
       "title": "Tool48",
       "description": "Tool48 は AKB48 の非公式ファンツール入口です。全ツールはログインなしで利用でき、Tool48 Account は任意のクラウド保存、端末間バックアップ、匿名公開統計に使います。"
@@ -940,6 +1016,25 @@
     }
   },
   "ko": {
+    "guide": {
+      "title": "이용 가이드",
+      "lead": "도구나 게임을 골라 단계별 시연을 확인하세요."
+    },
+    "updates": {
+      "title": "업데이트 일지",
+      "lead": "도구나 월별로 최근 변경 사항부터 확인하세요."
+    },
+    "handbook": {
+      "gameIndex": "미니게임 8종의 놀이 방법",
+      "gameNames": {"smile":"미소 스포트라이트","duel":"선배는 누구?","sort":"선배 순서 소트","find":"오시 찾기","macro":"부분 해독","mem":"멤버 신경쇠약","puz":"사진 퍼즐","color":"오시 컬러 퀴즈"},
+      "menu": "메뉴",
+      "skip": "본문으로 이동",
+      "tool": "도구 또는 게임",
+      "month": "월",
+      "open": "도구 열기",
+      "retry": "다시 시도",
+      "loadFail": "내용을 불러올 수 없습니다."
+    },
     "meta": {
       "title": "Tool48",
       "description": "Tool48은 AKB48 비공식 팬 도구 허브입니다. 모든 도구는 로그인 없이 사용할 수 있으며 Tool48 Account는 선택형 클라우드 저장, 기기 간 백업, 익명 공개 통계에만 사용됩니다."
@@ -1175,6 +1270,25 @@
     }
   },
   "th": {
+    "guide": {
+      "title": "คู่มือการใช้งาน",
+      "lead": "เลือกเครื่องมือหรือเกมเพื่อดูวิธีใช้ทีละขั้น"
+    },
+    "updates": {
+      "title": "บันทึกการอัปเดต",
+      "lead": "ดูสิ่งที่เปลี่ยนไปตามเครื่องมือหรือเดือน เรียงจากใหม่ไปเก่า"
+    },
+    "handbook": {
+      "gameIndex": "วิธีเล่นมินิเกมทั้งแปด",
+      "gameNames": {"smile":"ไฟฉายรอยยิ้ม","duel":"ใครคือรุ่นพี่","sort":"จัดเรียงรุ่นพี่","find":"ค้นหาโอชิ","macro":"ถอดรหัสภาพ","mem":"จับคู่ความจำ","puz":"จิ๊กซอว์ภาพ","color":"ทายสีโอชิ"},
+      "menu": "เมนู",
+      "skip": "ข้ามไปยังเนื้อหา",
+      "tool": "เครื่องมือหรือเกม",
+      "month": "เดือน",
+      "open": "เปิดเครื่องมือ",
+      "retry": "ลองอีกครั้ง",
+      "loadFail": "โหลดเนื้อหาไม่ได้"
+    },
     "meta": {
       "title": "Tool48",
       "description": "Tool48 เป็นศูนย์รวมเครื่องมือแฟน AKB48 แบบไม่เป็นทางการ ใช้งานได้โดยไม่ต้องเข้าสู่ระบบ และ Tool48 Account เป็นตัวเลือกสำหรับบันทึกบนคลาวด์ สำรองข้ามอุปกรณ์ และสถิติสาธารณะแบบไม่ระบุตัวตน"
@@ -1410,6 +1524,25 @@
     }
   },
   "id": {
+    "guide": {
+      "title": "Panduan penggunaan",
+      "lead": "Pilih alat atau permainan untuk melihat langkah penggunaannya."
+    },
+    "updates": {
+      "title": "Catatan pembaruan",
+      "lead": "Telusuri perubahan berdasarkan alat atau bulan, dari yang terbaru."
+    },
+    "handbook": {
+      "gameIndex": "Cara memainkan delapan permainan mini",
+      "gameNames": {"smile":"Lampu Sorot","duel":"Siapa Senpai","sort":"Urutkan Senpai","find":"Cari Oshi","macro":"Dekode Detail","mem":"Cocokkan Memori","puz":"Puzzle Foto","color":"Tebak Warna Oshi"},
+      "menu": "Menu",
+      "skip": "Langsung ke konten",
+      "tool": "Alat atau permainan",
+      "month": "Bulan",
+      "open": "Buka alat",
+      "retry": "Coba lagi",
+      "loadFail": "Konten belum dapat dimuat."
+    },
     "meta": {
       "title": "Tool48",
       "description": "Tool48 adalah hub alat fan AKB48 tidak resmi. Semua alat dapat digunakan tanpa login; Tool48 Account bersifat opsional untuk cloud save, backup lintas perangkat, dan statistik publik anonim."
@@ -1645,4 +1778,3 @@
     }
   }
 }
-

@@ -1,0 +1,718 @@
+{
+  "replay": {
+    "prevSection": "Previous section",
+    "nextSection": "Next section",
+    "sections": "Walkthrough sections",
+    "focus": "Zoom in on the control",
+    "overview": "Show full screen area",
+    "seek": "Move through the recording",
+    "transcript": "Read all instructions",
+    "screenText": "Tool screen",
+    "grid": "Set the roster size, then add or remove one slot at a time. Check the last slot before reducing the grid.",
+    "roster": "Tap a slot and choose a member. Their photo appears in that slot. Use its × to remove them, then edit the list title.",
+    "orderExport": "Sort by penlight colour or generation, then download the roster in that order.",
+    "localList": "Open local save and save the current list. Load it in the same browser later to continue editing.",
+    "login": "After confirming your email, sign in with your email and password. The same menu lets you request a reset email or sign out.",
+    "performance": "Set the performance and date. If the show is missing from the list, choose Other and enter its name.",
+    "shareDraw": "Choose whether to include the draw in anonymous statistics, then save it. Download makes an image of the current form. Clear starts a fresh form.",
+    "editCopy": "Edit opens the original form. Update saves your changes to that record. Duplicate immediately adds a second copy to the list.",
+    "backup": "Download an individual record as an image. Export and import work on the whole list. Check whether you are deleting one record or all of them.",
+    "simPlay": "Hold the handle and turn it in a circle until a ball drops. Check the colour of the ball.",
+    "simReview": "Each draw updates the history, total turns and win rate together. Reset starts a fresh simulation.",
+    "map": "Zoom the map, then tap a seat or standing place. The marker moves to your new selection so you can check it before filling in the memo.",
+    "seatShare": "Check the place and performance, then download the map or copy its share link. Clear the selection to mark another place.",
+    "ranges": "Tap number groups in entry order. Tap a group again to undo it and close the gap. Double-tap your own group to mark it.",
+    "lotterySave": "Download the completed order as an image. Sign in to save the record and choose whether to include it in statistics.",
+    "visibility": "Switch the record between public and private and check its badge. Check the performance and date before deleting.",
+    "chartRead": "With the filters set, compare average entry order, dates and consecutive number groups, then check where your own group landed.",
+    "ticketStyle": "Edit the background lettering and shadow, then enter both logo lines. Check the colours and lettering on the ticket preview.",
+    "ticketEvent": "Enter the event and dedication, then the date, time and ticket number. Each field appears in its own place on the ticket.",
+    "config": "Export the current design settings. Import that file later to continue working on the same ticket.",
+    "slots": "Sign in and save a design in an empty slot. Load an occupied slot to continue. Check the slot number before overwriting or deleting it.",
+    "resultShare": "Choose the match you want to show, then download its image, copy the link or share on X.",
+    "aboutMusic": "Open About to read how the test works. The music button at the top toggles the background music.",
+    "gameStart": "Press Start, choose a member, then confirm to open the game instructions.",
+    "gameMode": "Close the instructions and choose a mode. Classic takes you through all eight games in sequence.",
+    "chooseGame": "In Casual mode, select this game and press Start.",
+    "puzzle": "Watch the centre tile. Tap it twice to rotate it 90°. Next, tap the top-left tile and its neighbour. They swap places and complete the photo.",
+    "memory": "Turn over a card, remember the photo and turn over its match. Both stay face up while you look for the next pair.",
+    "quizFormat": "Choose a format. Classic and Challenge have fixed round counts. Survival uses hearts. Free mode lets you set the number of rounds in each stage.",
+    "quizCounts": "Set the intro, outro and three-song round counts together. Set a stage to 0 to leave it out.",
+    "tabletop": "On a shared device, rotate each seat towards its player. When a player on the opposite side buzzes, they can also flip the answer panel.",
+    "chorusScore": "Submit the songs you recognise. The solved titles appear together. Other players can buzz for any title still missing.",
+    "joinRoom": "Guests enter their name and the room code. The lobby shows who has joined. The host starts once everyone is there."
+  },
+  "words": {
+    "guide": "How to use Tool48",
+    "updates": "Update diary",
+    "guideLead": "Pick a tool or game to watch its controls in action.",
+    "updatesLead": "Browse changes by tool or month, newest first.",
+    "tool": "Tool or game",
+    "lesson": "Lesson index",
+    "prev": "Previous step",
+    "next": "Next step",
+    "play": "Play demo",
+    "pause": "Pause",
+    "replay": "Replay",
+    "open": "Open tool",
+    "steps": "Steps",
+    "example": "Demonstration",
+    "month": "Month",
+    "all": "All",
+    "empty": "No updates match this selection.",
+    "hub": "Homepage",
+    "tap": "Tap “{a}”.",
+    "type": "Enter “{b}” in “{a}”.",
+    "pick": "Choose “{b}” under “{a}”.",
+    "toggle": "Tap “{a}” to switch the option on or off.",
+    "drag": "Adjust “{a}” and check the preview.",
+    "view": "Look at “{a}”.",
+    "save": "Choose “{a}” to save the file.",
+    "listen": "Listen to the clip in “{a}”, then buzz in.",
+    "cast": "Build a cast list",
+    "castHelp": "Pick a scheduled show for its cast, or start with an empty show template or a generation. Tap a cell to replace its member.",
+    "slot": "Member cell",
+    "removeMember": "× on the member cell",
+    "layoutHelp": "Choose what appears on the image, switch between color blocks and colored text, then sort and download.",
+    "colors": "Yellow and pink",
+    "listHelp": "Load a local save on the same device. Sign in to keep several lists, set a default or save a performance.",
+    "confirm": "Confirm your selection",
+    "drawHelp": "Three draws at ¥500 each cost ¥1,500. For a two-shot prize, you can also record the member.",
+    "recordsHelp": "Choose Edit or Duplicate on a saved draw. Export backs up the list. Before deleting, check whether you selected one record or all of them.",
+    "statsHelp": "Compare win rates, spending and prizes from draws shared for statistics. Charts depend on the available records.",
+    "seatHelp": "Zoom in and tap a seat or standing area. Add the show details. Your entry number and round are optional.",
+    "signedHelp": "Sign in, then select a saved entry to open, update or delete it.",
+    "undoRange": "Tap the group again to remove it. Later rounds are renumbered in order.",
+    "ownRange": "Double-tap your own number group to mark it as yours.",
+    "chartHelp": "Filter by time and show, then choose personal or community records to see when each group entered.",
+    "ticketHelp": "Pick a member to apply their colors, then edit the background, logo and lettering.",
+    "swapColors": "Swap colors A and B",
+    "fieldsHelp": "Fill in the ticket one field at a time. Enable the frame and enter a link to add a QR code.",
+    "adjustHelp": "Open advanced settings for the line you want to change. Check its position, size, spacing and shadow on the ticket preview.",
+    "exportHelp": "Open Download and choose one of three formats. For print, select PDF and optional bleed. For sharing, use the smaller PNG.",
+    "testHelp": "There are ten questions per page. Touch every slider, including neutral answers. Finish all six pages to see your result.",
+    "neutralQuestion": "Next question",
+    "matchHelp": "Read your type and top three matches. Choose another member to compare the chart and read their profile.",
+    "answer": "Answer",
+    "watchLight": "Follow the moving circle to see parts of the face.",
+    "earlier": "Compare the two members and tap the one who joined earlier.",
+    "orderHelp": "Tap four members from earliest to latest. Tap a selected member to undo before your fourth pick is scored.",
+    "detailHelp": "Study the enlarged detail, then choose the member’s name.",
+    "memoryHelp": "Turn over a card and remember the photo and its position before flipping another.",
+    "rotateHelp": "Tap the same tile twice to rotate it 90 degrees.",
+    "swapHelp": "Tap one tile, then another to swap their positions.",
+    "puzzleEnd": "Match the position and orientation of all nine tiles to complete the photo.",
+    "colorHelp": "Identify the penlight colors, then tap the matching member.",
+    "survivalHelp": "Pick one game. The time limit gets shorter each round.",
+    "scoreHelp": "In Classic mode, add your name to the scorecard and share the rankings. Open the album on the home screen to see unlocked members.",
+    "progressHelp": "Sign in to merge and save your level, score and album progress automatically.",
+    "quizSetup": "Set the format, answer style and song pool, then the player count and names. One to four can share a device.",
+    "classicHelp": "Five questions in each of three stages, fifteen in total.",
+    "challengeHelp": "Ten questions per stage, thirty in total.",
+    "heartsHelp": "Start with three hearts and lose one for a wrong answer. Solo ends at zero. In multiplayer, the last player left wins.",
+    "roundHelp": "Buzz when you recognize the song. Each right title earns one point and a miss costs one. After a miss or pass, another player who has yet to try can buzz.",
+    "skipHelp": "In multiplayer, every active player must vote to skip the question.",
+    "chorusHelp": "Three choruses play together. Submit one to three titles. Other players can buzz for the remaining songs.",
+    "answerHelp": "Choose from four answers or search and select a title. On a supported browser, allow the microphone to dictate or answer aloud.",
+    "roomHelp": "The host sets the player count and rules, then shares the room code or link. Friends join with their names. The host starts once everyone is in.",
+    "retry": "Try again",
+    "loadFail": "This content could not be loaded.",
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "accountTitle": "Accounts and sign-in",
+    "accountHelp": "An account lets you keep records across devices. Confirm your email after signing up, then sign in. For a forgotten password, enter your email and request a reset.",
+    "shareOptional": "Tick this only if you want this record included in anonymous statistics.",
+    "pinch": "Pinch to zoom the map",
+    "holdSave": "On iPhone, hold the image preview to save it.",
+    "choose4": "Tap one of the four titles. A regular round is scored immediately.",
+    "passwordReset": "Forgot password",
+    "yui": "Yui Oguri",
+    "erii": "Erii Chiba",
+    "airi": "Airi Sato",
+    "yuna": "Yuna Akiyama",
+    "question": "When trading photocards in person,  I take the initiative to chat about my oshi's recent updates."
+  },
+  "labels": {
+    "penlight": {
+      "schedule_expand_btn": "Expand",
+      "opt_schedule": "-- Load Latest Stage List --",
+      "schedule_collapse_btn": "Collapse",
+      "preset_placeholder": "-- Load Preset (Empty Grid) --",
+      "opt_reset": "RESET Stage (8Ppl)",
+      "ctrl_gen_load": "Quick Load by Gen",
+      "ctrl_grid": "Grid Size",
+      "btn_8": "8 Ppl",
+      "btn_plus": "Plus 1",
+      "btn_minus": "Minus 1",
+      "modal_title": "Select Member",
+      "title_placeholder": "Enter Stage/Concert Name...",
+      "ctrl_display": "Display Settings",
+      "cfg_photo": "Show Avatar",
+      "cfg_gen": "Show Generation",
+      "cfg_name": "Show Name",
+      "cfg_nick": "Show Nickname",
+      "ctrl_color_mode": "Color Display Mode",
+      "mode_text": "Shadowed Colored Text",
+      "mode_block": "Diagonal Color Blocks",
+      "sort_color": "By Color",
+      "sort_gen": "By Gen",
+      "btn_download": "Download Image",
+      "local_save_title": "Local save",
+      "local_save_btn": "Save locally",
+      "local_load_btn": "Load local save",
+      "cloud_sign_in": "Sign in",
+      "cloud_save_title": "Cloud save",
+      "cloud_mark_default": "Mark as default",
+      "cloud_save_new_btn": "Save current list to cloud",
+      "cloud_follow_performance_btn": "Save performance",
+      "cloud_refresh_btn": "Refresh",
+      "cloud_list_placeholder": "-- Select cloud list --",
+      "cloud_load_btn": "Load cloud list",
+      "cloud_update_btn": "Update selected",
+      "cloud_delete_btn": "Delete selected",
+      "accountNavGuest": "Account",
+      "cloud_create_account": "Create account",
+      "cloud_nickname_placeholder": "Nickname",
+      "cloud_email_placeholder": "Tool48 Account email",
+      "cloud_password_placeholder": "6+ characters",
+      "cloud_signup_needs_confirm": "Account created. Please confirm your email before signing in.",
+      "cloud_signed_in": "Signed in.",
+      "cloud_sign_out": "Sign out",
+      "cloud_signed_out": "Signed out."
+    },
+    "garapon": {
+      "formTitle": "Enter record",
+      "nameLabel": "Name (anonymized in public data)",
+      "dateLabel": "Date",
+      "performanceLabel": "Performance",
+      "otherPerformance": "Other",
+      "customPerformanceLabel": "Custom performance name",
+      "spinCountLabel": "Draw count",
+      "costTotalLabel": "Total spend",
+      "costHint": "Auto-calculated at ¥500 each",
+      "winCountLabel": "Wins",
+      "prizeLabel": "Prize",
+      "twoShot": "Two-shot photo",
+      "memberLabel": "Member in the photo",
+      "publicConsentTitle": "I agree to publish this record as anonymous public data",
+      "publicBadge": "Included in public statistics",
+      "saveRecord": "Save",
+      "tabRecords": "Saved records",
+      "downloadCurrent": "Create card",
+      "clearForm": "Clear",
+      "edit": "Edit",
+      "updateRecord": "Update",
+      "duplicate": "Duplicate",
+      "download": "Record image",
+      "exportJson": "Export records",
+      "importJson": "Import records",
+      "delete": "Delete",
+      "confirmDelete": "Delete this record?",
+      "deleteAll": "Delete all records",
+      "confirmDeleteAll": "Delete every local record?",
+      "tabSimulator": "Draw simulator",
+      "simGameOnly": "This is a game-only simulator. It does not represent real draw odds or official operation.",
+      "simTitle": "Garapon draw simulator",
+      "redBall": "Red ball",
+      "simHint": "Grab the handle and turn slowly. If you spin too fast, no ball will drop.",
+      "simHistoryTitle": "Latest 50 results",
+      "simHistoryNote": "Newest result appears at the top.",
+      "simTotalTurns": "Draw count",
+      "simWinRate": "Win rate",
+      "simReset": "Reset simulator",
+      "tabPublic": "Public data",
+      "publicTitle": "Public-consent statistics",
+      "pieTitle": "Prize ratio",
+      "winRateChartTitle": "Win rate by performance",
+      "memberHeatmapTitle": "Two-shot distribution by member",
+      "performanceRankingTitle": "Performance summary",
+      "avgSpend": "Avg spend / person",
+      "timelineTitle": "Timeline analysis"
+    },
+    "seat": {
+      "tabSeatMemo": "Seat memo",
+      "zoomIn": "Zoom in",
+      "currentSelection": "Current selection",
+      "selectHint": "Tap a seat or a standing-area slot.",
+      "zoomOut": "Zoom out",
+      "performance": "Performance",
+      "otherPerformance": "Other",
+      "customPerformanceLabel": "Custom performance name",
+      "eventDate": "Event date & time",
+      "displayName": "Display name (optional)",
+      "entryNumber": "Number (optional)",
+      "tourRound": "Entry Round (optional)",
+      "download": "Save image",
+      "copyLink": "Copy share link",
+      "copied": "Link copied.",
+      "clear": "Clear",
+      "noSelection": "No position selected yet",
+      "tabSeatRecords": "Saved seat records",
+      "accountNavGuest": "Account",
+      "cloudSignIn": "Sign in",
+      "saveCloud": "Save to cloud",
+      "recordSeat": "Seat",
+      "refreshRecords": "Refresh",
+      "recordLoad": "Load",
+      "recordUpdate": "Update",
+      "recordDelete": "Delete",
+      "confirmDelete": "Delete this record?",
+      "tabLotteryRecord": "Entry lottery",
+      "lotteryHelp": "Tap groups in the order called. Tap again to undo, or double-tap your group to mark it as yours.",
+      "lotteryTitle": "Entry lottery",
+      "selfMark": "self",
+      "lotteryPublicTitle": "Save as public data",
+      "publicBadge": "Public candidate",
+      "downloadLottery": "Output image",
+      "saveLotteryCloud": "Save entry record",
+      "tabLotterySaved": "Saved entry records",
+      "clearLottery": "Clear",
+      "lotteryNoMarks": "Select a number range first.",
+      "lotterySavedTitle": "Saved entry records",
+      "lotteryLoadRecord": "Load",
+      "lotteryUpdateRecord": "Update",
+      "lotteryMakePublic": "Make public",
+      "lotteryPublicBadge": "Public data",
+      "lotteryMakePrivate": "Make private",
+      "lotteryPrivateBadge": "Private record",
+      "lotteryDeleteRecord": "Delete",
+      "lotteryConfirmDelete": "Delete this entry record?",
+      "tabLotteryDistribution": "Entry lottery distribution",
+      "distributionTitle": "Entry lottery distribution",
+      "filterYear": "Year",
+      "filterMonth": "Month",
+      "filterMonthPart": "Month segment",
+      "filterEarlyMonth": "Early month",
+      "filterWeekday": "Weekday",
+      "weekdayTue": "Tuesday",
+      "filterPerformance": "Performance",
+      "filterPerformanceType": "Performance type",
+      "performanceTypeNormal": "Normal show",
+      "filterSource": "Data scope",
+      "filterSourceMine": "Mine only",
+      "refreshDistribution": "Refresh",
+      "rangeOrderHeatmapTitle": "Range x called order heatmap",
+      "averageOrderTitle": "Average called order",
+      "calendarBlockTitle": "Date and month segment tendency",
+      "consecutiveTitle": "Adjacent range consecutive analysis",
+      "selfLandingTitle": "My landing analysis",
+      "selfVsAllTitle": "Me vs overall"
+    },
+    "ticket": {
+      "member_color": "Oshi Settings",
+      "select_member": "Select a member...",
+      "rect1Color": "Box Color (A)",
+      "background_gradient_start": "BG Color (B)",
+      "background_text": "BG Text",
+      "bgTextColor": "BG Text Color",
+      "shadow_color": "Shadow Color",
+      "logo_line1": "Logo Text (Line 1)",
+      "logo_line2": "Logo Text (Line 2)",
+      "text_color": "Main Text Color",
+      "event_birthday": "Event & Birthday",
+      "event": "Event Name",
+      "birthday_line1": "Birthday (Line 1)",
+      "birthday_line2": "Birthday (Line 2)",
+      "date_line1": "Event Date",
+      "date_line2": "Time & Price",
+      "ticket_number": "Ticket No.",
+      "postal_code": "Postal / Name",
+      "show_qr_frame": "Show QR Frame",
+      "qr_code_url": "QR Code URL",
+      "border_color": "Border Color",
+      "footerTextColor": "Border Text Color",
+      "note": "Note",
+      "venue": "Venue",
+      "tel": "Phone",
+      "advanced_mode": "Advanced",
+      "background_settings": "Background",
+      "x": "X Adjust",
+      "y": "Y Adjust",
+      "size": "Size",
+      "spacing": "Spacing",
+      "lineHeight": "Line Height",
+      "bgTextOpacity": "Text Alpha",
+      "shadowOpacity": "Shadow Alpha",
+      "shadowX": "Shadow X",
+      "shadowY": "Shadow Y",
+      "simple_mode": "Simple",
+      "logo_settings": "Logo Settings",
+      "download_button": "Download",
+      "download_png_70": "Download 70 DPI (Web)",
+      "include_bleed": "Include Bleed (+3mm)",
+      "download_pdf": "Download PDF (Print Ready)",
+      "download_png_300": "Download 300 DPI (High Res PNG)",
+      "save_settings": "Save",
+      "local_save_hint": "Export or import this ticket as a JSON file.",
+      "export_config": "Export Config",
+      "import_config": "Import Config",
+      "accountNavGuest": "Account",
+      "cloudSignIn": "Sign in",
+      "cloudSaveNextEmpty": "Save to next empty slot",
+      "cloudSaveSlot": "Save",
+      "cloudLoadSlot": "Load",
+      "cloudOverwriteSlot": "Overwrite",
+      "cloudDeleteSlot": "Delete"
+    },
+    "mbti": {
+      "start_btn": "Start Test (60 Questions)",
+      "slider_agree": "Strongly Agree",
+      "slider_neutral": "Neutral",
+      "btn_next": "Next",
+      "btn_prev": "Previous",
+      "btn_result": "See Results",
+      "oshi_analysis_title": "Your Kamioshi Analysis",
+      "result_subtitle": "Your Stan Personality",
+      "soulmate_title": "Ultimate Soulmate",
+      "compatibility_label": "Compatibility:",
+      "select_oshi_label": "Select Kamioshi (Compare Radar Chart)",
+      "deep_analysis_label": "Deep Analysis:",
+      "btn_back_best3": "Back to Best 3 Results",
+      "btn_download": "DownloadResult Image",
+      "btn_copy_link": "Copy result link",
+      "copy_link_success": "Link copied! Share it with your friends!",
+      "btn_share_x": "Share to 𝕏",
+      "cloudSaveTitle": "Account and cloud saves",
+      "accountNavGuest": "Tool48 Account",
+      "cloudSignIn": "Sign in",
+      "cloudSaveCurrent": "Save current result to cloud",
+      "cloudLoadResults": "Load Cloud Results",
+      "cloudViewResult": "View",
+      "cloudDeleteResult": "Delete",
+      "btn_about": "Developer Notes / About Project",
+      "about_title": "Developer's Note",
+      "btn_music_off": "Nagori Sakura: OFF",
+      "btn_music_on": "Nagori Sakura: ON"
+    },
+    "games": {
+      "select_mode": "Select Mode",
+      "oshi_select_desc": "Get 1.5x score bonus when your Oshi appears!",
+      "btn_start_game": "START",
+      "oshi_select_title": "Select your Oshi",
+      "btn_confirm_oshi": "Confirm & Start",
+      "inst_title": "Instructions",
+      "btn_skip": "Got it, Start!",
+      "mode_classic": "Classic",
+      "desc_classic": "Beat 8 games and compete!",
+      "mode_casual": "Casual",
+      "gn_mem": "Memory Match",
+      "desc_casual": "Pick one game and relax.",
+      "mode_custom": "Custom",
+      "gn_puz": "Photo Puzzle",
+      "desc_custom": "Select favorite games.",
+      "mode_challenge": "Survival",
+      "gn_find": "Find Oshi",
+      "btn_start": "Start",
+      "gn_smile": "Smile Spotlight",
+      "inst_smile": "Guess the hidden member through the moving spotlight.",
+      "gn_duel": "Who is Senpai",
+      "inst_duel": "Select the member who debuted earlier. Maintain your COMBO!",
+      "gn_sort": "Senpai Sorter",
+      "inst_sort": "Select 4 members in order of their debut. Be fast for a PERFECT bonus!",
+      "msg_perfect": "PERFECT!",
+      "inst_find": "Tap the target member among the flying icons. Beware of visual distortions!",
+      "find_hint": "Find:",
+      "gn_macro": "Detail Decode",
+      "inst_macro": "Guess the member from the zoomed-in photo. Fast answers give extra points!",
+      "inst_mem": "Flip the cards to find and match the same members. Chain matches for COMBOs!",
+      "inst_puz": "Double tap to rotate a piece, tap two different pieces to swap them.",
+      "gn_color": "Oshi Color Guess",
+      "inst_color": "Guess the member based on Oshi colors. Get 1.5x score when your Oshi appears!",
+      "total_score": "Total Score",
+      "bg_auto": "Oshi Color (Auto)",
+      "ph_name": "Enter name",
+      "btn_dl": "Save",
+      "btn_copy": "Copy",
+      "msg_copied": "Copied!",
+      "btn_share": "Share",
+      "btn_back_home": "Back to Home",
+      "lb_title": "Ranking",
+      "btn_album": "Member Album",
+      "album_title": "Member Collection",
+      "unlocked_count": "Unlocked:",
+      "account_nav_guest": "Account",
+      "cloud_sign_in": "Sign in"
+    },
+    "quiz": {
+      "mode": "Choose a mode",
+      "classic": "Classic",
+      "challenge": "Challenge",
+      "survival": "Survival",
+      "free": "Free play",
+      "countHint": "Choose 0–99 questions per stage. Enter 0 to skip a stage.",
+      "intro": "Intro quiz",
+      "outro": "Outro quiz",
+      "trio": "Three-song chorus quiz",
+      "answerModeLabel": "Answer style",
+      "modeChoice": "4-choice quiz",
+      "category": "Difficulty & song pool",
+      "playlistLink": "Playlist ↗",
+      "players": "Players",
+      "playerNames": "Player names",
+      "start": "Start match",
+      "prepare": "Preparing audio…",
+      "buzz": "Buzz",
+      "answer": "Answering",
+      "search": "Search by title, kana or romaji",
+      "submit": "Submit answer",
+      "yield": "Release buzzer",
+      "skip": "Skip round",
+      "skipVoted": "Voted skip",
+      "next": "Continue",
+      "replay": "Replay",
+      "listen": "Know the song?",
+      "flipPanel": "⇅ Flip view",
+      "rotateSeat": "Rotate seat",
+      "finish": "Match results",
+      "again": "Play again",
+      "right": "Correct!",
+      "modeInput": "Search title / kana / romaji",
+      "dictate": "Dictate",
+      "voiceNotice": "Speech recognition uses your browser (on iPhone, use Safari with Dictation enabled in Settings).",
+      "spoken": "Speech language",
+      "speak": "Answer by voice",
+      "room": "Online room",
+      "host": "Create room",
+      "code": "Invite code",
+      "copy": "Copy invite link",
+      "copied": "Copied",
+      "join": "Join room",
+      "yourName": "Your name",
+      "wait": "Waiting for players",
+      "leave": "Leave",
+      "confirm": "Leave this match?"
+    }
+  },
+  "entries": [
+    {
+      "date": "2026-12-08",
+      "tools": [
+        "hub"
+      ],
+      "text": "The homepage now links to walkthroughs and an update diary. Watch related actions together on the actual tool screens, pause, zoom in or skip to a section."
+    },
+    {
+      "date": "2026-12-08",
+      "tools": [
+        "quiz"
+      ],
+      "text": "The song quiz now has a seven-language player guide covering the three music rounds, four formats, scoring and rooms."
+    },
+    {
+      "date": "2026-12-07",
+      "tools": [
+        "hub",
+        "quiz"
+      ],
+      "text": "Open the AKB song quiz from the homepage to play solo, share one device or buzz in with friends in a room."
+    },
+    {
+      "date": "2026-12-04",
+      "tools": [
+        "quiz"
+      ],
+      "text": "Buzzing stops the intro or outro clip. The title and available cover art appear when the answer is revealed."
+    },
+    {
+      "date": "2026-12-04",
+      "tools": [
+        "quiz"
+      ],
+      "text": "On a shared device, players can rotate their controls towards their seats and flip the answer panel when facing each other."
+    },
+    {
+      "date": "2026-12-04",
+      "tools": [
+        "quiz"
+      ],
+      "text": "Answer by choosing one of four songs or by searching for a title and submitting it."
+    },
+    {
+      "date": "2026-12-01",
+      "tools": [
+        "seat"
+      ],
+      "text": "Removing an entry group now keeps the rounds consecutive. Replace the fifth group and the new pick stays fifth."
+    },
+    {
+      "date": "2026-11-26",
+      "tools": [
+        "mbti"
+      ],
+      "text": "The four 22nd-generation profiles now include revised personality notes and sources for the estimates."
+    },
+    {
+      "date": "2026-11-25",
+      "tools": [
+        "penlight"
+      ],
+      "text": "Ten missing performances are back in the selector. Pick a show to load its cast."
+    },
+    {
+      "date": "2026-10-04",
+      "tools": [
+        "penlight"
+      ],
+      "text": "Choose the 22nd generation to fill a penlight list with the whole group in one go."
+    },
+    {
+      "date": "2026-10-03",
+      "tools": [
+        "penlight",
+        "garapon",
+        "ticket",
+        "mbti",
+        "games"
+      ],
+      "text": "Four 22nd-generation members joined the rosters for penlights, prize draws, tickets, personality matches and mini games."
+    },
+    {
+      "date": "2026-08-21",
+      "tools": [
+        "garapon",
+        "seat"
+      ],
+      "text": "Enter a custom show name in draw and seat records. Standing area E is now marked in the correct position."
+    },
+    {
+      "date": "2026-08-21",
+      "tools": [
+        "penlight"
+      ],
+      "text": "Build a penlight chart with the new eight-member template for Yume no Pop Star."
+    },
+    {
+      "date": "2026-07-08",
+      "tools": [
+        "seat"
+      ],
+      "text": "Entry draws have their own saved list. Reopen a draw, edit it or change whether it contributes to public statistics."
+    },
+    {
+      "date": "2026-07-06",
+      "tools": [
+        "hub"
+      ],
+      "text": "Add Tool48 to your phone’s home screen and open it from its icon next time."
+    },
+    {
+      "date": "2026-07-04",
+      "tools": [
+        "ticket"
+      ],
+      "text": "On mobile, open the ticket preview and press and hold the image to save it."
+    },
+    {
+      "date": "2026-07-03",
+      "tools": [
+        "hub"
+      ],
+      "text": "After signing in, preview saved lists, draws, seats, tickets and game progress on the homepage, then jump back to a tool."
+    },
+    {
+      "date": "2026-07-02",
+      "tools": [
+        "games"
+      ],
+      "text": "Sign in to save your level and unlocked album entries, then continue collecting on another device."
+    },
+    {
+      "date": "2026-06-29",
+      "tools": [
+        "penlight"
+      ],
+      "text": "Expand the show calendar to see several rows at once. Save and load your lists from the top of the page."
+    },
+    {
+      "date": "2026-06-29",
+      "tools": [
+        "ticket"
+      ],
+      "text": "Sign in to save up to three ticket designs and reopen one later to edit or print."
+    },
+    {
+      "date": "2026-06-29",
+      "tools": [
+        "mbti"
+      ],
+      "text": "Save personality matches to your account and revisit them on another device."
+    },
+    {
+      "date": "2026-06-29",
+      "tools": [
+        "seat"
+      ],
+      "text": "Filter the entry chart by month, part of the month and performance to compare when each number group tends to enter."
+    },
+    {
+      "date": "2026-06-29",
+      "tools": [
+        "penlight"
+      ],
+      "text": "Sign in to set a favourite penlight list as your default for the next visit."
+    },
+    {
+      "date": "2026-06-28",
+      "tools": [
+        "hub"
+      ],
+      "text": "Six direct tool links and a theater-day timeline now cover show preparation, entry records and everyday fan activities."
+    },
+    {
+      "date": "2026-05-07",
+      "tools": [
+        "seat"
+      ],
+      "text": "Add an optional entry number and round to a seat card. Blank fields are left off the shared card."
+    },
+    {
+      "date": "2026-05-07",
+      "tools": [
+        "garapon"
+      ],
+      "text": "Turn the simulator handle to draw a coloured ball and see your draw count and win rate."
+    },
+    {
+      "date": "2026-05-03",
+      "tools": [
+        "seat"
+      ],
+      "text": "Pinch to zoom the seating map on a phone, and hold the preview on iPhone to save it. The menu gained Simplified Chinese, Korean, Thai and Indonesian."
+    },
+    {
+      "date": "2026-04-02",
+      "tools": [
+        "games"
+      ],
+      "text": "Fan Quest brings together eight mini games. Pick your favorite member, challenge Classic mode and fill your member album."
+    },
+    {
+      "date": "2026-03-24",
+      "tools": [
+        "penlight"
+      ],
+      "text": "Load a generation into the penlight chart, display colors as split blocks or colored lettering, and save the image."
+    },
+    {
+      "date": "2026-03-24",
+      "tools": [
+        "penlight"
+      ],
+      "text": "Sort members by penlight colour to find similar colours together on the roster."
+    },
+    {
+      "date": "2026-02-26",
+      "tools": [
+        "mbti"
+      ],
+      "text": "Choose another member on the results page to compare your personality profiles on the same chart."
+    },
+    {
+      "date": "2025-03-10",
+      "tools": [
+        "ticket"
+      ],
+      "text": "Preview your commemorative ticket and save an image for printing or sharing online."
+    }
+  ]
+}

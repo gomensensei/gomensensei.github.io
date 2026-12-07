@@ -1,0 +1,718 @@
+{
+  "replay": {
+    "prevSection": "上一段",
+    "nextSection": "下一段",
+    "sections": "分段演示",
+    "focus": "放大操作位置",
+    "overview": "显示整个画面",
+    "seek": "移至演示中的指定位置",
+    "transcript": "阅读完整操作说明",
+    "screenText": "工具画面",
+    "grid": "先选名单人数，再用加减按钮微调格数。减少格数前，留意最后一格的成员。",
+    "roster": "点选方格，从名单选人，照片便会回到该格。格角的 × 可移除成员，标题可直接修改。",
+    "orderExport": "按应援色或期别排列后，下载当前画面上的名单。",
+    "localList": "打开本机保存菜单，保存当前名单。下次在同一浏览器选择加载，即可继续编辑。",
+    "login": "确认邮件后，输入邮箱和密码登录。忘记密码时可获取重置邮件，用完可在同一菜单退出。",
+    "performance": "先填写公演资料和日期。菜单中没有合适场次时，可选“其他”自行填写名称。",
+    "shareDraw": "如同意将记录纳入匿名统计，可勾选公开选项再保存。下载会将当前记录制成图片，清空则可重新填写。",
+    "editCopy": "“编辑”打开原表单，更新后改动写回同一条记录。“复制”会立即在列表新增相同记录。",
+    "backup": "每条记录可单独下载为图片。导出和导入用于备份整份列表。删除前核对范围是一条还是全部。",
+    "simPlay": "按住手柄沿圆周转动，直到彩球掉出，再查看颜色。",
+    "simReview": "每次出球后，历史、总次数和中奖比例会一起更新。重置可重新开始模拟。",
+    "map": "放大地图，点选座位或站立区。标记会移到新位置，可以先确认位置再填资料。",
+    "seatShare": "确认位置和场次后，可下载座位图或复制分享链接。清空选择后可标记其他位置。",
+    "ranges": "按入场顺序点选号段。再按同组可撤销，后续顺序会补上。双击自己的号段即可加上个人标记。",
+    "lotterySave": "标记完成后可下载顺序图。登录后可保存记录，并选择是否同意用于统计。",
+    "visibility": "在该条记录切换公开或私人，标签会随选择更新。删除前请核对公演和日期。",
+    "chartRead": "应用条件后，对比平均轮次、月份和连续号段，再看自己的入场位置。",
+    "ticketStyle": "修改背景文字和阴影，再输入标志的两行文字。最后对照票面确认颜色和文字。",
+    "ticketEvent": "先填写公演和纪念文字，再填日期、时间和票号。各栏会显示在票面对应位置。",
+    "config": "导出当前设计设置。以后导入这个文件，即可继续修改同一张票。",
+    "slots": "登录后可选空位保存新设计。要继续编辑请加载已保存的位置，覆盖或删除前确认编号。",
+    "resultShare": "先选好要展示的配对结果，再下载图片、复制链接或分享到 X。",
+    "aboutMusic": "展开“关于”可阅读测验说明，顶部音乐按钮可切换背景音乐。",
+    "gameStart": "按开始后点选一位成员，确认人选即可进入玩法说明。",
+    "gameMode": "读完玩法后关闭说明，即可选择模式。经典模式会依次进行八款游戏。",
+    "chooseGame": "在自由模式选择这款游戏，再按开始。",
+    "puzzle": "注意中央的拼块。连续点同一块两次，它会旋转 90 度。接着先点左上角，再点旁边的一块，两块便会交换位置，还原整张照片。",
+    "memory": "翻开第一张，记住照片并找出另一张相同的牌。配对成功的两张会留在盘面，可接着找下一对。",
+    "quizFormat": "先选赛制。经典和挑战题数固定，生存按剩余爱心继续，自由模式可自选各关题数。",
+    "quizCounts": "在同一组设置输入前奏、尾奏和三曲同播题数。某关设为 0 即跳过该关。",
+    "tabletop": "共用一台设备时，可转动各玩家的位置，使其面向自己。反方向玩家答题时也能翻转答题面板。",
+    "chorusScore": "提交已认出的歌名后，画面会列出答对的歌曲。仍有歌曲未猜中时，其他玩家可以继续抢答。",
+    "joinRoom": "加入者填写名字和房间码后，可在等候区看到其他玩家。人齐后由房主开始。"
+  },
+  "words": {
+    "guide": "使用教程",
+    "updates": "更新日志",
+    "guideLead": "选择工具或游戏，逐步观看操作演示。",
+    "updatesLead": "按工具或月份查找改动，最近的更新排在最前。",
+    "tool": "工具或游戏",
+    "lesson": "教程索引",
+    "prev": "上一步",
+    "next": "下一步",
+    "play": "播放演示",
+    "pause": "暂停",
+    "replay": "重新播放",
+    "open": "打开工具",
+    "steps": "操作步骤",
+    "example": "操作演示",
+    "month": "月份",
+    "all": "全部",
+    "empty": "这个月份没有相关更新。",
+    "hub": "网站首页",
+    "tap": "点击“{a}”。",
+    "type": "在“{a}”输入“{b}”。",
+    "pick": "在“{a}”选择“{b}”。",
+    "toggle": "点击“{a}”切换此选项。",
+    "drag": "调整“{a}”，查看预览中的变化。",
+    "view": "查看“{a}”。",
+    "save": "点击“{a}”以保存文件。",
+    "listen": "听“{a}”的音乐片段，再按抢答。",
+    "cast": "创建演出成员名单",
+    "castHelp": "选择场次可带入演出名单。也可从空白公演模板或整期成员开始，再逐格更换。",
+    "slot": "成员方格",
+    "removeMember": "方格上的 ×",
+    "layoutHelp": "勾选想在图片中保留的资料，选择色块或色字，再排序及下载。",
+    "colors": "黄色、粉色",
+    "listHelp": "本机保存可在同一设备加载。登录后可将清单设为默认，或另存正在查看的公演。",
+    "confirm": "确认所选项目",
+    "drawHelp": "示例中抽了三次，每次 500 日元，共 1,500 日元。选择双人合影奖时，可以记下成员。",
+    "recordsHelp": "在一条记录上选择编辑或复制。导出可备份整份记录，删除前请核对所选范围。",
+    "statsHelp": "查看同意用于统计的抽选记录，比较公演的中奖比例、花费及奖项。图表随可用记录而变。",
+    "seatHelp": "放大座位图，点击座位或站位，再填公演资料。号码与入场轮次可留空。",
+    "signedHelp": "登录后，选择一条已保存记录，即可加载、更新或删除。",
+    "undoRange": "再按一次取消该组，后续轮次会按顺序补上。",
+    "ownRange": "连按两次自己的号码组，以标记自己的位置。",
+    "chartHelp": "先选时间及公演，再选自己的记录或社区记录，查看各组的入场次序分布。",
+    "ticketHelp": "先选成员应用应援色，再改背景、标志及文字颜色。",
+    "swapColors": "交换 A 色与 B 色",
+    "fieldsHelp": "逐栏输入票面内容。开启方框并输入网址，可在票面加入二维码。",
+    "adjustHelp": "展开高级设置，选择要调整的文字行。横向、纵向位置、大小、字距及阴影均可在票面预览。",
+    "exportHelp": "点击下载后从三种格式中选一种。印刷可选 PDF 和出血边，网上分享可选较小的 PNG。",
+    "testHelp": "每页十题。每题都要点击或移动滑块，即使选中立也一样。完成六页后可查看结果。",
+    "neutralQuestion": "下一题",
+    "matchHelp": "先查看你的性格类型和前三位匹配，再选一位成员，比较图表并阅读分析。",
+    "answer": "作答",
+    "watchLight": "跟随移动的光圈，观察露出的面部特征。",
+    "earlier": "比较两位成员，点击较早加入的一位。",
+    "orderHelp": "按加入先后点击四人。选错可再按一次取消，选满四人便会评分。",
+    "detailHelp": "先观察放大的局部，再从姓名选项中找出照片中的成员。",
+    "memoryHelp": "翻开一张牌，记住照片和位置，再翻另一张。",
+    "rotateHelp": "连续点同一块两次，拼图会旋转 90 度。",
+    "swapHelp": "先点一块，再点另一块，两块就会交换位置。",
+    "puzzleEnd": "九块拼图的位置和方向全部正确，就能还原成员照片。",
+    "colorHelp": "认出这组应援色，再点击对应的成员。",
+    "survivalHelp": "选择一款游戏，限时会随回合缩短。",
+    "scoreHelp": "经典模式可在成绩卡输入名字，分享排行榜。回主界面后可打开图鉴查看已解锁成员。",
+    "progressHelp": "登录后游戏会自动合并并保存等级、分数及图鉴进度。",
+    "quizSetup": "先选赛制、答题方式和曲库，再选人数及名字。同一台设备可供一至四人游玩。",
+    "classicHelp": "三关各五题，共十五题。",
+    "challengeHelp": "三关各十题，共三十题。",
+    "heartsHelp": "每人有三颗心，答错失去一颗。单人失去全部心就结束，多人则由最后留下的人获胜。",
+    "roundHelp": "听出歌名就抢答。答对一首得一分，答错扣一分。普通题答错或让答后，其他未尝试的玩家可再抢答。",
+    "skipHelp": "多人游戏需要所有仍在场的玩家都选择跳过，才会跳到下一题。",
+    "chorusHelp": "三首副歌同时播放。每次可选一至三首，其他玩家可补答尚未猜中的歌曲。",
+    "answerHelp": "可从四个选项作答，或搜索歌名后选择候选歌曲。支持语音的浏览器在允许使用麦克风后可口述。",
+    "roomHelp": "房主先设定人数和赛制，再分享房间码或链接。朋友输入名字加入，人齐后由房主开始。",
+    "retry": "重试",
+    "loadFail": "暂时无法加载内容。",
+    "skip": "跳至内容",
+    "menu": "菜单",
+    "accountTitle": "创建账户和登录",
+    "accountHelp": "账户供想跨设备保存资料的用户选用。创建账户后按邮件提示确认，再用同一账户登录。忘记密码可输入邮箱申请重设。",
+    "shareOptional": "仅在希望这条记录用于匿名统计时勾选。",
+    "pinch": "双指放大地图",
+    "holdSave": "在 iPhone 上长按预览图片以保存。",
+    "choose4": "点选四个歌名之一，普通题会立即判分。",
+    "passwordReset": "忘记密码",
+    "yui": "小栗 有以",
+    "erii": "千葉 恵里",
+    "airi": "佐藤 綺星",
+    "yuna": "秋山 由奈",
+    "question": "在面交生写时， 我会主动与对方交流近期的推情报。"
+  },
+  "labels": {
+    "penlight": {
+      "schedule_expand_btn": "展开日历",
+      "opt_schedule": "-- 读取最新公演名单 --",
+      "schedule_collapse_btn": "收起日历",
+      "preset_placeholder": "-- 快速载入公演模板 (空白格) --",
+      "opt_reset": "「RESET」公演 (8人)",
+      "ctrl_gen_load": "一键载入期生全体",
+      "ctrl_grid": "Grid 格数控制",
+      "btn_8": "8 人",
+      "btn_plus": "加 1 格",
+      "btn_minus": "减 1 格",
+      "modal_title": "选择成员",
+      "title_placeholder": "点击输入公演名称...",
+      "ctrl_display": "显示内容设定",
+      "cfg_photo": "显示成员圆形头像",
+      "cfg_gen": "显示期别",
+      "cfg_name": "显示名字",
+      "cfg_nick": "显示昵称",
+      "ctrl_color_mode": "应援色呈现方式",
+      "mode_text": "阴影色字 (单色底高对比)",
+      "mode_block": "色块方格 (打斜各半AB色)",
+      "sort_color": "按颜色",
+      "sort_gen": "按期数",
+      "btn_download": "下载名单",
+      "local_save_title": "本机保存",
+      "local_save_btn": "保存到本机",
+      "local_load_btn": "载入本机",
+      "cloud_sign_in": "登录",
+      "cloud_save_title": "云端保存",
+      "cloud_mark_default": "设为默认",
+      "cloud_save_new_btn": "保存当前名单到云端",
+      "cloud_follow_performance_btn": "保存公演",
+      "cloud_refresh_btn": "刷新",
+      "cloud_list_placeholder": "-- 选择云端名单 --",
+      "cloud_load_btn": "载入云端名单",
+      "cloud_update_btn": "更新已选名单",
+      "cloud_delete_btn": "删除已选名单",
+      "accountNavGuest": "账号",
+      "cloud_create_account": "创建账号",
+      "cloud_nickname_placeholder": "昵称",
+      "cloud_email_placeholder": "Tool48 Account 邮箱",
+      "cloud_password_placeholder": "6 位或以上密码",
+      "cloud_signup_needs_confirm": "账号已创建，请确认邮箱后再登录。",
+      "cloud_signed_in": "已登录。",
+      "cloud_sign_out": "退出",
+      "cloud_signed_out": "已退出。"
+    },
+    "garapon": {
+      "formTitle": "输入记录",
+      "nameLabel": "姓名（公开数据会匿名化）",
+      "dateLabel": "日期",
+      "performanceLabel": "公演",
+      "otherPerformance": "其他",
+      "customPerformanceLabel": "自定义公演名称",
+      "spinCountLabel": "抽选回数",
+      "costTotalLabel": "消费总额",
+      "costHint": "每次 500 円，自动计算",
+      "winCountLabel": "中奖数",
+      "prizeLabel": "中奖内容",
+      "twoShot": "双人合影",
+      "memberLabel": "合影成员",
+      "publicConsentTitle": "我同意以匿名方式公开此记录作统计",
+      "publicBadge": "可用于公开统计",
+      "saveRecord": "保存",
+      "tabRecords": "已保存记录",
+      "downloadCurrent": "制作资料卡",
+      "clearForm": "清空",
+      "edit": "编辑",
+      "updateRecord": "更新",
+      "duplicate": "复制",
+      "download": "记录图片",
+      "exportJson": "导出记录文件",
+      "importJson": "导入记录文件",
+      "delete": "删除",
+      "confirmDelete": "确认删除这条记录？",
+      "deleteAll": "全部删除",
+      "confirmDeleteAll": "确认删除所有本机记录？",
+      "tabSimulator": "抽选模拟器",
+      "simGameOnly": "纯粹游戏用模拟器，并不代表实际抽选概率或运营方式。",
+      "simTitle": "ガラポン抽选模拟器",
+      "redBall": "红玉",
+      "simHint": "请按住手柄慢慢转动。转得太快时，抽选玉不会掉出。",
+      "simHistoryTitle": "最近50次结果",
+      "simHistoryNote": "最新记录会显示在最上方。",
+      "simTotalTurns": "抽选次数",
+      "simWinRate": "中奖比例",
+      "simReset": "重置模拟器",
+      "tabPublic": "公开数据",
+      "publicTitle": "公开许可数据统计",
+      "pieTitle": "中奖内容比例",
+      "winRateChartTitle": "公演中奖率",
+      "memberHeatmapTitle": "成员合影分布",
+      "performanceRankingTitle": "公演别摘要",
+      "avgSpend": "平均每人消费",
+      "timelineTitle": "时间轴分析"
+    },
+    "seat": {
+      "tabSeatMemo": "座位备忘",
+      "zoomIn": "放大地图",
+      "currentSelection": "当前选择",
+      "selectHint": "请点击座位或站席区域。",
+      "zoomOut": "缩小地图",
+      "performance": "公演名",
+      "otherPerformance": "其他",
+      "customPerformanceLabel": "自定义公演名称",
+      "eventDate": "活动日期及时间",
+      "displayName": "显示名称（可选）",
+      "entryNumber": "番号（可选）",
+      "tourRound": "巡目（可选）",
+      "download": "保存图片",
+      "copyLink": "复制分享链接",
+      "copied": "已复制链接。",
+      "clear": "清除选择",
+      "noSelection": "尚未选择位置",
+      "tabSeatRecords": "保存记录",
+      "accountNavGuest": "账户",
+      "cloudSignIn": "登录",
+      "saveCloud": "保存到云端",
+      "recordSeat": "座位",
+      "refreshRecords": "更新",
+      "recordLoad": "载入",
+      "recordUpdate": "更新",
+      "recordDelete": "删除",
+      "confirmDelete": "确定删除这条记录？",
+      "tabLotteryRecord": "抽选入场会",
+      "lotteryHelp": "按叫号顺序点击号码组，再按一次可取消。连按两次自己的号码组可加上标记。",
+      "lotteryTitle": "抽选入场会",
+      "selfMark": "自己",
+      "lotteryPublicTitle": "保存为匿名公开资料",
+      "publicBadge": "公开候选",
+      "downloadLottery": "输出图片",
+      "saveLotteryCloud": "保存入场会记录",
+      "tabLotterySaved": "已保存入场会记录",
+      "clearLottery": "清除",
+      "lotteryNoMarks": "请先标记一个数字组。",
+      "lotterySavedTitle": "已保存入场会记录",
+      "lotteryLoadRecord": "载入",
+      "lotteryUpdateRecord": "更新",
+      "lotteryMakePublic": "设为公开",
+      "lotteryPublicBadge": "匿名公开资料",
+      "lotteryMakePrivate": "取消公开",
+      "lotteryPrivateBadge": "私人记录",
+      "lotteryDeleteRecord": "删除",
+      "lotteryConfirmDelete": "确定删除这条入场会记录？",
+      "tabLotteryDistribution": "分布图",
+      "distributionTitle": "抽选入场会分布图",
+      "filterYear": "年份",
+      "filterMonth": "月份",
+      "filterMonthPart": "月份区间",
+      "filterEarlyMonth": "月初",
+      "filterWeekday": "星期",
+      "weekdayTue": "星期二",
+      "filterPerformance": "公演",
+      "filterPerformanceType": "公演类型",
+      "performanceTypeNormal": "通常公演",
+      "filterSource": "资料范围",
+      "filterSourceMine": "只看自己",
+      "refreshDistribution": "重新整理",
+      "rangeOrderHeatmapTitle": "区间 × 被叫次序热力图",
+      "averageOrderTitle": "平均被叫次序",
+      "calendarBlockTitle": "日期与月份区间倾向",
+      "consecutiveTitle": "相邻区间连续被叫分析",
+      "selfLandingTitle": "我的落点分析",
+      "selfVsAllTitle": "自己 vs 全体"
+    },
+    "ticket": {
+      "member_color": "首推设置",
+      "select_member": "请选择首推成员...",
+      "rect1Color": "标志底色 (A色)",
+      "background_gradient_start": "背景底色 (B色)",
+      "background_text": "背景文字",
+      "bgTextColor": "背景文字色",
+      "shadow_color": "阴影颜色",
+      "logo_line1": "标志文字 (第 1 行)",
+      "logo_line2": "标志文字 (第 2 行)",
+      "text_color": "主要文字色",
+      "event_birthday": "公演与生日祭",
+      "event": "公演名称",
+      "birthday_line1": "生日祭 (第 1 行)",
+      "birthday_line2": "生日祭 (第 2 行)",
+      "date_line1": "举行日期",
+      "date_line2": "时间与票价",
+      "ticket_number": "整理编号",
+      "postal_code": "邮政编码 / 姓名",
+      "show_qr_frame": "显示 QR 码框",
+      "qr_code_url": "QR 码链接",
+      "border_color": "底部边框色",
+      "footerTextColor": "边框文字色",
+      "note": "备注",
+      "venue": "剧场地点",
+      "tel": "联系电话",
+      "advanced_mode": "详细设置",
+      "background_settings": "背景设置",
+      "x": "X坐标",
+      "y": "Y坐标",
+      "size": "大小",
+      "spacing": "字距",
+      "lineHeight": "行高",
+      "bgTextOpacity": "文字透明度",
+      "shadowOpacity": "阴影透明度",
+      "shadowX": "阴影X",
+      "shadowY": "阴影Y",
+      "simple_mode": "简易设置",
+      "logo_settings": "标志设置",
+      "download_button": "打印下载",
+      "download_png_70": "下载 70 DPI (网络)",
+      "include_bleed": "包含出血位 (+3mm)",
+      "download_pdf": "下载 PDF (印刷用标准)",
+      "download_png_300": "下载 300 DPI (高质量图片)",
+      "save_settings": "保存",
+      "local_save_hint": "将当前票券设置导出或导入为 JSON 文件。",
+      "export_config": "导出设置",
+      "import_config": "导入设置",
+      "accountNavGuest": "账号",
+      "cloudSignIn": "登录",
+      "cloudSaveNextEmpty": "保存到下一个空 slot",
+      "cloudSaveSlot": "保存",
+      "cloudLoadSlot": "载入",
+      "cloudOverwriteSlot": "覆盖",
+      "cloudDeleteSlot": "删除"
+    },
+    "mbti": {
+      "start_btn": "开始鉴定 (共60题)",
+      "slider_agree": "非常同意",
+      "slider_neutral": "中立",
+      "btn_next": "下一页",
+      "btn_prev": "上一页",
+      "btn_result": "查看鉴定结果",
+      "oshi_analysis_title": "你的神推分析",
+      "result_subtitle": "你的追星人格",
+      "soulmate_title": "灵魂伴侣 Soulmate",
+      "compatibility_label": "契合度:",
+      "select_oshi_label": "选择神推 (比较雷达图)",
+      "deep_analysis_label": "深度解析：",
+      "btn_back_best3": "返回查看 Best 3 结果",
+      "btn_download": "下载结果图",
+      "btn_copy_link": "复制专属结果链接",
+      "copy_link_success": "专属结果链接已复制！快传给饭友吧",
+      "btn_share_x": "分享到 𝕏",
+      "cloudSaveTitle": "账户与云端保存",
+      "accountNavGuest": "Tool48 账号",
+      "cloudSignIn": "登录",
+      "cloudSaveCurrent": "保存当前结果到云端",
+      "cloudLoadResults": "载入 Cloud Results",
+      "cloudViewResult": "查看",
+      "cloudDeleteResult": "删除",
+      "btn_about": "开发秘辛 / About Project",
+      "about_title": "开发者语录",
+      "btn_music_off": "名残り桜：关",
+      "btn_music_on": "名残り桜：开"
+    },
+    "games": {
+      "select_mode": "选择模式",
+      "oshi_select_desc": "在游戏中抽中神推会获得 1.5 倍分数加成！",
+      "btn_start_game": "进入挑战",
+      "oshi_select_title": "选择你的神推 (Oshi)",
+      "btn_confirm_oshi": "确定并开始挑战",
+      "inst_title": "操作说明",
+      "btn_skip": "了解，开始！",
+      "mode_classic": "经典挑战",
+      "desc_classic": "挑战 8 项小游戏，和朋友比拼分数！",
+      "mode_casual": "自由探索",
+      "gn_mem": "成员连连看",
+      "desc_casual": "选择单一游戏轻松游玩。",
+      "mode_custom": "自定义组合",
+      "gn_puz": "碎片拼图",
+      "desc_custom": "挑选你喜欢的游戏清单。",
+      "mode_challenge": "极限生存",
+      "gn_find": "寻找推し",
+      "btn_start": "开始挑战",
+      "gn_smile": "笑容探照灯",
+      "inst_smile": "探照灯会移动，请尽快猜出隐藏成员。难度会随回合增加！",
+      "gn_duel": "谁是前辈",
+      "inst_duel": "选择较早加入的成员。连续答对积累 COMBO！",
+      "gn_sort": "前辈排序",
+      "inst_sort": "点击排序 4 位前辈。越快完成，[精准加成] 越高！",
+      "msg_perfect": "PERFECT!",
+      "inst_find": "在飞行的图标中点击目标成员。随回合增加会出现干扰波纹！",
+      "find_hint": "请找出：",
+      "gn_macro": "局部解码",
+      "inst_macro": "观察放大图猜测成员。在图片缩小前答对可获额外加分！",
+      "inst_mem": "翻开卡片配对相同的成员。连续配对可获得更高 COMBO！",
+      "inst_puz": "点两下旋转，点两块互换。完美还原可获最高等级分数！",
+      "gn_color": "应援色鉴定",
+      "inst_color": "根据应援色组合猜成员。你的[神推]出现时分数加倍！",
+      "total_score": "总积分",
+      "bg_auto": "专属应援色 (自动)",
+      "ph_name": "输入名字",
+      "btn_dl": "下载",
+      "btn_copy": "复制链接",
+      "msg_copied": "排行榜链接已复制！",
+      "btn_share": "分享",
+      "btn_back_home": "回主菜单",
+      "lb_title": "排行榜",
+      "btn_album": "成员图鉴",
+      "album_title": "成员收藏图鉴",
+      "unlocked_count": "已收藏成员：",
+      "account_nav_guest": "账户",
+      "cloud_sign_in": "登录"
+    },
+    "quiz": {
+      "mode": "选择赛制",
+      "classic": "经典",
+      "challenge": "挑战",
+      "survival": "极限死斗",
+      "free": "自由",
+      "countHint": "每关可选 0–99 题，填 0 即跳过该关。",
+      "intro": "前奏抢答",
+      "outro": "尾奏抢答",
+      "trio": "圣德太子抢答",
+      "answerModeLabel": "作答方式",
+      "modeChoice": "4 项选择题",
+      "category": "题库难度／分类",
+      "playlistLink": "歌单 ↗",
+      "players": "参赛人数",
+      "playerNames": "玩家名称",
+      "start": "开始比赛",
+      "prepare": "正在准备音频…",
+      "buzz": "抢答",
+      "answer": "作答中",
+      "search": "搜索歌名、假名或罗马字",
+      "submit": "提交答案",
+      "yield": "交回答题权",
+      "skip": "跳过此题",
+      "skipVoted": "已按跳过",
+      "next": "继续",
+      "replay": "重播",
+      "listen": "听出来了吗？",
+      "flipPanel": "⇅ 翻转方向",
+      "rotateSeat": "旋转座位方向",
+      "finish": "比赛结果",
+      "again": "再玩一场",
+      "right": "答对了！",
+      "modeInput": "搜索歌名／假名／罗马字",
+      "dictate": "语音输入",
+      "voiceNotice": "游戏内语音识别由浏览器处理（iPhone 请使用 Safari 并开启“设置 > 通用 > 键盘 > 启用听写”）。",
+      "spoken": "识别语言",
+      "speak": "直接语音作答",
+      "room": "线上对战",
+      "host": "创建房间",
+      "code": "邀请码",
+      "copy": "复制邀请链接",
+      "copied": "已复制",
+      "join": "加入房间",
+      "yourName": "你的名称",
+      "wait": "等待其他玩家",
+      "leave": "离开",
+      "confirm": "离开这场比赛？"
+    }
+  },
+  "entries": [
+    {
+      "date": "2026-12-08",
+      "tools": [
+        "hub"
+      ],
+      "text": "首页新增操作教程和更新日记。教程用工具的实际画面连续演示相关操作，可以暂停、放大或跳至指定段落。"
+    },
+    {
+      "date": "2026-12-08",
+      "tools": [
+        "quiz"
+      ],
+      "text": "猜歌游戏新增七语玩家指南，收录三种音乐题、四种赛制、计分和开房方法。"
+    },
+    {
+      "date": "2026-12-07",
+      "tools": [
+        "hub",
+        "quiz"
+      ],
+      "text": "首页加入《AKB楽曲愛選手権》入口，可独自猜歌、共用一台设备，或开房和朋友抢答。"
+    },
+    {
+      "date": "2026-12-04",
+      "tools": [
+        "quiz"
+      ],
+      "text": "前奏和尾奏题按下抢答后会停止播放，揭晓时才显示歌名和已有的唱片封面。"
+    },
+    {
+      "date": "2026-12-04",
+      "tools": [
+        "quiz"
+      ],
+      "text": "共用一台设备猜歌时，每位玩家可将按钮转向自己的座位，对面的玩家也能翻转答题面板。"
+    },
+    {
+      "date": "2026-12-04",
+      "tools": [
+        "quiz"
+      ],
+      "text": "猜歌可选四选一作答，也可搜索歌名后提交。"
+    },
+    {
+      "date": "2026-12-01",
+      "tools": [
+        "seat"
+      ],
+      "text": "取消一组入场号码后，轮次会重新排好。例如取消第五组再选另一组，新选的就是第五轮。"
+    },
+    {
+      "date": "2026-11-26",
+      "tools": [
+        "mbti"
+      ],
+      "text": "更新四位 22 期成员的性格介绍，加入参考来源，方便了解每项推测的依据。"
+    },
+    {
+      "date": "2026-11-25",
+      "tools": [
+        "penlight"
+      ],
+      "text": "补回十场公演资料，可从场次菜单加载演出名单。"
+    },
+    {
+      "date": "2026-10-04",
+      "tools": [
+        "penlight"
+      ],
+      "text": "期别菜单加入 22 期，可一次将全期成员放入应援色表。"
+    },
+    {
+      "date": "2026-10-03",
+      "tools": [
+        "penlight",
+        "garapon",
+        "ticket",
+        "mbti",
+        "games"
+      ],
+      "text": "应援色表、抽选记录、纪念票、性格测试和小游戏的成员名单加入四位 22 期成员。"
+    },
+    {
+      "date": "2026-08-21",
+      "tools": [
+        "garapon",
+        "seat"
+      ],
+      "text": "记录抽选或座位时可自定义公演名称。座位图也修正了 E 区站位的位置。"
+    },
+    {
+      "date": "2026-08-21",
+      "tools": [
+        "penlight"
+      ],
+      "text": "新增《夢のポップスター》八人公演模板，选好成员即可制作应援色表。"
+    },
+    {
+      "date": "2026-07-08",
+      "tools": [
+        "seat"
+      ],
+      "text": "抽选入场有独立的已保存记录页，可重新打开、修改记录，或更改是否参与公开统计。"
+    },
+    {
+      "date": "2026-07-06",
+      "tools": [
+        "hub"
+      ],
+      "text": "手机可将 Tool48 添加到主屏幕，下次从图标直接打开。"
+    },
+    {
+      "date": "2026-07-04",
+      "tools": [
+        "ticket"
+      ],
+      "text": "手机下载纪念票时可打开票面预览，长按图片保存。"
+    },
+    {
+      "date": "2026-07-03",
+      "tools": [
+        "hub"
+      ],
+      "text": "登录后，首页可预览最近保存的清单、抽选、座位、纪念票和游戏进度，再直接返回相应工具。"
+    },
+    {
+      "date": "2026-07-02",
+      "tools": [
+        "games"
+      ],
+      "text": "登录后可保存游戏进度，包括等级和已解锁的成员图鉴，换设备也能继续收集。"
+    },
+    {
+      "date": "2026-06-29",
+      "tools": [
+        "penlight"
+      ],
+      "text": "公演日历可以展开，一次查看多行场次。保存和加载清单的按钮也移到顶部。"
+    },
+    {
+      "date": "2026-06-29",
+      "tools": [
+        "ticket"
+      ],
+      "text": "登录后可保存三款纪念票设计，以后重新打开，继续修改或打印。"
+    },
+    {
+      "date": "2026-06-29",
+      "tools": [
+        "mbti"
+      ],
+      "text": "性格匹配结果可以保存到账户，更换设备后仍可查看。"
+    },
+    {
+      "date": "2026-06-29",
+      "tools": [
+        "seat"
+      ],
+      "text": "入场分布图可按月份、月内时段和公演筛选，比较各号段通常在第几轮入场。"
+    },
+    {
+      "date": "2026-06-29",
+      "tools": [
+        "penlight"
+      ],
+      "text": "登录后可将常用应援色名单设为默认，方便下次继续使用。"
+    },
+    {
+      "date": "2026-06-28",
+      "tools": [
+        "hub"
+      ],
+      "text": "首页把六款工具整理成直接入口，并按公演前准备、入场记录及日常应援列出使用流程。"
+    },
+    {
+      "date": "2026-05-07",
+      "tools": [
+        "seat"
+      ],
+      "text": "座位纪念图可加上入场号码和轮次。留空的项目会自动略去，分享时只显示填好的资料。"
+    },
+    {
+      "date": "2026-05-07",
+      "tools": [
+        "garapon"
+      ],
+      "text": "可在模拟抽选机上转动手柄，查看彩球结果、抽选次数及中奖比例。"
+    },
+    {
+      "date": "2026-05-03",
+      "tools": [
+        "seat"
+      ],
+      "text": "手机可用双指放大座位图，在 iPhone 可长按预览图片保存。菜单新增简体中文、韩文、泰文和印尼文。"
+    },
+    {
+      "date": "2026-04-02",
+      "tools": [
+        "games"
+      ],
+      "text": "粉丝入门挑战收录八款游戏，可选本命成员、挑战经典模式并收集成员图鉴。"
+    },
+    {
+      "date": "2026-03-24",
+      "tools": [
+        "penlight"
+      ],
+      "text": "应援色表可按期别加载成员，用双色色块或彩色文字显示应援色，再保存为图片。"
+    },
+    {
+      "date": "2026-03-24",
+      "tools": [
+        "penlight"
+      ],
+      "text": "制作应援色表时可按应援色排列成员，方便找出颜色相近的成员。"
+    },
+    {
+      "date": "2026-02-26",
+      "tools": [
+        "mbti"
+      ],
+      "text": "测验结果可选择其他成员配对，在同一张图上比较双方的性格倾向。"
+    },
+    {
+      "date": "2025-03-10",
+      "tools": [
+        "ticket"
+      ],
+      "text": "纪念票可预览票面，并导出适合印刷或网上分享的图片。"
+    }
+  ]
+}

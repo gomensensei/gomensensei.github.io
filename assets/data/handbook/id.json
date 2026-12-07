@@ -1,0 +1,718 @@
+{
+  "replay": {
+    "prevSection": "Bagian sebelumnya",
+    "nextSection": "Bagian berikutnya",
+    "sections": "Bagian panduan",
+    "focus": "Perbesar kontrol",
+    "overview": "Tampilkan seluruh area",
+    "seek": "Pilih posisi dalam rekaman",
+    "transcript": "Baca semua petunjuk",
+    "screenText": "Tampilan alat",
+    "grid": "Pilih jumlah anggota, lalu tambah atau kurangi satu kotak. Periksa anggota di kotak terakhir sebelum menguranginya.",
+    "roster": "Ketuk kotak dan pilih anggota. Fotonya muncul di kotak itu. Tekan × untuk menghapusnya, lalu sunting judul daftar.",
+    "orderExport": "Urutkan menurut warna lightstick atau angkatan, lalu unduh daftar sesuai urutan itu.",
+    "localList": "Buka penyimpanan lokal dan simpan daftar. Muat kembali di peramban yang sama untuk melanjutkan penyuntingan.",
+    "login": "Setelah mengonfirmasi email, masuk dengan email dan kata sandi. Di menu yang sama Anda bisa meminta email reset atau keluar.",
+    "performance": "Isi pertunjukan dan tanggal. Jika pertunjukan tidak ada di daftar, pilih Lainnya dan masukkan namanya.",
+    "shareDraw": "Pilih apakah catatan disertakan dalam statistik anonim, lalu simpan. Unduh untuk membuat gambar, atau kosongkan formulir untuk memulai lagi.",
+    "editCopy": "Sunting membuka formulir asli. Perbarui menyimpan perubahan pada catatan itu. Gandakan langsung menambahkan salinan ke daftar.",
+    "backup": "Unduh satu catatan sebagai gambar. Ekspor dan impor berlaku untuk seluruh daftar. Periksa apakah yang akan dihapus satu catatan atau semuanya.",
+    "simPlay": "Tahan gagang dan putar melingkar sampai bola keluar. Perhatikan warnanya.",
+    "simReview": "Setiap putaran memperbarui riwayat, jumlah putaran, dan tingkat kemenangan. Atur ulang untuk memulai simulasi baru.",
+    "map": "Perbesar peta lalu ketuk kursi atau tempat berdiri. Penanda berpindah ke pilihan baru sehingga posisinya bisa diperiksa sebelum mengisi catatan.",
+    "seatShare": "Periksa tempat dan pertunjukan, lalu unduh peta atau salin tautan berbagi. Kosongkan pilihan untuk menandai tempat lain.",
+    "ranges": "Ketuk kelompok nomor sesuai urutan masuk. Ketuk lagi untuk membatalkan dan merapatkan urutan berikutnya. Ketuk dua kali untuk menandai kelompok sendiri.",
+    "lotterySave": "Unduh urutan yang telah ditandai sebagai gambar. Masuk untuk menyimpan catatan dan memilih apakah catatan disertakan dalam statistik.",
+    "visibility": "Alihkan catatan ke publik atau pribadi dan periksa penandanya. Pastikan pertunjukan dan tanggal sebelum menghapus.",
+    "chartRead": "Setelah menyaring, bandingkan urutan masuk rata-rata, tanggal, dan kelompok nomor berurutan, lalu periksa posisi kelompok sendiri.",
+    "ticketStyle": "Ubah tulisan latar dan bayangannya, lalu isi kedua baris logo. Periksa warna dan tulisan pada pratinjau tiket.",
+    "ticketEvent": "Masukkan acara dan pesan, lalu tanggal, waktu, dan nomor tiket. Setiap isian muncul di bagian tiket yang sesuai.",
+    "config": "Ekspor pengaturan desain. Impor berkas itu nanti untuk melanjutkan pengerjaan tiket yang sama.",
+    "slots": "Masuk dan simpan desain di slot kosong. Muat slot terisi untuk melanjutkan. Periksa nomor slot sebelum menimpa atau menghapusnya.",
+    "resultShare": "Pilih hasil kecocokan yang ingin ditampilkan, lalu unduh gambarnya, salin tautan, atau bagikan ke X.",
+    "aboutMusic": "Buka Tentang untuk membaca penjelasan tes. Tombol musik di atas menyalakan atau mematikan musik latar.",
+    "gameStart": "Tekan Mulai, pilih anggota, lalu konfirmasi untuk membuka petunjuk bermain.",
+    "gameMode": "Tutup petunjuk lalu pilih mode. Mode Klasik memainkan delapan permainan secara berurutan.",
+    "chooseGame": "Pilih permainan ini dalam mode Santai lalu tekan Mulai.",
+    "puzzle": "Ketuk keping tengah dua kali untuk memutarnya 90°. Lalu ketuk keping kiri atas dan keping di sebelahnya. Keduanya bertukar tempat dan foto pun lengkap.",
+    "memory": "Balik satu kartu, ingat fotonya, lalu balik pasangannya. Keduanya tetap terbuka saat Anda mencari pasangan berikutnya.",
+    "quizFormat": "Pilih format. Klasik dan Tantangan memiliki jumlah soal tetap. Bertahan menggunakan nyawa. Mode Bebas mengatur jumlah soal per babak.",
+    "quizCounts": "Atur jumlah soal intro, outro, dan tiga lagu sekaligus. Isi 0 pada suatu babak untuk melewatinya.",
+    "tabletop": "Pada perangkat bersama, putar tiap tempat ke arah pemainnya. Saat pemain di seberang menjawab, panel jawaban juga bisa dibalik.",
+    "chorusScore": "Kirim judul yang dikenali. Judul yang benar muncul bersama di layar. Pemain lain bisa menekan bel untuk menjawab sisanya.",
+    "joinRoom": "Tamu mengisi nama dan kode ruang. Lobi menampilkan pemain yang bergabung. Tuan rumah memulai setelah semua hadir."
+  },
+  "words": {
+    "guide": "Panduan penggunaan",
+    "updates": "Catatan pembaruan",
+    "guideLead": "Pilih alat atau permainan untuk melihat langkah penggunaannya.",
+    "updatesLead": "Telusuri perubahan berdasarkan alat atau bulan, dari yang terbaru.",
+    "tool": "Alat atau permainan",
+    "lesson": "Daftar panduan",
+    "prev": "Langkah sebelumnya",
+    "next": "Langkah berikutnya",
+    "play": "Putar demo",
+    "pause": "Jeda",
+    "replay": "Putar ulang",
+    "open": "Buka alat",
+    "steps": "Langkah",
+    "example": "Contoh penggunaan",
+    "month": "Bulan",
+    "all": "Semua",
+    "empty": "Tidak ada pembaruan yang cocok.",
+    "hub": "Beranda",
+    "tap": "Ketuk “{a}”.",
+    "type": "Isi “{a}” dengan “{b}”.",
+    "pick": "Di “{a}”, pilih “{b}”.",
+    "toggle": "Ketuk “{a}” untuk mengaktifkan atau menonaktifkannya.",
+    "drag": "Sesuaikan “{a}” lalu periksa pratinjaunya.",
+    "view": "Lihat “{a}”.",
+    "save": "Pilih “{a}” untuk menyimpan berkas.",
+    "listen": "Dengarkan cuplikan “{a}”, lalu tekan bel.",
+    "cast": "Buat daftar penampil",
+    "castHelp": "Pilih jadwal untuk memuat penampil, atau mulai dari templat kosong atau satu angkatan. Ketuk kotak untuk mengganti anggota.",
+    "slot": "Kotak anggota",
+    "removeMember": "× pada kotak anggota",
+    "layoutHelp": "Pilih isi gambar dan tampilan warna, lalu urutkan dan unduh.",
+    "colors": "Kuning dan merah muda",
+    "listHelp": "Muat simpanan lokal di perangkat yang sama. Masuk untuk menyimpan beberapa daftar atau pertunjukan dan menetapkan daftar utama.",
+    "confirm": "Konfirmasi pilihan",
+    "drawHelp": "Contoh ini berisi tiga undian seharga ¥500 per putaran. Untuk hadiah foto berdua, catat juga anggotanya.",
+    "recordsHelp": "Edit atau salin catatan tersimpan. Ekspor untuk mencadangkan daftar. Periksa jumlah catatan yang dipilih sebelum menghapus.",
+    "statsHelp": "Bandingkan tingkat kemenangan, pengeluaran, dan hadiah dari catatan yang diizinkan untuk statistik.",
+    "seatHelp": "Perbesar denah lalu ketuk kursi atau area berdiri. Isi detail pertunjukan. Nomor dan giliran masuk bersifat opsional.",
+    "signedHelp": "Masuk, lalu pilih catatan tersimpan untuk membuka, memperbarui, atau menghapusnya.",
+    "undoRange": "Ketuk lagi untuk membatalkan kelompok itu. Nomor giliran berikutnya akan menyesuaikan.",
+    "ownRange": "Ketuk dua kali kelompok nomor Anda untuk menandainya.",
+    "chartHelp": "Pilih waktu, pertunjukan, dan catatan sendiri atau komunitas untuk melihat urutan masuk tiap kelompok.",
+    "ticketHelp": "Pilih anggota untuk memakai warna khasnya, lalu ubah latar, logo, dan warna tulisan.",
+    "swapColors": "Tukar warna A dan B",
+    "fieldsHelp": "Isi tiket per kolom. Aktifkan bingkai dan masukkan tautan untuk menambahkan kode QR.",
+    "adjustHelp": "Buka pengaturan lanjutan untuk baris yang ingin diubah. Periksa posisi, ukuran, jarak huruf, dan bayangan pada pratinjau.",
+    "exportHelp": "Buka Unduh dan pilih satu dari tiga format. Untuk cetak pilih PDF dengan area potong opsional, untuk berbagi pilih PNG kecil.",
+    "testHelp": "Ada sepuluh pertanyaan per halaman. Sentuh setiap penggeser, termasuk untuk jawaban netral. Selesaikan enam halaman untuk melihat hasil.",
+    "neutralQuestion": "Pertanyaan berikutnya",
+    "matchHelp": "Lihat tipe dan tiga kecocokan teratas Anda. Pilih anggota lain untuk membandingkan grafik dan membaca profilnya.",
+    "answer": "Jawab",
+    "watchLight": "Ikuti lingkaran cahaya untuk melihat ciri wajah.",
+    "earlier": "Bandingkan kedua anggota lalu ketuk yang bergabung lebih awal.",
+    "orderHelp": "Ketuk empat anggota dari yang paling awal bergabung. Ketuk lagi untuk membatalkan sebelum pilihan keempat dinilai.",
+    "detailHelp": "Amati bagian foto yang diperbesar, lalu pilih nama anggotanya.",
+    "memoryHelp": "Balik satu kartu, ingat foto dan posisinya, lalu balik kartu lain.",
+    "rotateHelp": "Ketuk keping yang sama dua kali untuk memutarnya 90 derajat.",
+    "swapHelp": "Ketuk satu keping lalu keping lain untuk menukar posisinya.",
+    "puzzleEnd": "Cocokkan posisi dan arah kesembilan keping untuk menyelesaikan foto.",
+    "colorHelp": "Kenali kombinasi warna penlight, lalu ketuk anggota yang cocok.",
+    "survivalHelp": "Pilih satu permainan. Batas waktu berkurang tiap ronde.",
+    "scoreHelp": "Dalam mode Klasik, tambahkan nama ke kartu skor dan bagikan peringkat. Buka album di beranda untuk melihat anggota yang sudah terbuka.",
+    "progressHelp": "Masuk untuk menggabungkan dan menyimpan level, skor, serta progres album secara otomatis.",
+    "quizSetup": "Pilih format, cara menjawab, dan kumpulan lagu, lalu atur jumlah dan nama pemain. Satu perangkat bisa dipakai 1–4 orang.",
+    "classicHelp": "Tiga babak dengan lima soal per babak, total lima belas.",
+    "challengeHelp": "Sepuluh soal per babak, total tiga puluh.",
+    "heartsHelp": "Mulai dengan tiga nyawa. Jawaban salah mengurangi satu. Solo berakhir saat nyawa habis, sedangkan pemain terakhir yang bertahan menang dalam mode multipemain.",
+    "roundHelp": "Tekan bel saat mengenali lagu. Jawaban benar mendapat satu poin, jawaban salah mengurangi satu. Setelah salah atau menyerah, pemain yang belum mencoba boleh menjawab.",
+    "skipHelp": "Dalam multipemain, semua pemain aktif harus setuju untuk melewati soal.",
+    "chorusHelp": "Tiga reff diputar bersamaan. Kirim satu hingga tiga judul. Pemain lain dapat menjawab lagu yang tersisa.",
+    "answerHelp": "Pilih dari empat opsi atau cari lalu pilih judul. Pada peramban yang mendukung, izinkan mikrofon untuk mendikte atau menjawab dengan suara.",
+    "roomHelp": "Host mengatur jumlah pemain dan aturan, lalu membagikan kode atau tautan. Teman bergabung dengan nama masing-masing. Host memulai setelah semua hadir.",
+    "retry": "Coba lagi",
+    "loadFail": "Konten belum dapat dimuat.",
+    "skip": "Langsung ke konten",
+    "menu": "Menu",
+    "accountTitle": "Akun dan proses masuk",
+    "accountHelp": "Akun memungkinkan Anda memakai catatan di berbagai perangkat. Konfirmasikan email setelah mendaftar, lalu masuk. Jika lupa sandi, masukkan email dan minta pengaturan ulang.",
+    "shareOptional": "Centang hanya jika Anda ingin catatan ini masuk dalam statistik anonim.",
+    "pinch": "Perbesar denah dengan dua jari",
+    "holdSave": "Di iPhone, tekan lama pratinjau gambar untuk menyimpannya.",
+    "choose4": "Ketuk satu dari empat judul. Pada soal biasa jawaban langsung dinilai.",
+    "passwordReset": "Lupa kata sandi",
+    "yui": "Yui Oguri",
+    "erii": "Erii Chiba",
+    "airi": "Airi Sato",
+    "yuna": "Yuna Akiyama",
+    "question": "Saat COD/tukar photocard,  saya yang lebih dulu mengajak ngobrol tentang update oshi."
+  },
+  "labels": {
+    "penlight": {
+      "schedule_expand_btn": "Lihat semua",
+      "opt_schedule": "-- Muat Daftar Stage Terbaru --",
+      "schedule_collapse_btn": "Tutup",
+      "preset_placeholder": "-- Muat Preset (Grid Kosong) --",
+      "opt_reset": "Stage RESET (8 Org)",
+      "ctrl_gen_load": "Muat Cepat Generasi",
+      "ctrl_grid": "Kontrol Ukuran Grid",
+      "btn_8": "8 Org",
+      "btn_plus": "Tambah 1",
+      "btn_minus": "Kurangi 1",
+      "modal_title": "Pilih Anggota",
+      "title_placeholder": "Masukkan nama acara...",
+      "ctrl_display": "Pengaturan Tampilan",
+      "cfg_photo": "Tampilkan Avatar",
+      "cfg_gen": "Tampilkan Generasi",
+      "cfg_name": "Tampilkan Nama",
+      "cfg_nick": "Tampilkan Nama Panggilan",
+      "ctrl_color_mode": "Mode Tampilan Warna",
+      "mode_text": "Teks Warna Berbayang",
+      "mode_block": "Blok Warna Diagonal",
+      "sort_color": "Berdasarkan Warna",
+      "sort_gen": "Berdasarkan Generasi",
+      "btn_download": "Unduh Gambar",
+      "local_save_title": "Simpan lokal",
+      "local_save_btn": "Simpan lokal",
+      "local_load_btn": "Muat lokal",
+      "cloud_sign_in": "Masuk",
+      "cloud_save_title": "Simpan cloud",
+      "cloud_mark_default": "Jadikan default",
+      "cloud_save_new_btn": "Simpan daftar ini ke cloud",
+      "cloud_follow_performance_btn": "Simpan pertunjukan",
+      "cloud_refresh_btn": "Muat ulang",
+      "cloud_list_placeholder": "-- Pilih daftar cloud --",
+      "cloud_load_btn": "Muat daftar cloud",
+      "cloud_update_btn": "Perbarui pilihan",
+      "cloud_delete_btn": "Hapus pilihan",
+      "accountNavGuest": "Akun",
+      "cloud_create_account": "Buat akun",
+      "cloud_nickname_placeholder": "Nama panggilan",
+      "cloud_email_placeholder": "Email Tool48 Account",
+      "cloud_password_placeholder": "Password 6+ karakter",
+      "cloud_signup_needs_confirm": "Akun dibuat. Konfirmasi email sebelum masuk.",
+      "cloud_signed_in": "Sudah masuk.",
+      "cloud_sign_out": "Keluar",
+      "cloud_signed_out": "Sudah keluar."
+    },
+    "garapon": {
+      "formTitle": "Masukkan catatan",
+      "nameLabel": "Nama (dianonimkan dalam data publik)",
+      "dateLabel": "Tanggal",
+      "performanceLabel": "Pertunjukan",
+      "otherPerformance": "Lainnya",
+      "customPerformanceLabel": "Nama pertunjukan lain",
+      "spinCountLabel": "Jumlah undian",
+      "costTotalLabel": "Total biaya",
+      "costHint": "Otomatis dihitung ¥500 per undian",
+      "winCountLabel": "Menang",
+      "prizeLabel": "Hadiah",
+      "twoShot": "Foto berdua",
+      "memberLabel": "Anggota dalam foto",
+      "publicConsentTitle": "Saya setuju catatan ini dipublikasikan sebagai data publik anonim",
+      "publicBadge": "Ikut statistik publik",
+      "saveRecord": "Simpan",
+      "tabRecords": "Catatan tersimpan",
+      "downloadCurrent": "Buat kartu",
+      "clearForm": "Bersihkan",
+      "edit": "Edit",
+      "updateRecord": "Perbarui",
+      "duplicate": "Duplikat",
+      "download": "Gambar catatan",
+      "exportJson": "Ekspor catatan",
+      "importJson": "Impor catatan",
+      "delete": "Hapus",
+      "confirmDelete": "Hapus catatan ini?",
+      "deleteAll": "Hapus semua catatan",
+      "confirmDeleteAll": "Hapus semua catatan di perangkat ini?",
+      "tabSimulator": "Simulator undian",
+      "simGameOnly": "Simulator ini hanya untuk permainan dan tidak mewakili peluang undian atau cara operasi sebenarnya.",
+      "simTitle": "Simulator undian Garapon",
+      "redBall": "Bola merah",
+      "simHint": "Pegang tuas dan putar perlahan. Jika terlalu cepat, bola tidak akan keluar.",
+      "simHistoryTitle": "50 hasil terbaru",
+      "simHistoryNote": "Hasil terbaru muncul paling atas.",
+      "simTotalTurns": "Jumlah undian",
+      "simWinRate": "Persentase menang",
+      "simReset": "Atur ulang simulator",
+      "tabPublic": "Data publik",
+      "publicTitle": "Statistik data yang boleh publik",
+      "pieTitle": "Rasio hadiah",
+      "winRateChartTitle": "Win rate per pertunjukan",
+      "memberHeatmapTitle": "Sebaran foto berdua per anggota",
+      "performanceRankingTitle": "Ringkasan pertunjukan",
+      "avgSpend": "Rata-rata/orang",
+      "timelineTitle": "Analisis timeline"
+    },
+    "seat": {
+      "tabSeatMemo": "Memo kursi",
+      "zoomIn": "Perbesar peta",
+      "currentSelection": "Pilihan saat ini",
+      "selectHint": "Ketuk kursi atau slot area berdiri.",
+      "zoomOut": "Perkecil peta",
+      "performance": "Nama pertunjukan",
+      "otherPerformance": "Lainnya",
+      "customPerformanceLabel": "Nama pertunjukan lain",
+      "eventDate": "Tanggal & waktu acara",
+      "displayName": "Nama tampilan (opsional)",
+      "entryNumber": "Nomor (opsional)",
+      "tourRound": "Giliran (opsional)",
+      "download": "Simpan gambar",
+      "copyLink": "Salin tautan berbagi",
+      "copied": "Tautan disalin.",
+      "clear": "Hapus pilihan",
+      "noSelection": "Belum ada posisi yang dipilih",
+      "tabSeatRecords": "Riwayat kursi tersimpan",
+      "accountNavGuest": "Akun",
+      "cloudSignIn": "Masuk",
+      "saveCloud": "Simpan ke cloud",
+      "recordSeat": "Kursi",
+      "refreshRecords": "Muat ulang",
+      "recordLoad": "Muat",
+      "recordUpdate": "Perbarui",
+      "recordDelete": "Hapus",
+      "confirmDelete": "Hapus catatan ini?",
+      "tabLotteryRecord": "Undian masuk",
+      "lotteryHelp": "Ketuk kelompok sesuai urutan panggilan. Ketuk lagi untuk membatalkan, atau ketuk dua kali untuk menandai kelompok Anda.",
+      "lotteryTitle": "Undian masuk",
+      "selfMark": "saya",
+      "lotteryPublicTitle": "Simpan sebagai data publik",
+      "publicBadge": "Kandidat publik",
+      "downloadLottery": "Ekspor gambar",
+      "saveLotteryCloud": "Simpan catatan bingo",
+      "tabLotterySaved": "Catatan bingo tersimpan",
+      "clearLottery": "Hapus",
+      "lotteryNoMarks": "Pilih rentang nomor terlebih dahulu.",
+      "lotterySavedTitle": "Catatan bingo tersimpan",
+      "lotteryLoadRecord": "Muat",
+      "lotteryUpdateRecord": "Perbarui",
+      "lotteryMakePublic": "Jadikan publik",
+      "lotteryPublicBadge": "Data publik",
+      "lotteryMakePrivate": "Batalkan publik",
+      "lotteryPrivateBadge": "Catatan privat",
+      "lotteryDeleteRecord": "Hapus",
+      "lotteryConfirmDelete": "Hapus catatan bingo ini?",
+      "tabLotteryDistribution": "Distribusi undian masuk",
+      "distributionTitle": "Distribusi undian masuk",
+      "filterYear": "Tahun",
+      "filterMonth": "Bulan",
+      "filterMonthPart": "Bagian bulan",
+      "filterEarlyMonth": "Awal bulan",
+      "filterWeekday": "Hari",
+      "weekdayTue": "Selasa",
+      "filterPerformance": "Pertunjukan",
+      "filterPerformanceType": "Tipe pertunjukan",
+      "performanceTypeNormal": "Pertunjukan normal",
+      "filterSource": "Cakupan data",
+      "filterSourceMine": "Saya saja",
+      "refreshDistribution": "Muat ulang",
+      "rangeOrderHeatmapTitle": "Rentang × urutan panggil peta panas",
+      "averageOrderTitle": "Rata-rata urutan dipanggil",
+      "calendarBlockTitle": "Tren rentang menurut tanggal dan bulan",
+      "consecutiveTitle": "Analisis rentang bersebelahan",
+      "selfLandingTitle": "Analisis posisi saya",
+      "selfVsAllTitle": "Saya vs semua"
+    },
+    "ticket": {
+      "member_color": "Pengaturan Oshi",
+      "select_member": "Pilih anggota...",
+      "rect1Color": "Warna Latar Logo (Warna A)",
+      "background_gradient_start": "Warna Latar Tiket (Warna B)",
+      "background_text": "Teks Latar",
+      "bgTextColor": "Warna Teks Latar",
+      "shadow_color": "Warna Bayangan",
+      "logo_line1": "Teks Logo (Baris 1)",
+      "logo_line2": "Teks Logo (Baris 2)",
+      "text_color": "Warna Teks",
+      "event_birthday": "Info Acara",
+      "event": "Nama Acara",
+      "birthday_line1": "Ulang Tahun (Baris 1)",
+      "birthday_line2": "Ulang Tahun (Baris 2)",
+      "date_line1": "Tanggal Acara",
+      "date_line2": "Waktu & Harga",
+      "ticket_number": "Nomor Tiket",
+      "postal_code": "Kode Pos / Nama",
+      "show_qr_frame": "Tampilkan Bingkai QR",
+      "qr_code_url": "URL Kode QR",
+      "border_color": "Warna Tepi",
+      "footerTextColor": "Warna Teks Tepi",
+      "note": "Catatan",
+      "venue": "Tempat",
+      "tel": "Telepon",
+      "advanced_mode": "Lanjutan",
+      "background_settings": "Pengaturan Latar",
+      "x": "X",
+      "y": "Y",
+      "size": "Ukuran",
+      "spacing": "Jarak",
+      "lineHeight": "Jarak Baris",
+      "bgTextOpacity": "Transparansi",
+      "shadowOpacity": "Transparansi Bayangan",
+      "shadowX": "Bayangan X",
+      "shadowY": "Bayangan Y",
+      "simple_mode": "Sederhana",
+      "logo_settings": "Pengaturan Logo",
+      "download_button": "Unduh",
+      "download_png_70": "Unduh 70 DPI (Web)",
+      "include_bleed": "Sertakan Bleed (+3mm)",
+      "download_pdf": "Unduh PDF (Standar Cetak)",
+      "download_png_300": "Unduh 300 DPI (Gambar Kualitas Tinggi)",
+      "save_settings": "Simpan",
+      "local_save_hint": "Ekspor atau impor tiket ini sebagai file JSON.",
+      "export_config": "Ekspor Konfigurasi",
+      "import_config": "Impor Konfigurasi",
+      "accountNavGuest": "Akun",
+      "cloudSignIn": "Masuk",
+      "cloudSaveNextEmpty": "Simpan ke slot kosong berikutnya",
+      "cloudSaveSlot": "Simpan",
+      "cloudLoadSlot": "Muat",
+      "cloudOverwriteSlot": "Timpa",
+      "cloudDeleteSlot": "Hapus"
+    },
+    "mbti": {
+      "start_btn": "Mulai Tes (60 Pertanyaan)",
+      "slider_agree": "Sangat Setuju",
+      "slider_neutral": "Netral",
+      "btn_next": "Berikutnya",
+      "btn_prev": "Sebelumnya",
+      "btn_result": "Lihat Hasil",
+      "oshi_analysis_title": "Analisis Kamioshi Kamu",
+      "result_subtitle": "Kepribadian Stan Kamu",
+      "soulmate_title": "Pasangan Jiwa Soulmate",
+      "compatibility_label": "Tingkat Kecocokan:",
+      "select_oshi_label": "Pilih Kamioshi (Bandingkan Grafik Radar)",
+      "deep_analysis_label": "Analisis Mendalam:",
+      "btn_back_best3": "Kembali ke Hasil Best 3",
+      "btn_download": "Unduh Gambar Hasil untuk",
+      "btn_copy_link": "Salin tautan hasil",
+      "copy_link_success": "Tautan hasil disalin! Bagikan ke temanmu",
+      "btn_share_x": "Bagikan ke 𝕏",
+      "cloudSaveTitle": "Akun dan simpanan cloud",
+      "accountNavGuest": "Akun Tool48",
+      "cloudSignIn": "Masuk",
+      "cloudSaveCurrent": "Simpan hasil saat ini ke cloud",
+      "cloudLoadResults": "Muat Cloud Results",
+      "cloudViewResult": "Lihat",
+      "cloudDeleteResult": "Hapus",
+      "btn_about": "Catatan Pengembang",
+      "about_title": "Catatan Pengembang",
+      "btn_music_off": "Nagori Sakura: OFF",
+      "btn_music_on": "Nagori Sakura: ON"
+    },
+    "games": {
+      "select_mode": "Pilih Mode",
+      "oshi_select_desc": "Dapatkan bonus skor 1.5x saat Oshi kamu muncul!",
+      "btn_start_game": "MULAI",
+      "oshi_select_title": "Pilih Oshi Kamu",
+      "btn_confirm_oshi": "Konfirmasi & Mulai",
+      "inst_title": "Cara Bermain",
+      "btn_skip": "Mengerti, Mulai!",
+      "mode_classic": "Klasik",
+      "desc_classic": "Kalahkan 8 game berturut-turut!",
+      "mode_casual": "Kasual",
+      "gn_mem": "Cocokkan Memori",
+      "desc_casual": "Pilih game dan mainkan santai.",
+      "mode_custom": "Kustom",
+      "gn_puz": "Puzzle Foto",
+      "desc_custom": "Pilih game favoritmu.",
+      "mode_challenge": "Bertahan",
+      "gn_find": "Cari Oshi",
+      "btn_start": "Mulai",
+      "gn_smile": "Lampu Sorot",
+      "inst_smile": "Tebak member yang tersembunyi lewat lampu sorot.",
+      "gn_duel": "Siapa Senpai",
+      "inst_duel": "Pilih member yang debut lebih dulu. Pertahankan COMBO-mu!",
+      "gn_sort": "Urutkan Senpai",
+      "inst_sort": "Pilih 4 member berdasarkan debut (senior dulu). Lebih cepat, dapat PERFECT bonus!",
+      "msg_perfect": "PERFECT!",
+      "inst_find": "Ketuk member target di antara ikon yang terbang.",
+      "find_hint": "Cari:",
+      "gn_macro": "Dekode Detail",
+      "inst_macro": "Tebak member dari foto yang diperbesar. Jawab cepat untuk skor ekstra!",
+      "inst_mem": "Buka kartu untuk mencocokkan member yang sama. Dapatkan COMBO!",
+      "inst_puz": "Ketuk dua kali untuk memutar, ketuk dua bagian untuk menukar posisinya.",
+      "gn_color": "Tebak Warna Oshi",
+      "inst_color": "Tebak member dari warna Oshi. Dapatkan skor 1.5x saat Oshi kamu muncul!",
+      "total_score": "Total Skor",
+      "bg_auto": "Warna Oshi (Auto)",
+      "ph_name": "Masukkan nama",
+      "btn_dl": "Simpan",
+      "btn_copy": "Salin Link",
+      "msg_copied": "Link disalin!",
+      "btn_share": "Bagikan",
+      "btn_back_home": "Kembali",
+      "lb_title": "Peringkat",
+      "btn_album": "Album Member",
+      "album_title": "Koleksi Member",
+      "unlocked_count": "Member Terbuka:",
+      "account_nav_guest": "Akun",
+      "cloud_sign_in": "Masuk"
+    },
+    "quiz": {
+      "mode": "Pilih mode",
+      "classic": "Klasik",
+      "challenge": "Tantangan",
+      "survival": "Bertahan hidup",
+      "free": "Bebas",
+      "countHint": "Pilih 0–99 soal per babak. Isi 0 untuk melewati babak.",
+      "intro": "Tebak intro",
+      "outro": "Tebak outro",
+      "trio": "Kuis tiga lagu",
+      "answerModeLabel": "Cara menjawab",
+      "modeChoice": "Pilihan ganda (4 opsi)",
+      "category": "Kategori & tingkat kesulitan",
+      "playlistLink": "Daftar putar ↗",
+      "players": "Pemain",
+      "playerNames": "Nama pemain",
+      "start": "Mulai bermain",
+      "prepare": "Menyiapkan audio…",
+      "buzz": "Tekan bel",
+      "answer": "Menjawab",
+      "search": "Cari judul, kana atau romaji",
+      "submit": "Kirim jawaban",
+      "yield": "Lepas giliran",
+      "skip": "Lewati soal",
+      "skipVoted": "Setuju lewati",
+      "next": "Lanjut",
+      "replay": "Putar ulang",
+      "listen": "Tahu judulnya?",
+      "flipPanel": "⇅ Balik arah",
+      "rotateSeat": "Putar kursi",
+      "finish": "Hasil pertandingan",
+      "again": "Main lagi",
+      "right": "Benar!",
+      "modeInput": "Cari judul / kana / romaji",
+      "dictate": "Dikte",
+      "voiceNotice": "Pengenalan suara memakai fitur peramban (di iPhone, gunakan Safari dan aktifkan Dikte).",
+      "spoken": "Bahasa ucapan",
+      "speak": "Jawab lisan",
+      "room": "Ruang daring",
+      "host": "Buat ruang",
+      "code": "Kode undangan",
+      "copy": "Salin tautan undangan",
+      "copied": "Disalin",
+      "join": "Gabung ruang",
+      "yourName": "Nama Anda",
+      "wait": "Menunggu pemain",
+      "leave": "Keluar",
+      "confirm": "Keluar dari pertandingan?"
+    }
+  },
+  "entries": [
+    {
+      "date": "2026-12-08",
+      "tools": [
+        "hub"
+      ],
+      "text": "Beranda kini memuat panduan dan catatan pembaruan. Lihat rangkaian tindakan pada tampilan alat yang sebenarnya, jeda, perbesar, atau lompat ke bagian tertentu."
+    },
+    {
+      "date": "2026-12-08",
+      "tools": [
+        "quiz"
+      ],
+      "text": "Kuis lagu kini memiliki panduan tujuh bahasa untuk tiga jenis soal, empat format, skor, dan pembuatan ruang."
+    },
+    {
+      "date": "2026-12-07",
+      "tools": [
+        "hub",
+        "quiz"
+      ],
+      "text": "Buka kuis lagu AKB dari beranda untuk bermain solo, berbagi satu perangkat, atau adu cepat di ruang daring."
+    },
+    {
+      "date": "2026-12-04",
+      "tools": [
+        "quiz"
+      ],
+      "text": "Menekan bel menghentikan cuplikan intro atau outro. Judul dan sampul yang tersedia muncul saat jawaban dibuka."
+    },
+    {
+      "date": "2026-12-04",
+      "tools": [
+        "quiz"
+      ],
+      "text": "Saat berbagi perangkat, pemain bisa memutar tombol ke arah tempat duduknya dan membalik panel jawaban untuk pemain di seberang."
+    },
+    {
+      "date": "2026-12-04",
+      "tools": [
+        "quiz"
+      ],
+      "text": "Jawab dengan memilih satu dari empat lagu atau mencari judul dan mengirimkannya."
+    },
+    {
+      "date": "2026-12-01",
+      "tools": [
+        "seat"
+      ],
+      "text": "Saat kelompok dibatalkan, urutan masuk tetap beruntun. Ganti kelompok kelima dan pilihan baru tetap di posisi kelima."
+    },
+    {
+      "date": "2026-11-26",
+      "tools": [
+        "mbti"
+      ],
+      "text": "Ulasan kepribadian empat anggota angkatan ke-22 diperbarui dan dilengkapi sumber untuk perkiraannya."
+    },
+    {
+      "date": "2026-11-25",
+      "tools": [
+        "penlight"
+      ],
+      "text": "Sepuluh pertunjukan yang sebelumnya belum tercantum kini dapat dipilih untuk memuat penampilnya."
+    },
+    {
+      "date": "2026-10-04",
+      "tools": [
+        "penlight"
+      ],
+      "text": "Pilih angkatan ke-22 untuk mengisi daftar penlight dengan seluruh angkatan sekaligus."
+    },
+    {
+      "date": "2026-10-03",
+      "tools": [
+        "penlight",
+        "garapon",
+        "ticket",
+        "mbti",
+        "games"
+      ],
+      "text": "Empat anggota angkatan ke-22 ditambahkan ke daftar penlight, undian, tiket, tes kepribadian, dan permainan mini."
+    },
+    {
+      "date": "2026-08-21",
+      "tools": [
+        "garapon",
+        "seat"
+      ],
+      "text": "Nama pertunjukan dapat diisi sendiri pada catatan undian dan kursi. Posisi area berdiri E juga diperbaiki."
+    },
+    {
+      "date": "2026-08-21",
+      "tools": [
+        "penlight"
+      ],
+      "text": "Buat daftar penlight dengan templat delapan anggota untuk pertunjukan Yume no Pop Star."
+    },
+    {
+      "date": "2026-07-08",
+      "tools": [
+        "seat"
+      ],
+      "text": "Undian masuk memiliki daftar simpanan tersendiri. Buka kembali, edit, atau ubah izin kontribusinya untuk statistik publik."
+    },
+    {
+      "date": "2026-07-06",
+      "tools": [
+        "hub"
+      ],
+      "text": "Tambahkan Tool48 ke layar utama ponsel lalu buka dari ikonnya."
+    },
+    {
+      "date": "2026-07-04",
+      "tools": [
+        "ticket"
+      ],
+      "text": "Di ponsel, buka pratinjau tiket lalu tekan dan tahan gambar untuk menyimpannya."
+    },
+    {
+      "date": "2026-07-03",
+      "tools": [
+        "hub"
+      ],
+      "text": "Setelah masuk, lihat daftar, undian, kursi, tiket, dan progres permainan yang tersimpan di beranda lalu buka kembali alatnya."
+    },
+    {
+      "date": "2026-07-02",
+      "tools": [
+        "games"
+      ],
+      "text": "Masuk untuk menyimpan level dan anggota album yang telah dibuka, lalu lanjutkan koleksi di perangkat lain."
+    },
+    {
+      "date": "2026-06-29",
+      "tools": [
+        "penlight"
+      ],
+      "text": "Buka kalender pertunjukan untuk melihat beberapa baris sekaligus. Simpan dan muat daftar dari bagian atas halaman."
+    },
+    {
+      "date": "2026-06-29",
+      "tools": [
+        "ticket"
+      ],
+      "text": "Masuk untuk menyimpan hingga tiga desain tiket, lalu buka kembali untuk mengedit atau mencetak."
+    },
+    {
+      "date": "2026-06-29",
+      "tools": [
+        "mbti"
+      ],
+      "text": "Simpan hasil kecocokan ke akun untuk dilihat lagi di perangkat lain."
+    },
+    {
+      "date": "2026-06-29",
+      "tools": [
+        "seat"
+      ],
+      "text": "Saring grafik menurut bulan, bagian bulan, dan pertunjukan untuk membandingkan giliran masuk tiap kelompok nomor."
+    },
+    {
+      "date": "2026-06-29",
+      "tools": [
+        "penlight"
+      ],
+      "text": "Masuk untuk menjadikan daftar warna lightstick favorit sebagai pilihan bawaan pada kunjungan berikutnya."
+    },
+    {
+      "date": "2026-06-28",
+      "tools": [
+        "hub"
+      ],
+      "text": "Beranda menampilkan enam pintasan alat dan panduan untuk persiapan pertunjukan, catatan masuk, serta kegiatan penggemar."
+    },
+    {
+      "date": "2026-05-07",
+      "tools": [
+        "seat"
+      ],
+      "text": "Tambahkan nomor dan giliran masuk jika perlu. Kolom kosong tidak muncul pada kartu yang dibagikan."
+    },
+    {
+      "date": "2026-05-07",
+      "tools": [
+        "garapon"
+      ],
+      "text": "Putar gagang simulator untuk mengambil bola berwarna dan lihat jumlah undian serta persentase kemenangan."
+    },
+    {
+      "date": "2026-05-03",
+      "tools": [
+        "seat"
+      ],
+      "text": "Perbesar denah dengan dua jari di ponsel dan tahan pratinjau untuk menyimpan di iPhone. Menu kini mendukung Mandarin Sederhana, Korea, Thai, dan Indonesia."
+    },
+    {
+      "date": "2026-04-02",
+      "tools": [
+        "games"
+      ],
+      "text": "Fan Quest menghadirkan delapan permainan mini. Pilih anggota favorit, coba mode Klasik, dan lengkapi album anggota."
+    },
+    {
+      "date": "2026-03-24",
+      "tools": [
+        "penlight"
+      ],
+      "text": "Muat anggota per angkatan, tampilkan warna penlight dalam blok dua warna atau huruf berwarna, lalu simpan gambarnya."
+    },
+    {
+      "date": "2026-03-24",
+      "tools": [
+        "penlight"
+      ],
+      "text": "Urutkan anggota berdasarkan warna lightstick agar warna yang mirip mudah ditemukan."
+    },
+    {
+      "date": "2026-02-26",
+      "tools": [
+        "mbti"
+      ],
+      "text": "Pilih anggota lain di halaman hasil untuk membandingkan kecenderungan kepribadian kalian pada grafik yang sama."
+    },
+    {
+      "date": "2025-03-10",
+      "tools": [
+        "ticket"
+      ],
+      "text": "Pratinjau tiket kenang-kenangan dan simpan gambar untuk dicetak atau dibagikan."
+    }
+  ]
+}
