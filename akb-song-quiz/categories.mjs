@@ -320,10 +320,12 @@ const TOP_100_RANKED = [
   "君の背中",
 ];
 
-// 歷代單曲 A 面（表題曲、雙 A 面及官方配信單曲）
+// 官方歷代單曲 A 面完整清單（インディーズ 1st–2nd + メジャー 1st–68th + 雙 A 面 + 官方配信單曲）
 const SINGLE_MAIN_TITLES = [
+  // インディーズ (2006)
   "桜の花びらたち",
   "スカート、ひらり",
+  // メジャー 1st – 20th (2006–2011)
   "会いたかった",
   "制服が邪魔をする",
   "軽蔑していた愛情",
@@ -344,6 +346,7 @@ const SINGLE_MAIN_TITLES = [
   "Beginner",
   "チャンスの順番",
   "桜の木になろう",
+  // メジャー 21st – 40th (2011–2015)
   "Everyday、カチューシャ",
   "フライングゲット",
   "風は吹いている",
@@ -364,13 +367,13 @@ const SINGLE_MAIN_TITLES = [
   "希望的リフレイン",
   "Green Flash",
   "僕たちは戦わない",
+  // メジャー 41st – 60th (2015–2022)
   "ハロウィン・ナイト",
   "唇にBe My Baby",
   "君はメロディー",
   "翼はいらない",
   "LOVE TRIP",
   "しあわせを分けなさい",
-  "光と影の日々",
   "ハイテンション",
   "シュートサイン",
   "願いごとの持ち腐れ",
@@ -386,6 +389,7 @@ const SINGLE_MAIN_TITLES = [
   "根も葉もRumor",
   "元カレです",
   "久しぶりのリップグロス",
+  // メジャー 61st – 68th (2023–2026)
   "どうしても君が好きだ",
   "アイドルなんかじゃなかったら",
   "カラコンウインク",
@@ -394,6 +398,8 @@ const SINGLE_MAIN_TITLES = [
   "Oh my pumpkin!",
   "名残り桜",
   "好きish",
+  // 官方慈善／配信限定單曲
+  "誰かのために -What can I do for someone?-",
   "掌が語ること",
   "離れていても",
 ];
@@ -413,7 +419,6 @@ const REIWA_EXTRA_TITLES = [
   "セシル",
 ];
 
-// 僅出現於原創專輯而無獨立 Apple ID 之 YouTube 曲目（避免誤歸入單曲 B 面）
 const ALBUM_ONLY_YT_TITLES = [
   "クリスマスイブに泣かないように",
   "始まりの雪",
@@ -520,8 +525,7 @@ function isAlbumSong(song) {
 export function isSingleASide(song) {
   const key = songKey(song);
   if (singleMainSet.has(key)) return true;
-  if (key.startsWith(normalize("鈴懸の木の道で"))) return true;
-  return song.release === "single-a";
+  return key.startsWith(normalize("鈴懸の木の道で"));
 }
 
 export function isSingleSong(song) {
