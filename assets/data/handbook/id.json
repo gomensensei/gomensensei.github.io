@@ -37,10 +37,11 @@
     "puzzle": "Ketuk keping tengah dua kali untuk memutarnya 90°. Lalu ketuk keping kiri atas dan keping di sebelahnya. Keduanya bertukar tempat dan foto pun lengkap.",
     "memory": "Balik satu kartu, ingat fotonya, lalu balik pasangannya. Keduanya tetap terbuka saat Anda mencari pasangan berikutnya.",
     "quizFormat": "Pilih format. Klasik dan Tantangan memiliki jumlah soal tetap. Bertahan menggunakan nyawa. Mode Bebas mengatur jumlah soal per babak.",
-    "quizCounts": "Atur jumlah soal intro, outro, dan tiga lagu sekaligus. Isi 0 pada suatu babak untuk melewatinya.",
+    "quizCounts": "Dalam mode Bebas, ketuk ▲ atau ▼ untuk mengatur jumlah soal. Intro, outro, dan tiga lagu dipilih sejak awal. Tambahkan babak tengah lagu untuk mulai pada detik acak 30–60. Pilih minimal satu babak.",
     "tabletop": "Pada perangkat bersama, putar tiap tempat ke arah pemainnya. Saat pemain di seberang menjawab, panel jawaban juga bisa dibalik.",
-    "chorusScore": "Kirim judul yang dikenali. Judul yang benar muncul bersama di layar. Pemain lain bisa menekan bel untuk menjawab sisanya.",
-    "joinRoom": "Tamu mengisi nama dan kode ruang. Lobi menampilkan pemain yang bergabung. Tuan rumah memulai setelah semua hadir."
+    "chorusScore": "Tiga chorus mulai bergiliran lalu terdengar bersama. Dua judul benar dalam satu giliran mendapat +1, tiga benar +2, lainnya 0. Pilihan yang salah tetap tersedia.",
+    "joinRoom": "Tamu mengisi nama dan kode ruang. Lobi menampilkan pemain yang bergabung. Tuan rumah memulai setelah semua hadir.",
+    "quizSave": "Buka gambar hasil, lalu tekan lama atau ketuk Unduh PNG. Bagikan skor ke X atau masuk ke Tool48 untuk menyimpan hasil."
   },
   "words": {
     "guide": "Panduan penggunaan",
@@ -107,13 +108,13 @@
     "scoreHelp": "Dalam mode Klasik, tambahkan nama ke kartu skor dan bagikan peringkat. Buka album di beranda untuk melihat anggota yang sudah terbuka.",
     "progressHelp": "Masuk untuk menggabungkan dan menyimpan level, skor, serta progres album secara otomatis.",
     "quizSetup": "Pilih format, cara menjawab, dan kumpulan lagu, lalu atur jumlah dan nama pemain. Satu perangkat bisa dipakai 1–4 orang.",
-    "classicHelp": "Tiga babak dengan lima soal per babak, total lima belas.",
-    "challengeHelp": "Sepuluh soal per babak, total tiga puluh.",
+    "classicHelp": "Lima soal per babak yang dipilih.",
+    "challengeHelp": "Sepuluh soal per babak yang dipilih.",
     "heartsHelp": "Mulai dengan tiga nyawa. Jawaban salah mengurangi satu. Solo berakhir saat nyawa habis, sedangkan pemain terakhir yang bertahan menang dalam mode multipemain.",
-    "roundHelp": "Tekan bel saat mengenali lagu. Jawaban benar mendapat satu poin, jawaban salah mengurangi satu. Setelah salah atau menyerah, pemain yang belum mencoba boleh menjawab.",
+    "roundHelp": "Babak satu lagu memberi +1 untuk jawaban benar dan −1 untuk jawaban salah.",
     "skipHelp": "Dalam multipemain, semua pemain aktif harus setuju untuk melewati soal.",
-    "chorusHelp": "Tiga reff diputar bersamaan. Kirim satu hingga tiga judul. Pemain lain dapat menjawab lagu yang tersisa.",
-    "answerHelp": "Pilih dari empat opsi atau cari lalu pilih judul. Pada peramban yang mendukung, izinkan mikrofon untuk mendikte atau menjawab dengan suara.",
+    "chorusHelp": "Tiga chorus mulai bergiliran lalu terdengar bersama. Dua judul benar dalam satu giliran mendapat +1, tiga benar +2, lainnya 0. Pilihan yang salah tetap tersedia.",
+    "answerHelp": "Pilih dari empat opsi atau cari lalu pilih judul. Pada peramban yang mendukung, izinkan mikrofon untuk mendikte atau menjawab dengan suara. Buka gambar hasil, lalu tekan lama atau ketuk Unduh PNG. Bagikan skor ke X atau masuk ke Tool48 untuk menyimpan hasil.",
     "roomHelp": "Host mengatur jumlah pemain dan aturan, lalu membagikan kode atau tautan. Teman bergabung dengan nama masing-masing. Host memulai setelah semua hadir.",
     "retry": "Coba lagi",
     "loadFail": "Konten belum dapat dimuat.",
@@ -439,7 +440,7 @@
       "challenge": "Tantangan",
       "survival": "Bertahan hidup",
       "free": "Bebas",
-      "countHint": "Pilih 0–99 soal per babak. Isi 0 untuk melewati babak.",
+      "countHint": "Dalam mode Bebas, ketuk ▲ atau ▼ untuk mengatur jumlah soal. Intro, outro, dan tiga lagu dipilih sejak awal. Tambahkan babak tengah lagu untuk mulai pada detik acak 30–60. Pilih minimal satu babak.",
       "intro": "Tebak intro",
       "outro": "Tebak outro",
       "trio": "Kuis tiga lagu",
@@ -480,10 +481,20 @@
       "yourName": "Nama Anda",
       "wait": "Menunggu pemain",
       "leave": "Keluar",
-      "confirm": "Keluar dari pertandingan?"
+      "confirm": "Keluar dari pertandingan?",
+      "middle": "Tebak tengah lagu (mulai detik 30–60)",
+      "resultImage": "Simpan gambar hasil",
+      "downloadPng": "Unduh PNG"
     }
   },
   "entries": [
+    {
+      "date": "2026-12-09",
+      "tools": [
+        "quiz"
+      ],
+      "text": "Dalam mode Bebas, ketuk ▲ atau ▼ untuk mengatur jumlah soal. Intro, outro, dan tiga lagu dipilih sejak awal. Tambahkan babak tengah lagu untuk mulai pada detik acak 30–60. Pilih minimal satu babak. Tiga chorus mulai bergiliran lalu terdengar bersama. Dua judul benar dalam satu giliran mendapat +1, tiga benar +2, lainnya 0. Pilihan yang salah tetap tersedia. Buka gambar hasil, lalu tekan lama atau ketuk Unduh PNG. Bagikan skor ke X atau masuk ke Tool48 untuk menyimpan hasil."
+    },
     {
       "date": "2026-12-08",
       "tools": [

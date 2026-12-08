@@ -154,7 +154,7 @@ function guidePlayer({article,tool,chapter,groups,locale,bundle,params,launch,el
         const key=(phone?"phone/":"")+locale+"/"+tool.id;
         try{
             if(!guideRecordings.has(key)){
-                const request=fetch("assets/guide-replays/"+key+".json?v=20261208b").then(r=>{
+                const request=fetch("assets/guide-replays/"+key+".json?v=20261209quiz").then(r=>{
                     if(!r.ok)throw Error(r.status);return r.json();
                 }).catch(err=>{guideRecordings.delete(key);throw err;});
                 guideRecordings.set(key,request);

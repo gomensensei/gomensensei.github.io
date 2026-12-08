@@ -56,7 +56,7 @@
         try {
             let data = cache.get(detail.lang);
             if (!data) {
-                const res = await fetch("assets/data/handbook/" + detail.lang + ".json?v=20261208replay");
+                const res = await fetch("assets/data/handbook/" + detail.lang + ".json?v=20261209quiz");
                 if (!res.ok) throw new Error(String(res.status));
                 data = await res.json();
                 cache.set(detail.lang,data);

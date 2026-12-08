@@ -37,10 +37,11 @@
     "puzzle": "Watch the centre tile. Tap it twice to rotate it 90°. Next, tap the top-left tile and its neighbour. They swap places and complete the photo.",
     "memory": "Turn over a card, remember the photo and turn over its match. Both stay face up while you look for the next pair.",
     "quizFormat": "Choose a format. Classic and Challenge have fixed round counts. Survival uses hearts. Free mode lets you set the number of rounds in each stage.",
-    "quizCounts": "Set the intro, outro and three-song round counts together. Set a stage to 0 to leave it out.",
+    "quizCounts": "In Free play, tap ▲ or ▼ to set round counts. Intro, outro and chorus are selected by default. Add Mid-song to start at a random point 30–60 seconds in. Keep at least one stage.",
     "tabletop": "On a shared device, rotate each seat towards its player. When a player on the opposite side buzzes, they can also flip the answer panel.",
-    "chorusScore": "Submit the songs you recognise. The solved titles appear together. Other players can buzz for any title still missing.",
-    "joinRoom": "Guests enter their name and the room code. The lobby shows who has joined. The host starts once everyone is there."
+    "chorusScore": "Three choruses fade in at staggered times. Identify two in one turn for +1 or all three for +2. Other answers score zero and wrong choices remain available.",
+    "joinRoom": "Guests enter their name and the room code. The lobby shows who has joined. The host starts once everyone is there.",
+    "quizSave": "Open the result image, then hold it or tap Download PNG. Share your score on X or sign in to Tool48 to save it."
   },
   "words": {
     "guide": "How to use Tool48",
@@ -107,13 +108,13 @@
     "scoreHelp": "In Classic mode, add your name to the scorecard and share the rankings. Open the album on the home screen to see unlocked members.",
     "progressHelp": "Sign in to merge and save your level, score and album progress automatically.",
     "quizSetup": "Set the format, answer style and song pool, then the player count and names. One to four can share a device.",
-    "classicHelp": "Five questions in each of three stages, fifteen in total.",
-    "challengeHelp": "Ten questions per stage, thirty in total.",
+    "classicHelp": "Five questions per selected stage.",
+    "challengeHelp": "Ten questions per selected stage.",
     "heartsHelp": "Start with three hearts and lose one for a wrong answer. Solo ends at zero. In multiplayer, the last player left wins.",
-    "roundHelp": "Buzz when you recognize the song. Each right title earns one point and a miss costs one. After a miss or pass, another player who has yet to try can buzz.",
+    "roundHelp": "Single-song rounds award +1 for a correct answer and −1 for a miss.",
     "skipHelp": "In multiplayer, every active player must vote to skip the question.",
-    "chorusHelp": "Three choruses play together. Submit one to three titles. Other players can buzz for the remaining songs.",
-    "answerHelp": "Choose from four answers or search and select a title. On a supported browser, allow the microphone to dictate or answer aloud.",
+    "chorusHelp": "Three choruses fade in at staggered times. Identify two in one turn for +1 or all three for +2. Other answers score zero and wrong choices remain available.",
+    "answerHelp": "Choose from four answers or search and select a title. On a supported browser, allow the microphone to dictate or answer aloud. Open the result image, then hold it or tap Download PNG. Share your score on X or sign in to Tool48 to save it.",
     "roomHelp": "The host sets the player count and rules, then shares the room code or link. Friends join with their names. The host starts once everyone is in.",
     "retry": "Try again",
     "loadFail": "This content could not be loaded.",
@@ -439,7 +440,7 @@
       "challenge": "Challenge",
       "survival": "Survival",
       "free": "Free play",
-      "countHint": "Choose 0–99 questions per stage. Enter 0 to skip a stage.",
+      "countHint": "In Free play, tap ▲ or ▼ to set round counts. Intro, outro and chorus are selected by default. Add Mid-song to start at a random point 30–60 seconds in. Keep at least one stage.",
       "intro": "Intro quiz",
       "outro": "Outro quiz",
       "trio": "Three-song chorus quiz",
@@ -480,10 +481,20 @@
       "yourName": "Your name",
       "wait": "Waiting for players",
       "leave": "Leave",
-      "confirm": "Leave this match?"
+      "confirm": "Leave this match?",
+      "middle": "Mid-song (start at 30–60 s)",
+      "resultImage": "Save result image",
+      "downloadPng": "Download PNG"
     }
   },
   "entries": [
+    {
+      "date": "2026-12-09",
+      "tools": [
+        "quiz"
+      ],
+      "text": "In Free play, tap ▲ or ▼ to set round counts. Intro, outro and chorus are selected by default. Add Mid-song to start at a random point 30–60 seconds in. Keep at least one stage. Three choruses fade in at staggered times. Identify two in one turn for +1 or all three for +2. Other answers score zero and wrong choices remain available. Open the result image, then hold it or tap Download PNG. Share your score on X or sign in to Tool48 to save it."
+    },
     {
       "date": "2026-12-08",
       "tools": [

@@ -39,7 +39,7 @@ const guideSections = {
   quiz:{
     setup:[[1,'mode','quizFormat'],[5,'free','quizCounts'],[8,'answerModeLabel','~quizSetup']],
     round:[[1,'buzz','~roundHelp'],[7,'yield','~skipHelp'],[11,'rotateSeat','tabletop']],
-    chorus:[[1,'trio','~chorusHelp'],[5,'submit','chorusScore']],
+    chorus:[[1,'trio','~chorusHelp'],[5,'submit','chorusScore'],[8,'resultImage','quizSave']],
     answers:[[1,'modeChoice','~choose4'],[4,'modeInput','~answerHelp']],
     room:[[1,'host','~roomHelp'],[4,'join','joinRoom']],
   },
