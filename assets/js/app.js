@@ -231,7 +231,7 @@
         document.title = pageTitle;
         if (title) title.textContent = pageTitle;
         const description = page === "arcade" && data.arcade
-            ? [data.arcade.choose, data.arcade.hiyukani, "AKB Producer", "AKB楽曲愛選手権", "AKB Otaku Life", data.arcade.fanquest, data.arcade.mbti].join(" · ")
+            ? [data.arcade.choose, data.arcade.hiyukani, "AKB楽曲愛選手権", data.arcade.fanquest, data.arcade.mbti].join(" · ")
             : data.meta.description;
         if (desc) desc.setAttribute("content", description);
 

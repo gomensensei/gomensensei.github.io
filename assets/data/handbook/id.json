@@ -489,6 +489,13 @@
     }
   },
   "entries": [
+    {
+      "date": "2026-12-19",
+      "tools": [
+        "hub"
+      ],
+      "text": "Halaman permainan kini hanya menampilkan empat gim yang sudah bisa dimainkan. Gambar pratinjau di beranda juga telah diperbarui."
+    },
     {"date":"2026-12-19","tools":["hub","hiyukani"],"text":"Halaman Gim kini hadir dengan Tantangan Capit Kepiting Hiyuka. Kumpulkan foto di 20 lokasi di Fukui dengan kostum panggung dan rekaman suara Hiyuka."},
     {
       "date": "2026-12-09",
