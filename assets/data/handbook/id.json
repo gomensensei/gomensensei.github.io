@@ -134,6 +134,7 @@
     "question": "Saat COD/tukar photocard,  saya yang lebih dulu mengajak ngobrol tentang update oshi."
   },
   "labels": {
+    "hiyukani": {"lesson":"Potret dua tanda V","start":"Mulai memotret","snap":"Saat yang tepat","dino":"Waktu dinosaurus","save":"Simpan dan bagikan","one":"Latar dan kostum di beranda dipilih secara acak. Mulai memotret atau coba latihan di menu cara bermain.","two":"Ketuk foto atau rana sekali saat kedua tangan membentuk huruf V. Bintang emas menandai waktu PERFECT.","three":"Berhasil memotret 5 dari 8 foto untuk mendapat foto transformasi dan 3 kesempatan tambahan. Bidik saat mulut dinosaurus terbuka.","four":"Pilih foto dan simpan gambar skor. Lampirkan gambar saat berbagi di X. Album tersimpan di peramban ini."},
     "penlight": {
       "schedule_expand_btn": "Lihat semua",
       "opt_schedule": "-- Muat Daftar Stage Terbaru --",
@@ -488,6 +489,7 @@
     }
   },
   "entries": [
+    {"date":"2026-12-19","tools":["hub","hiyukani"],"text":"Halaman Gim kini hadir dengan Tantangan Capit Kepiting Hiyuka. Kumpulkan foto di 20 lokasi di Fukui dengan kostum panggung dan rekaman suara Hiyuka."},
     {
       "date": "2026-12-09",
       "tools": [

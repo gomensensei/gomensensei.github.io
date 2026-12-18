@@ -18,6 +18,7 @@ const guideLessons = (() => {
     const game = (id, ...steps) => chapter(id, "gn_" + id, "inst_" + id,
         pick("mode_casual", "gn_" + id), tap("btn_start", "gn_" + id), ...steps);
     return {
+        hiyukani: [chapter("shoot","lesson","one", tap("start","snap","one"),tap("snap","dino","two"),tap("dino","save","three"),save("save","=PNG","four"))],
         penlight: [
             chapter("cast", "~cast", "~castHelp", tap("schedule_expand_btn", "opt_schedule"), pick("opt_schedule", list), tap("schedule_collapse_btn", list)),
             chapter("template","preset_placeholder","~castHelp",pick("preset_placeholder", "opt_reset"), pick("ctrl_gen_load", "=22")),

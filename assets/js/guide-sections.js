@@ -1,6 +1,7 @@
 // Each entry starts a continuous activity within a lesson. Controls inside one
 // activity share a caption, even when the demonstration visits several fields.
 const guideSections = {
+  hiyukani:{shoot:[[1,"start","one"],[2,"snap","two"],[3,"dino","three"],[4,"save","four"]]},
   penlight:{
     cast:[[1,'~cast','~castHelp']],template:[[1,'preset_placeholder','~castHelp']],
     members:[[1,'ctrl_grid','grid'],[4,'modal_title','roster']],

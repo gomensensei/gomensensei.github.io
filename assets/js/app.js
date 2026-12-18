@@ -110,7 +110,7 @@
     }
 
     async function init() {
-        langs = await fetchJsonSafe("assets/data/langs.json?v=20261208public", {});
+        langs = await fetchJsonSafe("assets/data/langs.json?v=20261219arcade", {});
 
         if (!langs[DEFAULT_LANG] && document.getElementById("book")) {
             document.querySelector(".book-error").hidden = false;
@@ -194,6 +194,7 @@
         });
         const guideTools = (data.tools || []).filter(tool => GUIDE_PATHS[tool.url])
             .map(tool => ({ ...tool, id: GUIDE_PATHS[tool.url] }));
+        if (data.arcade) guideTools.push({id:"hiyukani", name:data.arcade.hiyukani, shortName:data.arcade.hiyukani, url:"/hiyukanikani/"});
         const index = document.querySelector("[data-guide-index]");
         if (index) {
             index.setAttribute("aria-label", data.guide.title);
@@ -229,13 +230,16 @@
 
         document.title = pageTitle;
         if (title) title.textContent = pageTitle;
-        if (desc) desc.setAttribute("content", data.meta.description);
+        const description = page === "arcade" && data.arcade
+            ? [data.arcade.choose, data.arcade.hiyukani, "AKB Producer", "AKB楽曲愛選手権", "AKB Otaku Life", data.arcade.fanquest, data.arcade.mbti].join(" · ")
+            : data.meta.description;
+        if (desc) desc.setAttribute("content", description);
 
         document.querySelectorAll("meta[property='og:title'], meta[name='twitter:title']").forEach((node) => {
             node.setAttribute("content", pageTitle);
         });
         document.querySelectorAll("meta[property='og:description'], meta[name='twitter:description']").forEach((node) => {
-            node.setAttribute("content", data.meta.description);
+            node.setAttribute("content", description);
         });
     }
 
@@ -272,7 +276,7 @@
         const root = document.querySelector("[data-quick-tools]");
         if (!root || !Array.isArray(data.tools)) return;
 
-        root.innerHTML = data.tools.map((tool) => `
+        root.innerHTML = data.tools.filter(tool => tool.visual !== "game").map((tool) => `
             <a class="quick-tool quick-tool-${escapeHtml(tool.visual || "default")}" href="${escapeHtml(tool.url)}" aria-label="${escapeHtml(data.common.open)} ${escapeHtml(tool.name)}">
                 <span class="quick-icon tool-visual tool-visual-${escapeHtml(tool.visual || "default")}" aria-hidden="true">
                     <i></i><i></i><i></i><i></i><i></i><i></i>

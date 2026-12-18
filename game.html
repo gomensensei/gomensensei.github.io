@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-HK" data-page="arcade">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="tool48-turnstile-site-key" content="">
+    <meta name="google-adsense-account" content="ca-pub-5661724500759448">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5661724500759448"
+         crossorigin="anonymous"></script>
+    <script src="https://tool48.com/assets/js/tool48-metrics.js?v=20260727a" defer></script>
+    <title data-title>遊戲 | Tool48</title>
+    <link rel="canonical" href="https://tool48.com/game">
+    <meta name="description" content="Play AKB48 fan games on Tool48. Take Hiyuka photos, manage AKB48, test your music knowledge and more." data-meta-description>
+    <meta name="theme-color" content="#FF4081">
+    <meta property="og:title" content="Tool48 Arcade · 遊戲 · ゲーム">
+    <meta property="og:description" content="Play AKB48 fan games on Tool48. Take Hiyuka photos, manage AKB48, test your music knowledge and more.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tool48.com/game">
+    <meta property="og:image" content="https://tool48.com/assets/img/games/hiyukani.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tool48 Arcade · 遊戲 · ゲーム">
+    <meta name="twitter:description" content="Play AKB48 fan games on Tool48. Take Hiyuka photos, manage AKB48, test your music knowledge and more.">
+    <meta name="twitter:image" content="https://tool48.com/assets/img/games/hiyukani.webp">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/core.css?v=20260703d">
+    <link rel="stylesheet" href="assets/css/app.css?v=20260703d">
+    <link rel="stylesheet" href="assets/css/handbook.css?v=20261208replay">
+    <link rel="stylesheet" href="tool48-install.css?v=20260706-security">
+    <link rel="stylesheet" href="assets/css/arcade.css?v=20261219arcade">
+</head>
+<body class="native-feel">
+    <a href="#main" class="skip-link">Skip to content</a>
+
+<header class="top-shell">
+    <a class="brand-lockup" href="index.html" aria-label="Tool48">
+        <span class="brand-mark">48</span>
+        <span class="brand-text">
+            <strong data-i18n="siteName">Tool48</strong>
+            <small data-i18n="tagline">粉絲工具入口</small>
+        </span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+    </button>
+
+    <nav id="siteNav" class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" data-nav="home" data-i18n="nav.home">首頁</a>
+        <a href="index.html#timeline" data-i18n="nav.timeline">使用流程</a>
+        <a href="index.html#tools" data-i18n="nav.tools">工具</a>
+        <a href="/game" data-nav="arcade" data-i18n="arcade.title">遊戲</a>
+        <a href="guide.html" data-nav="guide" data-i18n="guide.title">使用教學</a>
+        <a href="updates.html" data-nav="updates" data-i18n="updates.title">更新日記</a>
+        <a href="privacy.html" data-nav="privacy" data-i18n="nav.privacy">私隱與說明</a>
+        <a href="index.html#contact" data-i18n="nav.contact">聯絡</a>
+    </nav>
+
+    <div class="hub-actions">
+        <label class="lang-wrap">
+            <span class="sr-only" data-i18n="common.language">語言</span>
+            <select id="langSelect" aria-label="Language">
+                <option value="zh-HK">繁體中文</option>
+                <option value="zh-Hans">簡體中文</option>
+                <option value="en">English</option>
+                <option value="ja">日本語</option>
+                <option value="ko">한국어</option>
+                <option value="th">ไทย</option>
+                <option value="id">Indonesia</option>
+            </select>
+        </label>
+        <div class="account-shell">
+            <button class="account-toggle" id="accountToggleBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="accountPopover">
+                <span class="account-icon" aria-hidden="true"></span>
+                <span id="accountToggleLabel" data-i18n="account.navGuest">帳號</span>
+            </button>
+            <div class="account-popover" id="accountPopover" role="dialog" aria-labelledby="accountToggleLabel" hidden>
+                <p class="account-status" id="accountStatus" data-i18n="account.localOnly">本機優先，登入只係可選。</p>
+                <form class="cloud-login-form" id="cloudLoginForm">
+                    <input id="cloudNicknameInput" class="cloud-input" type="text" autocomplete="nickname" data-i18n-placeholder="account.nicknamePlaceholder" placeholder="nickname">
+                    <input id="cloudEmailInput" class="cloud-input" type="email" inputmode="email" autocomplete="email" data-i18n-placeholder="account.emailPlaceholder" placeholder="Tool48 Account email">
+                    <input id="cloudPasswordInput" class="cloud-input" type="password" autocomplete="current-password" minlength="6" data-i18n-placeholder="account.passwordPlaceholder" placeholder="6+ characters">
+                    <button class="account-form-button primary" id="cloudSignInBtn" type="submit" data-auth-action="signin" data-i18n="account.signIn">登入</button>
+                    <button class="account-form-button" id="cloudSignUpBtn" type="submit" data-auth-action="signup" data-i18n="account.createAccount">建立帳號</button>
+                    <button class="tool48-reset-link" id="cloudResetPasswordBtn" type="button" data-tool48-reset-password>Forgot password</button>
+                </form>
+                <div class="cloud-actions" id="cloudActions" hidden>
+                    <span class="cloud-user-pill" id="cloudUserLabel"></span>
+                    <button class="account-form-button" id="cloudLogoutBtn" type="button" data-i18n="account.signOut">登出</button>
+                </div>
+                <p class="account-message" id="cloudMessage"></p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main id="main" class="page-shell arcade-shell">
+    <section class="arc-head"><svg class="pad-icon" viewBox="0 0 84 64" aria-hidden="true"><path d="M10 22C13 11 22 8 31 12Q42 16 53 12C62 8 71 11 74 22L81 49Q82 61 70 60L55 49H29L14 60Q2 61 3 49Z" fill="#8ac7ff" stroke="#24335b" stroke-width="4"/><path d="M12 20C15 9 23 7 32 10Q42 14 52 10C61 7 69 9 72 20L79 43Q79 54 70 53L56 43H28L14 53Q5 54 5 43Z" fill="#fff" stroke="#24335b" stroke-width="4"/><path d="M16 28h16m-8-8v16" stroke="#25345d" stroke-width="6" stroke-linecap="round"/><circle cx="55" cy="31" r="5" fill="#ff588c"/><circle cx="65" cy="23" r="5" fill="#ffb42e"/><path d="M39 5V1h18" fill="none" stroke="#24335b" stroke-width="3.5"/></svg><div><p>TOOL48 ARCADE</p><h1 data-i18n="arcade.title">遊戲</h1></div><div class="arc-dots" aria-hidden="true"><i></i><i></i><i></i></div></section>
+    <div class="game-shelf" data-i18n-aria="arcade.choose" role="group">
+        <a class="arc-game g-hiyukani" href="/hiyukanikani/">
+            <div class="cover"><img src="assets/img/games/hiyukani.webp" width="720" height="405" alt=""><b class="arc-new" data-i18n="arcade.fresh">新作</b></div>
+            <div class="game-name"><div><small data-i18n="arcade.photo">拍照挑戰</small><h2 data-i18n="arcade.hiyukani">坂川陽香的蟹鉗大挑戰</h2></div><span class="arc-play" aria-hidden="true"></span></div>
+        </a>
+        <a class="arc-game g-producer" href="/akbproducer/">
+            <div class="cover"><img src="assets/img/games/producer.webp" width="720" height="405" alt=""></div>
+            <div class="game-name"><div><small data-i18n="arcade.manage">經營模擬</small><h2>AKB Producer</h2></div><span class="arc-play" aria-hidden="true"></span></div>
+        </a>
+        <a class="arc-game g-songquiz" href="/akb-song-quiz/">
+            <div class="cover"><img src="assets/img/games/songquiz.webp" width="720" height="405" alt=""></div>
+            <div class="game-name"><div><small data-i18n="arcade.music">音樂搶答</small><h2>AKB楽曲愛選手権</h2></div><span class="arc-play" aria-hidden="true"></span></div>
+        </a>
+        <a class="arc-game g-otakulife" href="/akb-otaku-life/">
+            <div class="cover"><img src="assets/img/games/otakulife.webp" width="720" height="405" alt=""></div>
+            <div class="game-name"><div><small data-i18n="arcade.rpg">角色扮演</small><h2>AKB Otaku Life</h2></div><span class="arc-play" aria-hidden="true"></span></div>
+        </a>
+        <a class="arc-game g-fanquest" href="/akb_mini_games_2026/">
+            <div class="cover"><img src="assets/img/games/fanquest.webp" width="720" height="405" alt=""></div>
+            <div class="game-name"><div><small data-i18n="arcade.mini">小遊戲合集</small><h2 data-i18n="arcade.fanquest">粉絲入門挑戰</h2></div><span class="arc-play" aria-hidden="true"></span></div>
+        </a>
+        <a class="arc-game g-mbti" href="/AKB-MBTI-with-wota/">
+            <div class="cover"><img src="assets/img/games/mbti.webp" width="720" height="405" alt=""></div>
+            <div class="game-name"><div><small data-i18n="arcade.personality">性格測驗</small><h2 data-i18n="arcade.mbti">粉絲 MBTI 測驗</h2></div><span class="arc-play" aria-hidden="true"></span></div>
+        </a>
+    </div>
+</main>
+
+<footer class="footer-shell">
+    <div class="footer-copy">
+        <p class="copyright" data-i18n="common.copyright">本非官方粉絲網站由粉絲 ゴメン先生(gomensensei) 製作。圖片及相關素材版權屬於 AKB48 與 DH Co., Ltd.</p>
+        <p class="privacy-promise" data-i18n="common.privacyPromise">未經你同意，不會公開你的資料。</p>
+    </div>
+    <div class="footer-links footer-actions">
+        <a href="https://x.com/sorrysir_gomen" target="_blank" rel="noopener">
+            <span class="footer-link-icon footer-link-icon-bug" aria-hidden="true"></span>
+            <span data-i18n="common.reportBug">回報錯誤</span>
+        </a>
+        <a href="https://www.paypal.com/paypalme/gomensensei" target="_blank" rel="noopener">
+            <span class="footer-link-icon footer-link-icon-heart" aria-hidden="true"></span>
+            <span data-i18n="common.donate">捐款支持</span>
+        </a>
+    </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="assets/js/core.js?v=20260703d" defer></script>
+    <script src="tool48-security.js?v=20260706-security" defer></script>
+    <script src="assets/js/app.js?v=20261219arcade" defer></script>
+    <script src="tool48-install.js?v=20260706-security" defer></script>
+</body>
+</html>
