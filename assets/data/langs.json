@@ -43,10 +43,11 @@
       "donate": "捐款支持"
     },
     "home": {
-      "eyebrow": "粉絲工具入口",
-      "heroTitle": "Tool48",
-      "heroKicker": "出發、記錄、創作\n一頁完成",
-      "heroLead": "從出發前準備、公演當日記錄，到日常應援創作與小遊戲，集中整理常用 Tool48 工具。",
+      "eyebrow": "今天想做甚麼？",
+      "heroTitle": "劇場應援手帳",
+      "heroKicker": "所有工具均可免登入使用",
+      "heroLead": "出發前查好應援色，入場後記下你的座位。",
+      "chooseGame": "選一款遊戲",
       "primaryCta": "選擇工具",
       "notice": "Tool48 是非官方粉絲工具入口。公演、票務、劇場規則及成員資訊，請以 AKB48 官方與劇場公告為準；本頁只協助整理與記錄。",
       "contactTitle": "聯絡",
@@ -55,7 +56,7 @@
     "timeline": {
       "eyebrow": "流程",
       "title": "按情境選工具",
-      "lead": "依照使用情境快速選擇入口；未來新增工具亦可放入同一流程。",
+      "lead": "按下各個階段，查看當天用得上的工具。",
       "steps": [
         {
           "phase": "出發前",
@@ -129,7 +130,7 @@
         "name": "應援色清單",
         "shortName": "應援色",
         "url": "/penlightlist/",
-        "label": "出發前確認名單",
+        "label": "查閱成員應援色",
         "visual": "light",
         "desc": "查閱成員應援色；可本機保存清單，登入後可選擇雲端備份。"
       },
@@ -137,7 +138,7 @@
         "name": "轉珠記錄",
         "shortName": "轉珠",
         "url": "/akb-garapon/",
-        "label": "匿名公開統計可選",
+        "label": "記錄獎項與花費",
         "visual": "garapon",
         "desc": "記錄轉珠嘗試、結果與花費；本機優先，公開統計只收匿名同意資料。"
       },
@@ -145,7 +146,7 @@
         "name": "座位備忘",
         "shortName": "座位",
         "url": "/akb-seatmap/",
-        "label": "座位與入場記錄",
+        "label": "標記座位或立見位置",
         "visual": "seat",
         "desc": "保存座位、立見備忘與入場抽選紀錄；可選雲端保存及匿名公開統計。"
       },
@@ -153,7 +154,7 @@
         "name": "票券生成器",
         "shortName": "票券",
         "url": "/48-ticket-generator/",
-        "label": "生誕祭紀念票券",
+        "label": "製作公演紀念票",
         "visual": "ticket",
         "desc": "製作 ticket-style 圖片；免登入可匯出，登入後可保存最多 3 個雲端保存位。"
       },
@@ -161,7 +162,7 @@
         "name": "MBTI",
         "shortName": "MBTI",
         "url": "/AKB-MBTI-with-wota/",
-        "label": "等候時間可玩",
+        "label": "測試與成員的契合度",
         "visual": "data",
         "desc": "整理成員 MBTI 與粉絲討論資料；測驗結果可本機保存或選擇雲端備份。"
       },
@@ -298,10 +299,11 @@
       "donate": "捐款支持"
     },
     "home": {
-      "eyebrow": "粉丝工具入口",
-      "heroTitle": "Tool48",
-      "heroKicker": "出发、记录、创作\n一页完成",
-      "heroLead": "从出发前准备、公演当日记录，到日常应援创作与小游戏，集中整理常用 Tool48 工具。",
+      "eyebrow": "今天想做什么？",
+      "heroTitle": "剧场应援手账",
+      "heroKicker": "所有工具均可免登录使用",
+      "heroLead": "出发前查好应援色，入场后记下你的座位。",
+      "chooseGame": "选一款游戏",
       "primaryCta": "选择工具",
       "notice": "Tool48 是非官方粉丝工具入口。公演、票务、剧场规则及成员信息，请以 AKB48 官方与剧场公告为准；本页只协助整理与记录。",
       "contactTitle": "联络",
@@ -310,7 +312,7 @@
     "timeline": {
       "eyebrow": "流程",
       "title": "按情境选工具",
-      "lead": "依照使用情境快速选择入口；未来新增工具也可放入同一流程。",
+      "lead": "点击各个阶段，查看当天用得上的工具。",
       "steps": [
         {
           "phase": "出发前",
@@ -384,7 +386,7 @@
         "name": "应援色清单",
         "shortName": "应援色",
         "url": "/penlightlist/",
-        "label": "出发前确认名单",
+        "label": "查询成员应援色",
         "visual": "light",
         "desc": "查阅成员应援色；可本机保存清单，登录后可选择云端备份。"
       },
@@ -392,7 +394,7 @@
         "name": "转珠记录",
         "shortName": "转珠",
         "url": "/akb-garapon/",
-        "label": "匿名公开统计可选",
+        "label": "记录奖品与花费",
         "visual": "garapon",
         "desc": "记录转珠尝试、结果与花费；本机优先，公开统计只收匿名同意资料。"
       },
@@ -400,7 +402,7 @@
         "name": "座位备忘",
         "shortName": "座位",
         "url": "/akb-seatmap/",
-        "label": "座位与入场记录",
+        "label": "标记座位或站位",
         "visual": "seat",
         "desc": "保存座位、立见备忘与入场抽选记录；可选云端保存及匿名公开统计。"
       },
@@ -408,7 +410,7 @@
         "name": "票券生成器",
         "shortName": "票券",
         "url": "/48-ticket-generator/",
-        "label": "生诞祭纪念票券",
+        "label": "制作公演纪念票",
         "visual": "ticket",
         "desc": "制作 ticket-style 图片；免登录可导出，登录后可保存最多 3 个云端保存位。"
       },
@@ -416,7 +418,7 @@
         "name": "MBTI",
         "shortName": "MBTI",
         "url": "/AKB-MBTI-with-wota/",
-        "label": "等候时间可玩",
+        "label": "测试与成员的契合度",
         "visual": "data",
         "desc": "整理成员 MBTI 与粉丝讨论资料；测验结果可本机保存或选择云端备份。"
       },
@@ -553,10 +555,11 @@
       "donate": "Donate"
     },
     "home": {
-      "eyebrow": "Fan tools hub",
-      "heroTitle": "Tool48",
-      "heroKicker": "Prepare, record, create.\nAll in one place.",
-      "heroLead": "A focused entry point for pre-show prep, day-of-show records, fan creations, and quick games across Tool48.",
+      "eyebrow": "What would you like to do?",
+      "heroTitle": "Your theater day",
+      "heroKicker": "No sign-in needed",
+      "heroLead": "Check your penlight colors before the show and pin your seat when you arrive.",
+      "chooseGame": "Choose a game",
       "primaryCta": "Choose Tool",
       "notice": "Tool48 is an unofficial fan tools hub. For show schedules, tickets, theater rules, and member information, please follow official AKB48 and theater announcements.",
       "contactTitle": "Contact",
@@ -565,7 +568,7 @@
     "timeline": {
       "eyebrow": "Flow",
       "title": "Choose by situation",
-      "lead": "Pick the right tool by context; future tools can join the same flow.",
+      "lead": "Pick a moment in your day to see which tools can help.",
       "steps": [
         {
           "phase": "Before leaving",
@@ -639,7 +642,7 @@
         "name": "Penlight List",
         "shortName": "Penlight",
         "url": "/penlightlist/",
-        "label": "Check cast and colors",
+        "label": "Find member colors",
         "visual": "light",
         "desc": "Check member penlight colors and save lists locally, with optional cloud backup after login."
       },
@@ -647,7 +650,7 @@
         "name": "Garapon Log",
         "shortName": "Garapon",
         "url": "/akb-garapon/",
-        "label": "Anonymous stats optional",
+        "label": "Log prizes and costs",
         "visual": "garapon",
         "desc": "Record garapon attempts, results, and cost. Public stats use only anonymous opt-in data."
       },
@@ -655,7 +658,7 @@
         "name": "Seat Memo",
         "shortName": "Seat",
         "url": "/akb-seatmap/",
-        "label": "Seat and entry records",
+        "label": "Mark where you sat or stood",
         "visual": "seat",
         "desc": "Save seat or standing memos and entry draw records, with optional cloud save and anonymous stats."
       },
@@ -663,7 +666,7 @@
         "name": "Ticket Generator",
         "shortName": "Ticket",
         "url": "/48-ticket-generator/",
-        "label": "Birthday memory tickets",
+        "label": "Design a souvenir ticket",
         "visual": "ticket",
         "desc": "Create ticket-style images without login; after login, save up to 3 cloud slots."
       },
@@ -671,7 +674,7 @@
         "name": "MBTI",
         "shortName": "MBTI",
         "url": "/AKB-MBTI-with-wota/",
-        "label": "Play while waiting",
+        "label": "Find your member match",
         "visual": "data",
         "desc": "Member MBTI notes and fan discussion reference; results can stay local or be backed up after login."
       },
@@ -808,10 +811,11 @@
       "donate": "カンパ"
     },
     "home": {
-      "eyebrow": "ファンツール入口",
-      "heroTitle": "Tool48",
-      "heroKicker": "準備、記録、作成。\nひとつの入口で。",
-      "heroLead": "出発前の準備、公演当日の記録、日常のファン創作、短時間ゲームを Tool48 でまとめます。",
+      "eyebrow": "今日は何をする？",
+      "heroTitle": "劇場応援ノート",
+      "heroKicker": "ログインなしで使えます",
+      "heroLead": "出発前にペンライトの色をチェック。入場したら座席を記録しよう。",
+      "chooseGame": "ゲームを選ぶ",
       "primaryCta": "ツールを選ぶ",
       "notice": "Tool48 は非公式のファンツール入口です。公演、チケット、劇場ルール、メンバー情報は AKB48 公式および劇場発表を確認してください。",
       "contactTitle": "連絡",
@@ -820,7 +824,7 @@
     "timeline": {
       "eyebrow": "流れ",
       "title": "場面に合わせて選ぶ",
-      "lead": "利用場面に合わせて入口を選べます。今後の新ツールも同じ流れに追加できます。",
+      "lead": "場面を選ぶと、その時に使えるツールが表示されます。",
       "steps": [
         {
           "phase": "出発前",
@@ -894,7 +898,7 @@
         "name": "ペンライトリスト",
         "shortName": "ペンライト",
         "url": "/penlightlist/",
-        "label": "出演リストと色を確認",
+        "label": "メンバーの色を確認",
         "visual": "light",
         "desc": "メンバーのペンライトカラーを確認し、ログイン後は任意でクラウド保存できます。"
       },
@@ -902,7 +906,7 @@
         "name": "ガラポン記録",
         "shortName": "ガラポン",
         "url": "/akb-garapon/",
-        "label": "匿名統計は任意",
+        "label": "景品と金額を記録",
         "visual": "garapon",
         "desc": "ガラポンの試行、結果、費用を記録します。公開統計は匿名同意データのみです。"
       },
@@ -910,7 +914,7 @@
         "name": "座席メモ",
         "shortName": "座席",
         "url": "/akb-seatmap/",
-        "label": "座席と入場記録",
+        "label": "座席や立ち見位置を記録",
         "visual": "seat",
         "desc": "座席や立見メモ、入場抽選記録を保存できます。"
       },
@@ -918,7 +922,7 @@
         "name": "チケット生成",
         "shortName": "チケット",
         "url": "/48-ticket-generator/",
-        "label": "生誕祭の記念券",
+        "label": "記念チケットを作成",
         "visual": "ticket",
         "desc": "ログインなしでチケット風画像を作成。ログイン後は最大 3 つ保存できます。"
       },
@@ -926,7 +930,7 @@
         "name": "MBTI",
         "shortName": "MBTI",
         "url": "/AKB-MBTI-with-wota/",
-        "label": "待ち時間に遊べる",
+        "label": "メンバーとの相性を診断",
         "visual": "data",
         "desc": "メンバー MBTI とファン考察の参考。結果はローカル保存または任意バックアップできます。"
       },
@@ -1063,10 +1067,11 @@
       "donate": "후원하기"
     },
     "home": {
-      "eyebrow": "팬 도구 허브",
-      "heroTitle": "Tool48",
-      "heroKicker": "준비, 기록, 제작.\n한 곳에서.",
-      "heroLead": "출발 전 준비, 공연 당일 기록, 팬 창작, 짧은 게임을 Tool48에서 모아 사용할 수 있습니다.",
+      "eyebrow": "오늘은 무엇을 할까요?",
+      "heroTitle": "극장 응원 노트",
+      "heroKicker": "로그인 없이 이용 가능",
+      "heroLead": "출발 전에는 응원색을 확인하고 입장 후에는 자리를 기록해 보세요.",
+      "chooseGame": "게임 선택",
       "primaryCta": "도구 선택",
       "notice": "Tool48은 비공식 팬 도구 허브입니다. 공연, 티켓, 극장 규칙, 멤버 정보는 AKB48 공식 및 극장 공지를 확인해 주세요.",
       "contactTitle": "연락",
@@ -1075,7 +1080,7 @@
     "timeline": {
       "eyebrow": "흐름",
       "title": "상황별 도구 선택",
-      "lead": "사용 상황에 맞춰 빠르게 입구를 선택할 수 있으며, 새 도구도 같은 흐름에 추가할 수 있습니다.",
+      "lead": "상황을 선택하면 그때 필요한 도구를 볼 수 있어요.",
       "steps": [
         {
           "phase": "출발 전",
@@ -1149,7 +1154,7 @@
         "name": "펜라이트 목록",
         "shortName": "펜라이트",
         "url": "/penlightlist/",
-        "label": "출연 목록과 색 확인",
+        "label": "멤버별 응원색 확인",
         "visual": "light",
         "desc": "멤버 펜라이트 색상을 확인하고 로그인 후 선택적으로 클라우드 백업할 수 있습니다."
       },
@@ -1157,7 +1162,7 @@
         "name": "가라폰 기록",
         "shortName": "가라폰",
         "url": "/akb-garapon/",
-        "label": "익명 통계 선택 가능",
+        "label": "경품과 지출 기록",
         "visual": "garapon",
         "desc": "가라폰 시도, 결과, 비용을 기록합니다. 공개 통계는 익명 동의 데이터만 사용합니다."
       },
@@ -1165,7 +1170,7 @@
         "name": "좌석 메모",
         "shortName": "좌석",
         "url": "/akb-seatmap/",
-        "label": "좌석과 입장 기록",
+        "label": "좌석 또는 입석 위치 표시",
         "visual": "seat",
         "desc": "좌석, 스탠딩 메모, 입장 추첨 기록을 저장할 수 있습니다."
       },
@@ -1173,7 +1178,7 @@
         "name": "티켓 생성기",
         "shortName": "티켓",
         "url": "/48-ticket-generator/",
-        "label": "생탄제 기념 티켓",
+        "label": "기념 티켓 만들기",
         "visual": "ticket",
         "desc": "로그인 없이 티켓 스타일 이미지를 만들고 로그인 후 최대 3개 저장할 수 있습니다."
       },
@@ -1181,7 +1186,7 @@
         "name": "MBTI",
         "shortName": "MBTI",
         "url": "/AKB-MBTI-with-wota/",
-        "label": "대기 시간에 플레이",
+        "label": "멤버와의 궁합 확인",
         "visual": "data",
         "desc": "멤버 MBTI와 팬 토론 참고 자료입니다. 결과는 로컬 또는 선택 백업할 수 있습니다."
       },
@@ -1318,10 +1323,11 @@
       "donate": "สนับสนุน"
     },
     "home": {
-      "eyebrow": "ศูนย์รวมเครื่องมือแฟน",
-      "heroTitle": "Tool48",
-      "heroKicker": "เตรียม บันทึก สร้าง\nจบในหน้าเดียว",
-      "heroLead": "รวมเครื่องมือ Tool48 สำหรับเตรียมตัวก่อนงาน บันทึกวันแสดง สร้างงานแฟน และเล่นเกมสั้น ๆ",
+      "eyebrow": "วันนี้อยากทำอะไร?",
+      "heroTitle": "บันทึกวันไปโรงละคร",
+      "heroKicker": "ใช้งานได้โดยไม่ต้องเข้าสู่ระบบ",
+      "heroLead": "เช็กสีแท่งไฟก่อนออกจากบ้าน แล้วบันทึกตำแหน่งที่นั่งเมื่อเข้าชม",
+      "chooseGame": "เลือกเกม",
       "primaryCta": "เลือกเครื่องมือ",
       "notice": "Tool48 เป็นศูนย์รวมเครื่องมือแฟนแบบไม่เป็นทางการ ตารางการแสดง บัตร กฎของโรงละคร และข้อมูลสมาชิก โปรดอ้างอิงประกาศทางการของ AKB48 และโรงละคร",
       "contactTitle": "ติดต่อ",
@@ -1330,7 +1336,7 @@
     "timeline": {
       "eyebrow": "ขั้นตอน",
       "title": "เลือกเครื่องมือตามสถานการณ์",
-      "lead": "เลือกทางเข้าได้อย่างรวดเร็วตามสถานการณ์ และเพิ่มเครื่องมือใหม่ในขั้นตอนเดียวกันได้ในอนาคต",
+      "lead": "เลือกช่วงเวลาเพื่อดูเครื่องมือที่เหมาะกับคุณ",
       "steps": [
         {
           "phase": "ก่อนออกเดินทาง",
@@ -1404,7 +1410,7 @@
         "name": "Penlight List",
         "shortName": "Penlight",
         "url": "/penlightlist/",
-        "label": "ตรวจรายชื่อและสี",
+        "label": "เช็กสีประจำตัวสมาชิก",
         "visual": "light",
         "desc": "ตรวจสีเพนไลท์ของสมาชิก และสำรองบนคลาวด์ได้หลังเข้าสู่ระบบ"
       },
@@ -1412,7 +1418,7 @@
         "name": "Garapon Log",
         "shortName": "Garapon",
         "url": "/akb-garapon/",
-        "label": "สถิตินิรนามเป็นตัวเลือก",
+        "label": "บันทึกของรางวัลและค่าใช้จ่าย",
         "visual": "garapon",
         "desc": "บันทึกผลและค่าใช้จ่ายของ garapon โดยสถิติสาธารณะใช้เฉพาะข้อมูลนิรนามที่ยินยอม"
       },
@@ -1420,7 +1426,7 @@
         "name": "Seat Memo",
         "shortName": "Seat",
         "url": "/akb-seatmap/",
-        "label": "บันทึกที่นั่งและเข้าแถว",
+        "label": "ระบุตำแหน่งที่นั่งหรือที่ยืน",
         "visual": "seat",
         "desc": "บันทึกที่นั่ง จุดยืน และผลการเข้าแถว พร้อมตัวเลือกบันทึกบนคลาวด์"
       },
@@ -1428,7 +1434,7 @@
         "name": "Ticket Generator",
         "shortName": "Ticket",
         "url": "/48-ticket-generator/",
-        "label": "บัตรที่ระลึก",
+        "label": "ทำตั๋วที่ระลึก",
         "visual": "ticket",
         "desc": "สร้างภาพ ticket-style ได้โดยไม่ต้องเข้าสู่ระบบ และบันทึกได้สูงสุด 3 ช่องหลังเข้าสู่ระบบ"
       },
@@ -1436,7 +1442,7 @@
         "name": "MBTI",
         "shortName": "MBTI",
         "url": "/AKB-MBTI-with-wota/",
-        "label": "เล่นระหว่างรอ",
+        "label": "หาสมาชิกที่เข้ากับคุณ",
         "visual": "data",
         "desc": "ข้อมูลอ้างอิง MBTI ของสมาชิกและบทสนทนาแฟน ผลลัพธ์เก็บในเครื่องหรือสำรองได้"
       },
@@ -1573,10 +1579,11 @@
       "donate": "Donasi"
     },
     "home": {
-      "eyebrow": "Hub alat fan",
-      "heroTitle": "Tool48",
-      "heroKicker": "Siapkan, catat, buat.\nDalam satu tempat.",
-      "heroLead": "Satu pintu untuk persiapan sebelum show, catatan hari pertunjukan, kreasi fan, dan game singkat di Tool48.",
+      "eyebrow": "Mau melakukan apa hari ini?",
+      "heroTitle": "Hari di teater",
+      "heroKicker": "Bisa dipakai tanpa masuk akun",
+      "heroLead": "Cek warna penlight sebelum berangkat dan tandai posisimu setelah masuk.",
+      "chooseGame": "Pilih permainan",
       "primaryCta": "Pilih Alat",
       "notice": "Tool48 adalah hub alat fan tidak resmi. Untuk jadwal show, tiket, aturan teater, dan informasi member, ikuti pengumuman resmi AKB48 dan teater.",
       "contactTitle": "Kontak",
@@ -1585,7 +1592,7 @@
     "timeline": {
       "eyebrow": "Alur",
       "title": "Pilih alat sesuai situasi",
-      "lead": "Pilih pintu masuk berdasarkan konteks penggunaan; alat baru dapat ditambahkan ke alur yang sama.",
+      "lead": "Pilih tahapan kunjunganmu untuk melihat alat yang sesuai.",
       "steps": [
         {
           "phase": "Sebelum pergi",
@@ -1659,7 +1666,7 @@
         "name": "Penlight List",
         "shortName": "Penlight",
         "url": "/penlightlist/",
-        "label": "Cek daftar dan warna",
+        "label": "Cari warna member",
         "visual": "light",
         "desc": "Cek warna penlight member dan simpan list lokal, dengan backup cloud opsional setelah login."
       },
@@ -1667,7 +1674,7 @@
         "name": "Garapon Log",
         "shortName": "Garapon",
         "url": "/akb-garapon/",
-        "label": "Statistik anonim opsional",
+        "label": "Catat hadiah dan biaya",
         "visual": "garapon",
         "desc": "Catat percobaan, hasil, dan biaya garapon. Statistik publik hanya memakai data anonim yang disetujui."
       },
@@ -1675,7 +1682,7 @@
         "name": "Seat Memo",
         "shortName": "Seat",
         "url": "/akb-seatmap/",
-        "label": "Catatan kursi dan masuk",
+        "label": "Tandai posisi duduk atau berdiri",
         "visual": "seat",
         "desc": "Simpan memo kursi atau berdiri dan catatan undian masuk, dengan cloud save opsional."
       },
@@ -1683,7 +1690,7 @@
         "name": "Ticket Generator",
         "shortName": "Ticket",
         "url": "/48-ticket-generator/",
-        "label": "Tiket kenangan",
+        "label": "Buat tiket kenang-kenangan",
         "visual": "ticket",
         "desc": "Buat gambar ticket-style tanpa login; setelah login dapat menyimpan hingga 3 slot cloud."
       },
@@ -1691,7 +1698,7 @@
         "name": "MBTI",
         "shortName": "MBTI",
         "url": "/AKB-MBTI-with-wota/",
-        "label": "Main saat menunggu",
+        "label": "Cari member yang cocok",
         "visual": "data",
         "desc": "Referensi MBTI member dan diskusi fan; hasil dapat disimpan lokal atau di-backup opsional."
       },

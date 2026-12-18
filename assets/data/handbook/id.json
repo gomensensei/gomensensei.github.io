@@ -74,7 +74,7 @@
     "castHelp": "Pilih jadwal untuk memuat penampil, atau mulai dari templat kosong atau satu angkatan. Ketuk kotak untuk mengganti anggota.",
     "slot": "Kotak anggota",
     "removeMember": "× pada kotak anggota",
-    "layoutHelp": "Pilih isi gambar dan tampilan warna, lalu urutkan dan unduh.",
+    "layoutHelp": "Di ponsel, ketuk “Pengaturan daftar” untuk langsung ke langkah 03. Pilih isi gambar dan tampilan warna, lalu urutkan dan unduh.",
     "colors": "Kuning dan merah muda",
     "listHelp": "Muat simpanan lokal di perangkat yang sama. Masuk untuk menyimpan beberapa daftar atau pertunjukan dan menetapkan daftar utama.",
     "confirm": "Konfirmasi pilihan",
@@ -86,7 +86,7 @@
     "undoRange": "Ketuk lagi untuk membatalkan kelompok itu. Nomor giliran berikutnya akan menyesuaikan.",
     "ownRange": "Ketuk dua kali kelompok nomor Anda untuk menandainya.",
     "chartHelp": "Pilih waktu, pertunjukan, dan catatan sendiri atau komunitas untuk melihat urutan masuk tiap kelompok.",
-    "ticketHelp": "Pilih anggota untuk memakai warna khasnya, lalu ubah latar, logo, dan warna tulisan.",
+    "ticketHelp": "Klik teks atau gambar di tiket, atau pilih bagian dari menu penyuntingan. Pilih anggota untuk memakai warna khasnya, lalu ubah latar, logo, dan warna tulisan.",
     "swapColors": "Tukar warna A dan B",
     "fieldsHelp": "Isi tiket per kolom. Aktifkan bingkai dan masukkan tautan untuk menambahkan kode QR.",
     "adjustHelp": "Buka pengaturan lanjutan untuk baris yang ingin diubah. Periksa posisi, ukuran, jarak huruf, dan bayangan pada pratinjau.",
@@ -141,7 +141,7 @@
       "schedule_collapse_btn": "Tutup",
       "preset_placeholder": "-- Muat Preset (Grid Kosong) --",
       "opt_reset": "Stage RESET (8 Org)",
-      "ctrl_gen_load": "Muat Cepat Generasi",
+      "ctrl_gen_load": "Muat berdasarkan Generasi",
       "ctrl_grid": "Kontrol Ukuran Grid",
       "btn_8": "8 Org",
       "btn_plus": "Tambah 1",
@@ -489,6 +489,18 @@
     }
   },
   "entries": [
+    {
+      "date": "2026-12-19",
+      "tools": [
+        "hub",
+        "penlight",
+        "garapon",
+        "seat",
+        "ticket",
+        "mbti"
+      ],
+      "text": "Beranda menampilkan ilustrasi dan kegunaan kelima alat. Tampilan daftar penlight, catatan Garapon, memo kursi, pembuat tiket, dan tes MBTI telah diperbarui. Denah kursi dan kontrolnya tetap di tempat semula."
+    },
     {
       "date": "2026-12-19",
       "tools": [

@@ -74,7 +74,7 @@
     "castHelp": "Pick a scheduled show for its cast, or start with an empty show template or a generation. Tap a cell to replace its member.",
     "slot": "Member cell",
     "removeMember": "× on the member cell",
-    "layoutHelp": "Choose what appears on the image, switch between color blocks and colored text, then sort and download.",
+    "layoutHelp": "On mobile, tap “List settings” to jump to step 03. Choose what appears on the image, switch between color blocks and colored text, then sort and download.",
     "colors": "Yellow and pink",
     "listHelp": "Load a local save on the same device. Sign in to keep several lists, set a default or save a performance.",
     "confirm": "Confirm your selection",
@@ -86,7 +86,7 @@
     "undoRange": "Tap the group again to remove it. Later rounds are renumbered in order.",
     "ownRange": "Double-tap your own number group to mark it as yours.",
     "chartHelp": "Filter by time and show, then choose personal or community records to see when each group entered.",
-    "ticketHelp": "Pick a member to apply their colors, then edit the background, logo and lettering.",
+    "ticketHelp": "Click text or artwork on the ticket, or choose a section from the editing menu. Pick a member to apply their colors, then edit the background, logo and lettering.",
     "swapColors": "Swap colors A and B",
     "fieldsHelp": "Fill in the ticket one field at a time. Enable the frame and enter a link to add a QR code.",
     "adjustHelp": "Open advanced settings for the line you want to change. Check its position, size, spacing and shadow on the ticket preview.",
@@ -141,7 +141,7 @@
       "schedule_collapse_btn": "Collapse",
       "preset_placeholder": "-- Load Preset (Empty Grid) --",
       "opt_reset": "RESET Stage (8Ppl)",
-      "ctrl_gen_load": "Quick Load by Gen",
+      "ctrl_gen_load": "Load by Generation",
       "ctrl_grid": "Grid Size",
       "btn_8": "8 Ppl",
       "btn_plus": "Plus 1",
@@ -489,6 +489,18 @@
     }
   },
   "entries": [
+    {
+      "date": "2026-12-19",
+      "tools": [
+        "hub",
+        "penlight",
+        "garapon",
+        "seat",
+        "ticket",
+        "mbti"
+      ],
+      "text": "Five illustrations on the homepage show what each tool does. Penlight List, Garapon Log, Seat Memo, Ticket Generator and MBTI have new layouts. The seat map and its controls stay in their familiar places."
+    },
     {
       "date": "2026-12-19",
       "tools": [

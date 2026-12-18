@@ -25,10 +25,10 @@
     <link rel="stylesheet" href="assets/css/app.css?v=20260703d">
     <link rel="stylesheet" href="assets/css/handbook.css?v=20261208replay">
     <link rel="stylesheet" href="tool48-install.css?v=20260706-security">
-    <link rel="stylesheet" href="assets/css/arcade.css?v=20261219arcade">
+    <link rel="stylesheet" href="assets/css/stage.css?v=20261219">
 </head>
 <body class="native-feel">
-    <a href="#main" class="skip-link">Skip to content</a>
+    <a href="#main" class="skip-link" data-i18n="handbook.skip">跳至內容</a>
 
 <header class="top-shell">
     <a class="brand-lockup" href="index.html" aria-label="Tool48">
@@ -95,34 +95,56 @@
 <main id="main" class="page-shell">
     <section class="hero-grid">
         <div class="hero-copy">
-            <p class="eyebrow" data-i18n="home.eyebrow">粉絲工具入口</p>
-            <h1 data-i18n="home.heroTitle">Tool48</h1>
-            <p class="hero-kicker" data-i18n="home.heroKicker">出發、記錄、創作，一頁完成</p>
-            <p class="hero-lead" data-i18n="home.heroLead">由出發前準備、公演當日記錄，到日常應援創作同小遊戲，一頁整理常用 Tool48 工具。</p>
+            <p class="show-label" lang="en">AKB48 <span>★</span> Theater Day</p>
+            <h1 data-i18n="home.heroTitle">劇場應援手帳</h1>
+            <p class="hero-lead" data-i18n="home.heroLead">出發前查好應援色，入場後記下你的座位。</p>
             <div class="cta-row">
                 <a class="app-button primary hover-glow" href="#tools" data-i18n="home.primaryCta">選擇工具</a>
-                <a class="app-button" href="guide.html" data-i18n="guide.title">使用教學</a>
+                <a class="app-button secondary" href="guide.html" data-i18n="guide.title">使用教學</a>
             </div>
-            <nav class="hero-journey" aria-label="Tool48 quick path">
-                <a class="journey-chip" href="#dashboard">
-                    <span class="journey-icon journey-icon-dashboard" aria-hidden="true"></span>
-                    <b data-i18n="dashboard.eyebrow">保存預覽</b>
-                </a>
-                <a class="journey-chip" href="#timeline">
-                    <span class="journey-icon journey-icon-flow" aria-hidden="true"></span>
-                    <b data-i18n="timeline.eyebrow">流程</b>
-                </a>
-                <a class="journey-chip" href="#tools">
-                    <span class="journey-icon journey-icon-tools" aria-hidden="true"></span>
-                    <b data-i18n="nav.tools">工具</b>
-                </a>
-            </nav>
         </div>
+        <img class="theater" src="assets/img/theater.svg" width="600" height="300" alt="" fetchpriority="high">
+    </section>
 
-        <aside id="tools" class="hero-panel" aria-label="Quick tool links">
+    <section id="tools" aria-labelledby="tools-heading">
+        <div class="tools-heading">
+            <h2 id="tools-heading" data-i18n="home.eyebrow">今天想做甚麼？</h2>
+            <small data-i18n="home.heroKicker">所有工具均可免登入使用</small>
+        </div>
+        <div class="hero-panel">
             <div class="tool-links" data-quick-tools></div>
-            <a href="/game" class="arcade-link"><svg class="pad-icon" viewBox="0 0 84 64" aria-hidden="true"><path d="M10 22C13 11 22 8 31 12Q42 16 53 12C62 8 71 11 74 22L81 49Q82 61 70 60L55 49H29L14 60Q2 61 3 49Z" fill="#8ac7ff" stroke="#24335b" stroke-width="4"/><path d="M12 20C15 9 23 7 32 10Q42 14 52 10C61 7 69 9 72 20L79 43Q79 54 70 53L56 43H28L14 53Q5 54 5 43Z" fill="#fff" stroke="#24335b" stroke-width="4"/><path d="M16 28h16m-8-8v16" stroke="#25345d" stroke-width="6" stroke-linecap="round"/><circle cx="55" cy="31" r="5" fill="#ff588c"/><circle cx="65" cy="23" r="5" fill="#ffb42e"/><path d="M39 5V1h18" fill="none" stroke="#24335b" stroke-width="3.5"/></svg><span><small>TOOL48 ARCADE</small><strong data-i18n="arcade.title">遊戲</strong></span><span class="arcade-samples"><img src="assets/img/games/fanquest.webp" alt=""><img src="assets/img/games/songquiz.webp" alt=""><img src="assets/img/games/hiyukani.webp" alt=""></span><span class="arc-arrow" aria-hidden="true">›</span></a>
-        </aside>
+            <a href="/game" class="arcade-link quick-tool quick-tool-arcade">
+                <span class="quick-icon" aria-hidden="true"><svg class="pad-icon" viewBox="0 0 84 64" aria-hidden="true"><path d="M10 22C13 11 22 8 31 12Q42 16 53 12C62 8 71 11 74 22L81 49Q82 61 70 60L55 49H29L14 60Q2 61 3 49Z" fill="#8ac7ff" stroke="#24335b" stroke-width="4"/><path d="M12 20C15 9 23 7 32 10Q42 14 52 10C61 7 69 9 72 20L79 43Q79 54 70 53L56 43H28L14 53Q5 54 5 43Z" fill="#fff" stroke="#24335b" stroke-width="4"/><path d="M16 28h16m-8-8v16" stroke="#25345d" stroke-width="6" stroke-linecap="round"/><circle cx="55" cy="31" r="5" fill="#ff588c"/><circle cx="65" cy="23" r="5" fill="#ffb42e"/><path d="M39 5V1h18" fill="none" stroke="#24335b" stroke-width="3.5"/></svg></span>
+                <span class="quick-copy">
+                    <strong data-i18n="arcade.title">遊戲</strong>
+                    <small data-i18n="home.chooseGame">選一款遊戲</small>
+                </span>
+                <span class="quick-entry-icon" aria-hidden="true"></span>
+            </a>
+        </div>
+        <nav class="hero-journey" aria-label="Tool48">
+            <a class="journey-chip" href="#timeline">
+                <span class="journey-icon journey-icon-flow" aria-hidden="true"></span>
+                <b data-i18n="timeline.title">按情境選工具</b>
+            </a>
+            <a class="journey-chip" href="#dashboard">
+                <span class="journey-icon journey-icon-dashboard" aria-hidden="true"></span>
+                <b data-i18n="dashboard.eyebrow">保存預覽</b>
+            </a>
+            <a class="journey-chip" href="updates.html">
+                <span class="journey-icon journey-icon-updates" aria-hidden="true"></span>
+                <b data-i18n="updates.title">更新日記</b>
+            </a>
+        </nav>
+    </section>
+
+    <section id="timeline" class="timeline-section">
+        <div class="section-head compact-head">
+            <p class="eyebrow" data-i18n="timeline.eyebrow">流程</p>
+            <h2 data-i18n="timeline.title">按情境選工具</h2>
+            <p data-i18n="timeline.lead">按下各個階段，查看當天用得上的工具。</p>
+        </div>
+        <ol class="timeline-list" data-timeline></ol>
     </section>
 
     <section class="home-guides" id="guides">
@@ -141,15 +163,6 @@
         </div>
         <p class="dashboard-status" data-dashboard-status data-i18n="dashboard.loggedOut">登入 Tool48 Account 後，這裡會顯示你已保存的資料摘要。</p>
         <div class="dashboard-grid" data-dashboard-cards></div>
-    </section>
-
-    <section id="timeline" class="timeline-section">
-        <div class="section-head compact-head">
-            <p class="eyebrow" data-i18n="timeline.eyebrow">流程</p>
-            <h2 data-i18n="timeline.title">按情境選工具</h2>
-            <p data-i18n="timeline.lead">用簡單流程搵入口；日後新增工具都可以放入同一條路徑。</p>
-        </div>
-        <ol class="timeline-list" data-timeline></ol>
     </section>
 
     <section class="notice-box">
@@ -196,7 +209,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="assets/js/core.js?v=20260703d" defer></script>
     <script src="tool48-security.js?v=20260706-security" defer></script>
-    <script src="assets/js/app.js?v=20261219arcade" defer></script>
+    <script src="assets/js/app.js?v=20261219stage" defer></script>
     <script src="tool48-install.js?v=20260706-security" defer></script>
 </body>
 </html>

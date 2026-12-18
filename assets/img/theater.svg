@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" fill="none">
+<title>Tool48</title>
+<defs>
+ <linearGradient id="stage" x2="0" y2="1"><stop stop-color="#2c286b"/><stop offset=".58" stop-color="#7651bc"/><stop offset="1" stop-color="#ff8bc1"/></linearGradient>
+ <linearGradient id="spot" x2="0" y2="1"><stop stop-color="#ffffdf"/><stop offset="1" stop-color="#fff5d7" stop-opacity="0"/></linearGradient>
+ <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#ff9cbb"/><stop offset=".5" stop-color="#ff4d93"/><stop offset="1" stop-color="#d82d78"/></linearGradient>
+ <linearGradient id="heart" x2=".3" y2="1"><stop stop-color="#ffa1c0"/><stop offset=".48" stop-color="#ff5493"/><stop offset="1" stop-color="#e32a73"/></linearGradient>
+ <linearGradient id="side"><stop stop-color="#a92f74"/><stop offset=".28" stop-color="#fd4987"/><stop offset=".5" stop-color="#ff8aae"/><stop offset=".74" stop-color="#de3377"/><stop offset="1" stop-color="#bd2a70"/></linearGradient>
+ <path id="star" d="M0-18Q2-2 15 0Q2 2 0 18Q-2 2-15 0Q-2-2 0-18Z"/>
+ <path id="love" d="M0 66C-19 54-87 16-87-28C-87-77-29-87 0-53C29-87 87-77 87-28C87 16 19 54 0 66Z"/>
+ <g id="wing" stroke="#462957" stroke-width="3.5" stroke-linejoin="round">
+  <path d="M107 282V64H197Q195 145 151 176Q173 206 177 276Z" fill="url(#side)"/>
+  <path d="M108 269q0-69 30-94c-39-6-45-73-47-109h80q3 82-33 109 26 40 18 94" fill="url(#roof)"/>
+  <path d="M115 75q0 63 23 88m8-77q6 28-2 53m-13 54q-9 25-8 68m17-58 3 27" stroke="#a52466" stroke-width="5" stroke-linecap="round"/>
+  <path d="M112 164q28 11 50-1l3 14q-17 15-55 1Z" fill="#ffcd58"/>
+  <path d="M128 171v22l-6 14h13l-3-16v-20" fill="#ffda76" stroke-width="2.5"/>
+  <path d="M100 62H311Q284 113 227 89Q148 146 100 62Z" fill="url(#roof)"/>
+  <path d="M118 76q44 49 109 6 32 20 69-1" stroke="#ffce79"/>
+  <path d="M221 67q-45 33-81 10" stroke="#d12b70" stroke-width="6" stroke-linecap="round"/>
+ </g>
+ <g id="beam">
+  <path d="M-11 0h22L54 190H-54Z" fill="url(#spot)" opacity=".64"/>
+  <path d="M-13-18h26L16 0h-32Z" stroke="#2b214f" fill="#584084" stroke-width="3"/>
+  <ellipse rx="14" ry="5" fill="#fff8bd"/>
+ </g>
+ <g id="sky">
+  <use href="#star" x="81" y="96" fill="#fff9e9"/>
+  <use href="#star" x="64" y="164" fill="#ffe45d" stroke="#794362" stroke-width="2.8"/>
+  <use href="#star" x="148" y="27" fill="#fff"/>
+  <path d="m57 47 17 6-4 13-15-5Z" fill="#ff77ac"/>
+  <path d="M98 12l8 18M50 101l-5 9" stroke="#9589f3" stroke-width="8"/>
+  <path d="M8 226q53-10 46-29-4-11-18-1t12 34q20 14 21 29" stroke="#ff8fb8" stroke-width="5"/>
+ </g>
+ <g id="glow">
+  <rect x="-8" y="-68" width="16" height="66" rx="6" fill="currentColor" stroke="#392f65" stroke-width="3"/>
+  <path d="M-2-60v49" stroke="white" stroke-width="3.5" stroke-linecap="round" opacity=".78"/>
+  <rect x="-7" y="-6" width="14" height="23" rx="3" fill="#ffe3b4" stroke="#392f65" stroke-width="3"/>
+ </g>
+ <g id="crowd">
+  <path d="M0 316v-33q11-14 27 0c-2-24 33-35 46-11 5-22 36-24 44 0 5-29 33-29 42-6 6-21 37-25 46 1 11-21 35-16 39 0q18-17 36 5 15-20 32-1v45Z"/>
+ </g>
+</defs>
+<use href="#sky"/><use href="#sky" transform="translate(624 0) scale(-1 1)"/>
+<g transform="translate(12 0)">
+ <path d="M103 273V64H497V273Z" fill="url(#stage)" stroke="#412a68" stroke-width="5"/>
+ <path d="M181 87l66 184m172-184-66 184M300 86v181" stroke="#d4bcff" stroke-opacity=".22" stroke-width="9"/>
+ <use href="#beam" transform="translate(193 102) rotate(-33)"/>
+ <use href="#beam" transform="translate(407 102) rotate(33)"/>
+ <use href="#beam" transform="translate(248 92) rotate(26)"/>
+ <use href="#beam" transform="translate(352 92) rotate(-26)"/>
+ <path d="M103 235H497L541 293H59Z" fill="#9b83fa" stroke="#462957" stroke-width="4"/>
+ <path d="M134 240H466M122 253H478M104 269H496" stroke="#fff2f7" stroke-dasharray="14 6" stroke-width="4"/>
+ <use href="#wing"/><use href="#wing" transform="translate(600 0) scale(-1 1)"/>
+ <g stroke="#462957" stroke-linejoin="round">
+  <path d="M80 75V42H175Q300-30 425 42H520V75Z" fill="#ffb560" stroke-width="4.5"/>
+  <path d="M89 67V50H178Q300-18 422 50H511V67Z" fill="#6b3669" stroke-width="3"/>
+  <path d="M92 59H181Q300-8 419 59H508" stroke="#fff8ae" stroke-linecap="round" stroke-dasharray=".1 15" stroke-width="8"/>
+  <path d="M229 49H371L379 83H221Z" fill="url(#roof)" stroke-width="3.5"/>
+  <path d="M233 77H367" stroke="#ffed9b" stroke-width="3"/>
+ </g>
+ <text x="300" y="70" fill="white" font-family="Arial,sans-serif" letter-spacing="2" font-weight="900" font-size="19" text-anchor="middle">TOOL48</text>
+ <g transform="translate(300 170) rotate(-7) scale(.87)" stroke-linejoin="round">
+  <use href="#love" y="6" fill="#ab2b72" stroke="#3c265e" stroke-width="17"/>
+  <use href="#love" fill="url(#heart)" stroke="#ffca64" stroke-width="13"/>
+  <use href="#love" stroke="#fffad4" stroke-dasharray=".2 14" stroke-linecap="round" stroke-width="6"/>
+  <path d="M-71-29q2-21 22-24" stroke="white" opacity=".78" stroke-linecap="round" stroke-width="8"/>
+  <g fill="white" fill-rule="evenodd" transform="translate(0 -11)">
+   <path d="M-6-27v31h7v11h-7v12h-14V15h-25V4l22-31Zm-14 31v-18L-32 4Zm45-32C2-28 0-10 11-2-3 6 2 29 25 29S53 6 39-2C50-10 48-28 25-28Zm0 10a6 6 0 1 1 0 12 6 6 0 1 1 0-12Zm0 22a7 7 0 1 1 0 14 7 7 0 1 1 0-14Z" stroke="#bc256b" paint-order="stroke" stroke-width="5"/>
+   </g>
+ </g>
+ <g fill="#fff5af"><use href="#star" x="191" y="158"/><use href="#star" x="394" y="193"/><use href="#star" x="338" y="223" transform="translate(137 92) scale(.51)"/><use href="#star" x="406" y="130" transform="translate(121 39) scale(.7)"/></g>
+ <g fill="#6a418c"><use href="#crowd"/><use href="#crowd" transform="translate(600 0) scale(-1 1)"/></g>
+ <use href="#glow" color="#ff76ae" transform="translate(74 282) rotate(-22)"/>
+ <use href="#glow" color="#ffdf4b" transform="translate(133 276) rotate(23) scale(.68)"/>
+ <use href="#glow" color="#4be1f7" transform="translate(201 284) rotate(-12) scale(.95)"/>
+ <use href="#glow" color="#fc77b3" transform="translate(265 282) rotate(14) scale(.62)"/>
+ <use href="#glow" color="#5aeacd" transform="translate(324 287) rotate(-21) scale(.68)"/>
+ <use href="#glow" color="#ffda4f" transform="translate(411 288) rotate(18)"/>
+ <use href="#glow" color="#72ccff" transform="translate(477 279) rotate(-12) scale(.78)"/>
+ <use href="#glow" color="#ff72aa" transform="translate(519 272) rotate(22) scale(1.15)"/>
+ <g fill="#312853" transform="translate(0 16)"><use href="#crowd"/><use href="#crowd" transform="translate(600 0) scale(-1 1)"/></g>
+</g></svg>

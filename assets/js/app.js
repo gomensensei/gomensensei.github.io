@@ -110,7 +110,7 @@
     }
 
     async function init() {
-        langs = await fetchJsonSafe("assets/data/langs.json?v=20261219arcade", {});
+        langs = await fetchJsonSafe("assets/data/langs.json?v=20261219stage", {});
 
         if (!langs[DEFAULT_LANG] && document.getElementById("book")) {
             document.querySelector(".book-error").hidden = false;
@@ -142,6 +142,12 @@
             navToggle.addEventListener("click", () => {
                 const isOpen = siteNav.classList.toggle("is-open");
                 navToggle.setAttribute("aria-expanded", String(isOpen));
+            });
+            siteNav.addEventListener("click", event => {
+                if (event.target.closest("a") && siteNav.classList.contains("is-open")) {
+                    siteNav.classList.remove("is-open");
+                    navToggle.setAttribute("aria-expanded", "false");
+                }
             });
         }
 
@@ -278,11 +284,9 @@
 
         root.innerHTML = data.tools.filter(tool => tool.visual !== "game").map((tool) => `
             <a class="quick-tool quick-tool-${escapeHtml(tool.visual || "default")}" href="${escapeHtml(tool.url)}" aria-label="${escapeHtml(data.common.open)} ${escapeHtml(tool.name)}">
-                <span class="quick-icon tool-visual tool-visual-${escapeHtml(tool.visual || "default")}" aria-hidden="true">
-                    <i></i><i></i><i></i><i></i><i></i><i></i>
-                </span>
+                <img class="quick-icon" src="assets/img/stage-${escapeHtml(tool.visual)}.svg" alt="" width="144" height="120">
                 <span class="quick-copy">
-                    <strong>${escapeHtml(tool.shortName || tool.name)}</strong>
+                    <strong>${escapeHtml(tool.name)}</strong>
                     <small>${escapeHtml(tool.label)}</small>
                 </span>
                 <span class="quick-entry-icon" aria-hidden="true"></span>
