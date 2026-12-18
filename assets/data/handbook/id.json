@@ -489,6 +489,7 @@
     }
   },
   "entries": [
+    {"date":"2026-12-19","tools":["hub"],"text":"Panduan, catatan pembaruan, dan halaman privasi kini memakai menu yang sama dengan beranda. Pilih topik panduan, saring catatan menurut alat dan bulan, atau langsung buka bagian privasi yang diinginkan."},
     {
       "date": "2026-12-19",
       "tools": [

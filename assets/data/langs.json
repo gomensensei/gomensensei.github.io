@@ -186,6 +186,7 @@
     "privacy": {
       "eyebrow": "關於 / 私隱 / 免責",
       "title": "私隱與說明",
+      "sections": {"0":"關於 Tool48","2":"本機儲存與網站分析","4":"帳戶與公開統計","7":"聯絡與資料查詢"},
       "body": [
         "Tool48 是非官方粉絲工具入口，用於資料整理、個人記錄、粉絲創作與活動前後參考。",
         "本網站與 AKB48、DH、劇場、主辦單位、票務平台或其他官方組織無關；正式資訊請以官方公告為準。",
@@ -442,6 +443,7 @@
     "privacy": {
       "eyebrow": "关于 / 隐私 / 免责声明",
       "title": "隐私与说明",
+      "sections": {"0":"关于 Tool48","2":"本地存储与网站分析","4":"账户与公开统计","7":"联系与数据查询"},
       "body": [
         "Tool48 是非官方粉丝工具入口，用于资料整理、个人记录、粉丝创作与活动前后参考。",
         "本网站与 AKB48、DH、剧场、主办单位、票务平台或其他官方组织无关；正式信息请以官方公告为准。",
@@ -698,6 +700,7 @@
     "privacy": {
       "eyebrow": "About / Privacy / Disclaimer",
       "title": "Privacy & Notes",
+      "sections": {"0":"About Tool48","2":"Local storage and analytics","4":"Accounts and public statistics","7":"Contact and data requests"},
       "body": [
         "Tool48 is an unofficial fan tools hub for information organisation, personal records, fan creation, and event reference.",
         "This site is not affiliated with AKB48, DH, theaters, organisers, ticketing platforms, or any official organisation. Official announcements should be treated as authoritative.",
@@ -954,6 +957,7 @@
     "privacy": {
       "eyebrow": "概要 / プライバシー / 免責",
       "title": "プライバシーと説明",
+      "sections": {"0":"Tool48 について","2":"端末への保存とアクセス解析","4":"アカウントと公開統計","7":"お問い合わせ・データの修正"},
       "body": [
         "Tool48 は情報整理、個人記録、ファン創作、イベント前後の参考を目的とした非公式ファンツール入口です。",
         "本サイトは AKB48、DH、劇場、主催者、チケットサービス、その他の公式組織とは関係ありません。正式情報は公式発表を確認してください。",
@@ -1210,6 +1214,7 @@
     "privacy": {
       "eyebrow": "소개 / 개인정보 / 면책",
       "title": "개인정보와 안내",
+      "sections": {"0":"Tool48 소개","2":"기기 저장 및 이용 분석","4":"계정과 공개 통계","7":"문의 및 데이터 요청"},
       "body": [
         "Tool48은 정보 정리, 개인 기록, 팬 창작, 이벤트 전후 참고를 위한 비공식 팬 도구 허브입니다.",
         "이 사이트는 AKB48, DH, 극장, 주최자, 티켓 플랫폼 또는 기타 공식 조직과 관련이 없습니다. 공식 정보는 공식 공지를 확인해 주세요.",
@@ -1466,6 +1471,7 @@
     "privacy": {
       "eyebrow": "เกี่ยวกับ / ความเป็นส่วนตัว / ข้อจำกัดความรับผิด",
       "title": "ความเป็นส่วนตัวและคำอธิบาย",
+      "sections": {"0":"เกี่ยวกับ Tool48","2":"การจัดเก็บในอุปกรณ์และการวิเคราะห์","4":"บัญชีและสถิติสาธารณะ","7":"ติดต่อและส่งคำขอเกี่ยวกับข้อมูล"},
       "body": [
         "Tool48 เป็นศูนย์รวมเครื่องมือแฟนแบบไม่เป็นทางการ สำหรับจัดระเบียบข้อมูล บันทึกส่วนตัว งานสร้างสรรค์ของแฟน และอ้างอิงก่อนหรือหลังอีเวนต์",
         "เว็บไซต์นี้ไม่เกี่ยวข้องกับ AKB48, DH, โรงละคร, ผู้จัดงาน, แพลตฟอร์มตั๋ว หรือองค์กรทางการใด ๆ โปรดอ้างอิงประกาศทางการเป็นหลัก",
@@ -1722,6 +1728,7 @@
     "privacy": {
       "eyebrow": "Tentang / Privasi / Disclaimer",
       "title": "Privasi & Catatan",
+      "sections": {"0":"Tentang Tool48","2":"Penyimpanan lokal dan analitik","4":"Akun dan statistik publik","7":"Kontak dan permintaan data"},
       "body": [
         "Tool48 adalah hub alat fan tidak resmi untuk mengatur informasi, catatan pribadi, kreasi fan, dan referensi sebelum atau sesudah event.",
         "Situs ini tidak berafiliasi dengan AKB48, DH, teater, penyelenggara, platform tiket, atau organisasi resmi lain. Informasi resmi harus mengikuti pengumuman resmi.",

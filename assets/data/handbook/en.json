@@ -489,6 +489,7 @@
     }
   },
   "entries": [
+    {"date":"2026-12-19","tools":["hub"],"text":"The guide, update diary and privacy pages now share the homepage menu. Browse lessons by topic, filter updates by tool and month, or jump to a section in the privacy notes."},
     {
       "date": "2026-12-19",
       "tools": [

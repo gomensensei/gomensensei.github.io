@@ -110,7 +110,7 @@
     }
 
     async function init() {
-        langs = await fetchJsonSafe("assets/data/langs.json?v=20261219stage", {});
+        langs = await fetchJsonSafe("assets/data/langs.json?v=20261219pages", {});
 
         if (!langs[DEFAULT_LANG] && document.getElementById("book")) {
             document.querySelector(".book-error").hidden = false;
@@ -120,6 +120,10 @@
         bindEvents();
         applyLanguage(currentLang);
         initHubAccount();
+        if (location.hash === "#account") openAccountPopover();
+        if (/^#privacy-\d+$/.test(location.hash)) {
+            document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:"instant"});
+        }
 
         if (typeof initSpatialGlass === "function") initSpatialGlass();
     }
@@ -738,7 +742,26 @@
     function renderBodyList(pageData) {
         const root = document.querySelector("[data-body-list]");
         if (!root || !Array.isArray(pageData?.body)) return;
-        root.innerHTML = pageData.body.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("");
+        const index = document.querySelector("[data-policy-index]");
+        const paragraphs = (items) => items.map(text => `<p>${escapeHtml(text)}</p>`).join("");
+        if (!index || !pageData.sections) {
+            root.innerHTML = paragraphs(pageData.body);
+            return;
+        }
+
+        // Each heading starts at the corresponding paragraph in the original policy.
+        const sections = Object.entries(pageData.sections);
+        const id = start => "privacy-" + Number(start);
+        index.innerHTML = sections.map(([start, title]) =>
+            `<a href="#${id(start)}">${escapeHtml(title)}</a>`
+        ).join("");
+        root.innerHTML = sections.map(([start, title], i) => {
+            const end = sections[i + 1]?.[0] ?? pageData.body.length;
+            return `<section id="${id(start)}">
+                <h2>${escapeHtml(title)}</h2>
+                ${paragraphs(pageData.body.slice(start, end))}
+            </section>`;
+        }).join("");
     }
 
     function escapeHtml(value) {

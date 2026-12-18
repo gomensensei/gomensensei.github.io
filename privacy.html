@@ -13,70 +13,95 @@
     <meta property="og:title" content="Tool48">
     <meta property="og:description" content="Tool48 privacy: no login required; optional cloud save and anonymous public stats only by choice.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://gomensensei.github.io/privacy.html">
-    <meta property="og:image" content="https://gomensensei.github.io/assets/img/og-image.png">
+    <meta property="og:url" content="https://tool48.com/privacy.html">
+    <meta property="og:image" content="https://tool48.com/assets/img/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Tool48">
     <meta name="twitter:description" content="Tool48 privacy: no login required; optional cloud save and anonymous public stats only by choice.">
-    <meta name="twitter:image" content="https://gomensensei.github.io/assets/img/og-image.png">
+    <meta name="twitter:image" content="https://tool48.com/assets/img/og-image.png">
+    <link rel="canonical" href="https://tool48.com/privacy.html">
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/css/core.css?v=20260703d">
     <link rel="stylesheet" href="assets/css/app.css?v=20260703d">
+    <link rel="stylesheet" href="assets/css/handbook.css?v=20261219pages">
     <link rel="stylesheet" href="tool48-install.css?v=20260706-security">
+    <link rel="stylesheet" href="assets/css/stage.css?v=20261219">
+    <link rel="stylesheet" href="assets/css/pages.css?v=20261219pages">
 </head>
 <body class="native-feel">
-    <a href="#main" class="skip-link">Skip to content</a>
+    <a href="#main" class="skip-link" data-i18n="handbook.skip">跳至內容</a>
 
 <header class="top-shell">
-    <a class="brand-lockup" href="index.html" aria-label="Tool48">
+    <a class="brand-lockup" href="/" aria-label="Tool48">
         <span class="brand-mark">48</span>
         <span class="brand-text">
             <strong data-i18n="siteName">Tool48</strong>
             <small data-i18n="tagline">粉絲工具入口</small>
         </span>
     </a>
-    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="siteNav">
+
+    <button class="nav-toggle" type="button" data-i18n-aria="handbook.menu" aria-label="選單" aria-expanded="false" aria-controls="siteNav">
         <span></span><span></span><span></span>
     </button>
-    <nav id="siteNav" class="site-nav" aria-label="Primary navigation">
-        <a href="index.html" data-nav="home" data-i18n="nav.home">首頁</a>
-        <a href="index.html#timeline" data-i18n="nav.timeline">使用流程</a>
-        <a href="index.html#tools" data-i18n="nav.tools">工具</a>
+
+    <nav id="siteNav" class="site-nav" data-i18n-aria="handbook.menu" aria-label="選單">
+        <a href="/" data-nav="home" data-i18n="nav.home">首頁</a>
+        <a href="/#timeline" data-i18n="nav.timeline">使用流程</a>
+        <a href="/#tools" data-i18n="nav.tools">工具</a>
+        <a href="/game" data-nav="arcade" data-i18n="arcade.title">遊戲</a>
+        <a href="guide.html" data-nav="guide" data-i18n="guide.title">使用教學</a>
+        <a href="updates.html" data-nav="updates" data-i18n="updates.title">更新日記</a>
         <a href="privacy.html" data-nav="privacy" data-i18n="nav.privacy">私隱與說明</a>
-        <a href="index.html#contact" data-i18n="nav.contact">聯絡</a>
+        <a href="/#contact" data-i18n="nav.contact">聯絡</a>
     </nav>
-    <label class="lang-wrap">
-        <span class="sr-only" data-i18n="common.language">語言</span>
-        <select id="langSelect" aria-label="Language">
-            <option value="zh-HK">繁體中文</option>
-            <option value="zh-Hans">簡體中文</option>
-            <option value="en">English</option>
-            <option value="ja">日本語</option>
-            <option value="ko">한국어</option>
-            <option value="th">ไทย</option>
-            <option value="id">Indonesia</option>
-        </select>
-    </label>
+
+    <div class="hub-actions">
+        <label class="lang-wrap">
+            <span class="sr-only" data-i18n="common.language">語言</span>
+            <select id="langSelect" data-i18n-aria="common.language" aria-label="Language">
+                <option value="zh-HK">繁體中文</option>
+                <option value="zh-Hans">簡體中文</option>
+                <option value="en">English</option>
+                <option value="ja">日本語</option>
+                <option value="ko">한국어</option>
+                <option value="th">ไทย</option>
+                <option value="id">Indonesia</option>
+            </select>
+        </label>
+        <a href="/#account" class="account-toggle">
+            <span class="account-icon" aria-hidden="true"></span>
+            <span data-i18n="account.navGuest">帳號</span>
+        </a>
+    </div>
 </header>
 
-<main id="main" class="page-shell narrow">
-    <section class="page-title">
-        <p class="eyebrow" data-i18n="privacy.eyebrow">關於 / 私隱 / 免責</p>
-        <h1 data-page-title>私隱與說明</h1>
-    </section>
-    <section class="content-panel body-copy" data-body-list></section>
+<main id="main" class="page-shell book-shell">
+    <header class="book-intro">
+        <div>
+            <p class="show-label" lang="en">Tool48 <span aria-hidden="true">★</span> Privacy</p>
+            <h1 data-i18n="privacy.title">私隱與說明</h1>
+            <p class="book-lead" data-i18n="privacy.eyebrow"></p>
+        </div>
+        <img src="assets/img/stage-privacy.svg" width="152" height="120" alt="">
+    </header>
+    <div class="privacy-layout">
+        <nav class="policy-index" data-policy-index data-i18n-aria="privacy.title"></nav>
+        <div class="policy-copy body-copy" data-body-list></div>
+    </div>
 </main>
 
 <footer class="footer-shell">
     <div class="footer-copy">
-        <strong data-i18n="siteName">Tool48</strong>
+        <p class="copyright" data-i18n="common.copyright">本非官方粉絲網站由粉絲 ゴメン先生(gomensensei) 製作。圖片及相關素材版權屬於 AKB48 與 DH Co., Ltd.</p>
         <p class="privacy-promise" data-i18n="common.privacyPromise">未經你同意，不會公開你的資料。</p>
     </div>
-    <div class="footer-links footer-nav">
-        <a href="index.html" data-i18n="nav.home">首頁</a>
-        <a href="index.html#tools" data-i18n="nav.tools">工具</a>
+    <nav class="footer-links footer-nav" data-i18n-aria="handbook.menu">
+        <a href="/" data-i18n="nav.home">首頁</a>
+        <a href="/#tools" data-i18n="nav.tools">工具</a>
+        <a href="guide.html" data-i18n="guide.title">使用教學</a>
+        <a href="updates.html" data-i18n="updates.title">更新日記</a>
         <a href="privacy.html" data-i18n="nav.privacy">私隱與說明</a>
-    </div>
+    </nav>
     <div class="footer-links footer-actions">
         <a href="https://x.com/sorrysir_gomen" target="_blank" rel="noopener">
             <span class="footer-link-icon footer-link-icon-bug" aria-hidden="true"></span>
@@ -87,11 +112,10 @@
             <span data-i18n="common.donate">捐款支持</span>
         </a>
     </div>
-    <p class="copyright" data-i18n="common.copyright">本非官方粉絲網站由粉絲 ゴメン先生(gomensensei) 製作。圖片及相關素材版權屬於 AKB48 與 DH Co., Ltd.</p>
 </footer>
 
     <script src="assets/js/core.js?v=20260703d" defer></script>
-    <script src="assets/js/app.js?v=20260703d" defer></script>
+    <script src="assets/js/app.js?v=20261219pages" defer></script>
     <script src="tool48-install.js?v=20260706-security" defer></script>
 </body>
 </html>

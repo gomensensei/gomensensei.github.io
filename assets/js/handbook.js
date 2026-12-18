@@ -56,7 +56,7 @@
         try {
             let data = cache.get(detail.lang);
             if (!data) {
-                const res = await fetch("assets/data/handbook/" + detail.lang + ".json?v=20261219stage");
+                const res = await fetch("assets/data/handbook/" + detail.lang + ".json?v=20261219pages");
                 if (!res.ok) throw new Error(String(res.status));
                 data = await res.json();
                 cache.set(detail.lang,data);
@@ -93,8 +93,9 @@
         }));
         const nav = el("nav","lesson-links");
         nav.setAttribute("aria-label",w("lesson"));
+        const lessonTitle = c => term(c.title).replace(/^--\s*|\s*--$/g, "");
         chapters.forEach(c => {
-            const a = link("lesson-link",term(c.title),urlWith({tool:tool.id,lesson:c.id,step:null,part:null}));
+            const a = link("lesson-link",lessonTitle(c),urlWith({tool:tool.id,lesson:c.id,step:null,part:null}));
             if (c === chapter) a.setAttribute("aria-current","page");
             a.addEventListener("click",ev=>{
                 if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
@@ -110,12 +111,19 @@
         aside.append(el("h2","index-title",w("lesson")),nav);
         const article = el("article","lesson-sheet");
         const head = el("div","lesson-top");
-        const heading = el("h2","lesson-heading",term(chapter.title));
+        const heading = el("h2","lesson-heading",lessonTitle(chapter));
         heading.tabIndex = -1;
         head.append(el("p","tool-name",tool.name),heading);
         const groups = guideSections[tool.id][chapter.id];
         if (!groups.some(g => g[2] === chapter.intro)) head.append(el("p","lesson-intro",term(chapter.intro)));
         const launch = link("open-tool",w("open") + " ↗",tool.url);
+        const art = {penlight:"light",garapon:"garapon",seat:"seat",ticket:"ticket",mbti:"data"};
+        if (art[tool.id]) {
+            const icon = el("img","lesson-icon");
+            icon.alt = "";
+            icon.src = "assets/img/stage-" + art[tool.id] + ".svg";
+            head.prepend(icon);
+        }
         article.append(head);
         layout.append(aside,article);
         root.append(layout);
@@ -152,7 +160,11 @@
             const row=el("article","diary-entry");
             const time=el("time","",dates.format(date)); time.dateTime=e.date;
             const tags=el("div","diary-tags");
-            for(const k of e.tools) tags.append(link("diary-tag",names.get(k),urlWith({tool:k})));
+            for (const k of e.tools) {
+                const tag = link("diary-tag",names.get(k),urlWith({tool:k}));
+                tag.dataset.tool = k;
+                tags.append(tag);
+            }
             const content=el("div","diary-detail"); content.append(tags,el("p","",e.text));
             row.append(time,content); group.append(row);
         }
