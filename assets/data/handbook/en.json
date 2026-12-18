@@ -134,7 +134,7 @@
     "question": "When trading photocards in person,  I take the initiative to chat about my oshi's recent updates."
   },
   "labels": {
-    "hiyukani": {"lesson":"Catch the double V","start":"Start shooting","snap":"Time your shot","dino":"Dino time","save":"Save and share","one":"The scenery and outfit change each visit. Start shooting or try a practice shot under How to play.","two":"Tap the photo or shutter once when both hands form V signs. Gold stars mark the PERFECT window.","three":"Land five of eight shots to earn a transformation photo and three bonus shots. Snap when the dinosaur opens its jaws.","four":"Pick your favourite photo and save the scorecard. Attach the saved image when posting on X. Your album stays in this browser."},
+    "hiyukani": {"lesson":"Catch the double V","start":"Start shooting","snap":"Time your shot","dino":"Dino time","save":"Save and share","one":"The scenery and outfit change each visit. Start shooting or try a practice shot under How to play.","two":"Tap the photo or shutter once when both hands form V signs. Gold stars mark the PERFECT window.","three":"Land five of eight shots to earn a transformation photo and three bonus shots. Snap when the dinosaur opens its jaws.","four":"Choose a photo on the results screen or in Collection. In Safari on iPhone, tap “Hold to save”, then press and hold the full-size PNG to save it to Photos. On other devices, tap “Save image” to download it. Attach the image when posting on X. Your album stays in this browser."},
     "penlight": {
       "schedule_expand_btn": "Expand",
       "opt_schedule": "-- Load Latest Stage List --",
@@ -489,6 +489,13 @@
     }
   },
   "entries": [
+    {
+      "date": "2026-12-19",
+      "tools": [
+        "hiyukani"
+      ],
+      "text": "If you switch apps while choosing a song, the game stays paused when you return. If a background fails to load during a pause, you can retry and keep shooting. On smaller screens, we adjusted the layout to help music start and keep the shutter within reach in landscape. In Safari on iPhone, tap “Hold to save” for a scorecard or collection photo, then press and hold the image to save it to Photos."
+    },
     {"date":"2026-12-19","tools":["hub"],"text":"The guide, update diary and privacy pages now share the homepage menu. Browse lessons by topic, filter updates by tool and month, or jump to a section in the privacy notes."},
     {
       "date": "2026-12-19",

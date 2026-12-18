@@ -134,7 +134,7 @@
     "question": "Saat COD/tukar photocard,  saya yang lebih dulu mengajak ngobrol tentang update oshi."
   },
   "labels": {
-    "hiyukani": {"lesson":"Potret dua tanda V","start":"Mulai memotret","snap":"Saat yang tepat","dino":"Waktu dinosaurus","save":"Simpan dan bagikan","one":"Latar dan kostum di beranda dipilih secara acak. Mulai memotret atau coba latihan di menu cara bermain.","two":"Ketuk foto atau rana sekali saat kedua tangan membentuk huruf V. Bintang emas menandai waktu PERFECT.","three":"Berhasil memotret 5 dari 8 foto untuk mendapat foto transformasi dan 3 kesempatan tambahan. Bidik saat mulut dinosaurus terbuka.","four":"Pilih foto dan simpan gambar skor. Lampirkan gambar saat berbagi di X. Album tersimpan di peramban ini."},
+    "hiyukani": {"lesson":"Potret dua tanda V","start":"Mulai memotret","snap":"Saat yang tepat","dino":"Waktu dinosaurus","save":"Simpan dan bagikan","one":"Latar dan kostum di beranda dipilih secara acak. Mulai memotret atau coba latihan di menu cara bermain.","two":"Ketuk foto atau rana sekali saat kedua tangan membentuk huruf V. Bintang emas menandai waktu PERFECT.","three":"Berhasil memotret 5 dari 8 foto untuk mendapat foto transformasi dan 3 kesempatan tambahan. Bidik saat mulut dinosaurus terbuka.","four":"Pilih foto di halaman hasil atau koleksi. Di Safari pada iPhone, ketuk tombol simpan, lalu tekan dan tahan gambar PNG ukuran penuh untuk menyimpannya ke app Foto. Di perangkat lain, ketuk tombol simpan untuk mengunduhnya. Lampirkan gambar saat membagikannya di X. Album tersimpan di peramban ini."},
     "penlight": {
       "schedule_expand_btn": "Lihat semua",
       "opt_schedule": "-- Muat Daftar Stage Terbaru --",
@@ -489,6 +489,13 @@
     }
   },
   "entries": [
+    {
+      "date": "2026-12-19",
+      "tools": [
+        "hiyukani"
+      ],
+      "text": "Jika beralih aplikasi saat memilih lagu, gim tetap dijeda saat kembali. Jika gambar latar gagal dimuat selama jeda, coba lagi untuk melanjutkan pemotretan. Tata letak pada layar kecil disesuaikan agar pemutaran musik lebih lancar saat gim dimulai dan tombol rana mudah dijangkau dalam mode lanskap. Di Safari pada iPhone, ketuk tombol simpan pada gambar skor atau foto koleksi, lalu tekan dan tahan gambar yang muncul untuk menyimpannya ke app Foto."
+    },
     {"date":"2026-12-19","tools":["hub"],"text":"Panduan, catatan pembaruan, dan halaman privasi kini memakai menu yang sama dengan beranda. Pilih topik panduan, saring catatan menurut alat dan bulan, atau langsung buka bagian privasi yang diinginkan."},
     {
       "date": "2026-12-19",
