@@ -490,6 +490,15 @@
   },
   "entries": [
     {
+      "date": "2026-12-29",
+      "tools": [
+        "hub",
+        "quiz",
+        "hiyukani"
+      ],
+      "text": "Page views now include the song quiz and the crab claw challenge. Old links only count a visit to the final page after a redirect. Page URLs sent to analytics omit sharing details such as room codes."
+    },
+    {
       "date": "2026-12-19",
       "tools": [
         "hiyukani"

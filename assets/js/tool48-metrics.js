@@ -11,7 +11,10 @@
         'SI', 'SK'
     ]);
 
-    if (!ALLOWED_HOSTS.has(window.location.hostname)) {
+    // A second inclusion must not register a second config or click listener.
+    if (!ALLOWED_HOSTS.has(window.location.hostname) ||
+        window.Tool48Analytics?.measurementId === MEASUREMENT_ID ||
+        document.querySelector('meta[http-equiv="refresh" i]')) {
         return;
     }
 
@@ -62,7 +65,24 @@
         if (path.startsWith('/akb-mbti-with-wota/')) return 'mbti';
         if (path.startsWith('/akb_mini_games_2026/')) return 'mini_games';
         if (path.startsWith('/penlightlist/')) return 'penlight';
+        if (path === '/akb-song-quiz' || path.startsWith('/akb-song-quiz/')) return 'song_quiz';
+        if (path === '/hiyukanikani' || path.startsWith('/hiyukanikani/')) return 'hiyukanikani';
+        if (path === '/akbproducer' || path.startsWith('/akbproducer/')) return 'akbproducer';
+        if (path === '/akb-otaku-life' || path.startsWith('/akb-otaku-life/')) return 'akb_otaku_life';
         return 'hub';
+    }
+
+    // Shared links may contain room codes, leaderboard names or seat details.
+    // Keep the browser URL intact and pass only public navigation paths to GA.
+    function publicReferrer() {
+        if (!document.referrer) return '';
+        try {
+            const ref = new URL(document.referrer);
+            if (ref.protocol !== 'https:' && ref.protocol !== 'http:') return '';
+            return ref.origin + (ALLOWED_HOSTS.has(ref.hostname) ? ref.pathname : '/');
+        } catch (_error) {
+            return '';
+        }
     }
 
     function sanitize(value, fallback) {
@@ -79,12 +99,11 @@
         if (!(control instanceof HTMLAnchorElement)) return '';
         try {
             const target = new URL(control.href, window.location.href);
+            if (target.protocol !== 'https:' && target.protocol !== 'http:') return '';
             if (target.origin === window.location.origin) {
                 return target.pathname;
             }
-            return target.protocol === 'http:' || target.protocol === 'https:'
-                ? target.hostname
-                : target.protocol.replace(':', '');
+            return target.hostname;
         } catch (_error) {
             return '';
         }
@@ -118,7 +137,7 @@
         const control = origin.closest(
             'a, button, [role="button"], input[type="button"], input[type="submit"]'
         );
-        if (!control) return;
+        if (!control || control.closest('[data-analytics-ignore]')) return;
 
         window.gtag('event', 'tool_click', {
             tool_name: toolName(),
@@ -136,12 +155,21 @@
 
         window.gtag('js', new Date());
         window.gtag('set', {
+            page_location: window.location.origin + window.location.pathname,
+            page_referrer: publicReferrer(),
             tool_name: toolName(),
             tool_language: currentLanguage()
         });
         window.gtag('config', MEASUREMENT_ID, {
+            send_page_view: false,
             allow_google_signals: false,
             allow_ad_personalization_signals: false
+        });
+        // Provide the same tool details on the single page view and on clicks.
+        window.gtag('event', 'page_view', {
+            tool_name: toolName(),
+            tool_language: currentLanguage(),
+            page_path: window.location.pathname
         });
 
         const script = document.createElement('script');
