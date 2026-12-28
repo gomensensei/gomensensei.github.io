@@ -74,4 +74,17 @@ html[data-page="arcade"] body{background:radial-gradient(#a3bbdf61 1.1px,transpa
  .game-name h2{font-size:13px}
  .arc-play{display:none}
 }
+.g-hiyuka12{grid-column:1/-1}
+.g-hiyuka12 .game-name p{margin:9px 0 0;color:#515977;font:600 14px/1.5 system-ui,sans-serif}
+@media(min-width:601px){
+ .g-hiyuka12{display:grid;grid-template-columns:49% minmax(0,1fr);padding-bottom:7px;align-items:center}
+ .g-hiyuka12 .game-name{padding:12px clamp(12px,2vw,24px)}
+ .g-hiyuka12 .game-name h2{font-size:clamp(19px,2.5vw,26px);text-wrap:balance}
+}
+@media(max-width:600px){
+ .g-hiyuka12 .game-name{padding-inline:9px;align-items:center}
+ .g-hiyuka12 .game-name small{font-size:11px}
+ .g-hiyuka12 .game-name h2{font-size:17px}
+ .g-hiyuka12 .game-name p{display:none}
+}
 @media(prefers-reduced-motion:reduce){.arc-game,.arcade-link,.cover img,.arcade-samples img{transition:none}}

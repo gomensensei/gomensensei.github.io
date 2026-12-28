@@ -110,7 +110,7 @@
     }
 
     async function init() {
-        langs = await fetchJsonSafe("assets/data/langs.json?v=20261219pages", {});
+        langs = await fetchJsonSafe("assets/data/langs.json?v=20261229hiyuka12", {});
 
         if (!langs[DEFAULT_LANG] && document.getElementById("book")) {
             document.querySelector(".book-error").hidden = false;
@@ -205,6 +205,7 @@
         const guideTools = (data.tools || []).filter(tool => GUIDE_PATHS[tool.url])
             .map(tool => ({ ...tool, id: GUIDE_PATHS[tool.url] }));
         if (data.arcade) guideTools.push({id:"hiyukani", name:data.arcade.hiyukani, shortName:data.arcade.hiyukani, url:"/hiyukanikani/"});
+        if (page === "updates" && data.arcade?.hiyuka12) guideTools.push({id:"hiyuka12", name:data.arcade.hiyuka12, url:"/hiyuka12/"});
         const index = document.querySelector("[data-guide-index]");
         if (index) {
             index.setAttribute("aria-label", data.guide.title);
@@ -241,7 +242,7 @@
         document.title = pageTitle;
         if (title) title.textContent = pageTitle;
         const description = page === "arcade" && data.arcade
-            ? [data.arcade.choose, data.arcade.hiyukani, "AKB楽曲愛選手権", data.arcade.fanquest, data.arcade.mbti].join(" · ")
+            ? [data.arcade.choose, data.arcade.hiyuka12, data.arcade.hiyukani, "AKB楽曲愛選手権", data.arcade.fanquest, data.arcade.mbti].join(" · ")
             : data.meta.description;
         if (desc) desc.setAttribute("content", description);
 

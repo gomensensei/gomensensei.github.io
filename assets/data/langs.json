@@ -1,6 +1,6 @@
 {
   "zh-HK": {
-    "arcade": {"title":"遊戲","choose":"選一款遊戲","play":"開始遊戲","photo":"拍照挑戰","manage":"經營模擬","music":"音樂搶答","rpg":"角色扮演","mini":"小遊戲合集","personality":"性格測驗","hiyukani":"坂川陽香的蟹鉗大挑戰","fanquest":"粉絲入門挑戰","mbti":"粉絲 MBTI 測驗","fresh":"新作"},
+    "arcade": {"title":"遊戲","choose":"選一款遊戲","play":"開始遊戲","photo":"拍照挑戰","manage":"經營模擬","music":"音樂搶答","rpg":"角色扮演","mini":"小遊戲合集","personality":"性格測驗","hiyuka12":"坂川陽香的十二番勝負","anniversary":"20 歲 × 首次亮相 7 周年","hiyuka12Intro":"跟陽香一起挑戰十一人跳大繩、成員趣事配對和電台吐槽。","hiyukani":"坂川陽香的蟹鉗大挑戰","fanquest":"粉絲入門挑戰","mbti":"粉絲 MBTI 測驗","fresh":"新作"},
     "guide": {
       "title": "使用教學",
       "lead": "選擇工具或遊戲，逐步觀看操作示範。"
@@ -257,7 +257,7 @@
     }
   },
   "zh-Hans": {
-    "arcade": {"title":"游戏","choose":"选择游戏","play":"开始游戏","photo":"拍照挑战","manage":"经营模拟","music":"音乐抢答","rpg":"角色扮演","mini":"小游戏合集","personality":"性格测试","hiyukani":"坂川阳香的蟹钳大挑战","fanquest":"粉丝入门挑战","mbti":"粉丝 MBTI 测试","fresh":"新作"},
+    "arcade": {"title":"游戏","choose":"选择游戏","play":"开始游戏","photo":"拍照挑战","manage":"经营模拟","music":"音乐抢答","rpg":"角色扮演","mini":"小游戏合集","personality":"性格测试","hiyuka12":"坂川阳香的十二场挑战","anniversary":"20 岁 × 首次亮相 7 周年","hiyuka12Intro":"和阳香一起挑战十一人跳长绳、成员趣事配对和电台吐槽。","hiyukani":"坂川阳香的蟹钳大挑战","fanquest":"粉丝入门挑战","mbti":"粉丝 MBTI 测试","fresh":"新作"},
     "guide": {
       "title": "使用教程",
       "lead": "选择工具或游戏，逐步观看操作演示。"
@@ -514,7 +514,7 @@
     }
   },
   "en": {
-    "arcade": {"title":"Games","choose":"Choose a game","play":"Play","photo":"Photo challenge","manage":"Management sim","music":"Music quiz","rpg":"Fan life RPG","mini":"Mini games","personality":"Personality quiz","hiyukani":"Hiyuka’s Crab Snap Challenge","fanquest":"Fan Quest","mbti":"Fan MBTI Quiz","fresh":"New"},
+    "arcade": {"title":"Games","choose":"Choose a game","play":"Play","photo":"Photo challenge","manage":"Management sim","music":"Music quiz","rpg":"Fan life RPG","mini":"Mini games","personality":"Personality quiz","hiyuka12":"Hiyuka’s 12 Challenges","anniversary":"20th birthday × 7 years on stage","hiyuka12Intro":"Jump rope with 11 members, match nicknames to jokes and time Hiyuka’s radio comeback.","hiyukani":"Hiyuka’s Crab Snap Challenge","fanquest":"Fan Quest","mbti":"Fan MBTI Quiz","fresh":"New"},
     "guide": {
       "title": "How to use Tool48",
       "lead": "Pick a tool or game to watch its controls in action."
@@ -771,7 +771,7 @@
     }
   },
   "ja": {
-    "arcade": {"title":"ゲーム","choose":"ゲームを選ぼう","play":"プレイする","photo":"撮影チャレンジ","manage":"育成シミュレーション","music":"曲名クイズ","rpg":"推し活体験","mini":"ミニゲーム集","personality":"性格診断","hiyukani":"坂川陽香のカニカニチャレンジ","fanquest":"ファン入門チャレンジ","mbti":"ファン MBTI 診断","fresh":"新着"},
+    "arcade": {"title":"ゲーム","choose":"ゲームを選ぼう","play":"プレイする","photo":"撮影チャレンジ","manage":"育成シミュレーション","music":"曲名クイズ","rpg":"推し活体験","mini":"ミニゲーム集","personality":"性格診断","hiyuka12":"坂川陽香 ハタチの十二番勝負！","anniversary":"20歳 × お披露目7周年","hiyuka12Intro":"11人の大縄跳び、メンバーあるある、ラジオのツッコミに挑戦！","hiyukani":"坂川陽香のカニカニチャレンジ","fanquest":"ファン入門チャレンジ","mbti":"ファン MBTI 診断","fresh":"新着"},
     "guide": {
       "title": "使い方ガイド",
       "lead": "ツールやゲームを選ぶと、操作を順番に確認できます。"
@@ -1028,7 +1028,7 @@
     }
   },
   "ko": {
-    "arcade": {"title":"게임","choose":"게임을 선택하세요","play":"게임 시작","photo":"사진 촬영","manage":"육성 시뮬레이션","music":"음악 퀴즈","rpg":"팬 생활 RPG","mini":"미니 게임 모음","personality":"성격 테스트","hiyukani":"사카가와 히유카의 게 집게 챌린지","fanquest":"팬 입문 챌린지","mbti":"팬 MBTI 테스트","fresh":"신작"},
+    "arcade": {"title":"게임","choose":"게임을 선택하세요","play":"게임 시작","photo":"사진 촬영","manage":"육성 시뮬레이션","music":"음악 퀴즈","rpg":"팬 생활 RPG","mini":"미니 게임 모음","personality":"성격 테스트","hiyuka12":"사카가와 히유카의 12가지 도전","anniversary":"스무 번째 생일 × 첫 무대 7주년","hiyuka12Intro":"11명이 함께 줄을 넘고, 멤버별 특징을 맞히고, 라디오에서 재치 있게 받아쳐 보세요.","hiyukani":"사카가와 히유카의 게 집게 챌린지","fanquest":"팬 입문 챌린지","mbti":"팬 MBTI 테스트","fresh":"신작"},
     "guide": {
       "title": "이용 가이드",
       "lead": "도구나 게임을 골라 단계별 시연을 확인하세요."
@@ -1285,7 +1285,7 @@
     }
   },
   "th": {
-    "arcade": {"title":"เกม","choose":"เลือกเกม","play":"เล่นเกม","photo":"ถ่ายภาพ","manage":"บริหารวง","music":"ทายเพลง","rpg":"ชีวิตแฟนคลับ","mini":"รวมมินิเกม","personality":"ทดสอบบุคลิกภาพ","hiyukani":"ชาเลนจ์ก้ามปูของฮิยูกะ","fanquest":"ภารกิจแฟนคลับ","mbti":"MBTI แฟนคลับ","fresh":"ใหม่"},
+    "arcade": {"title":"เกม","choose":"เลือกเกม","play":"เล่นเกม","photo":"ถ่ายภาพ","manage":"บริหารวง","music":"ทายเพลง","rpg":"ชีวิตแฟนคลับ","mini":"รวมมินิเกม","personality":"ทดสอบบุคลิกภาพ","hiyuka12":"12 ด่านท้าทายของฮิยูกะ","anniversary":"อายุครบ 20 ปี × 7 ปีบนเวที","hiyuka12Intro":"กระโดดเชือกพร้อมกัน 11 คน จับคู่ชื่อเล่นกับมุก และจับจังหวะตบมุกในรายการวิทยุ","hiyukani":"ชาเลนจ์ก้ามปูของฮิยูกะ","fanquest":"ภารกิจแฟนคลับ","mbti":"MBTI แฟนคลับ","fresh":"ใหม่"},
     "guide": {
       "title": "คู่มือการใช้งาน",
       "lead": "เลือกเครื่องมือหรือเกมเพื่อดูวิธีใช้ทีละขั้น"
@@ -1542,7 +1542,7 @@
     }
   },
   "id": {
-    "arcade": {"title":"Gim","choose":"Pilih gim","play":"Main","photo":"Tantangan foto","manage":"Simulasi manajemen","music":"Kuis musik","rpg":"RPG penggemar","mini":"Kumpulan gim mini","personality":"Tes kepribadian","hiyukani":"Tantangan Capit Kepiting Hiyuka","fanquest":"Fan Quest","mbti":"Tes MBTI Penggemar","fresh":"Baru"},
+    "arcade": {"title":"Gim","choose":"Pilih gim","play":"Main","photo":"Tantangan foto","manage":"Simulasi manajemen","music":"Kuis musik","rpg":"RPG penggemar","mini":"Kumpulan gim mini","personality":"Tes kepribadian","hiyuka12":"12 Tantangan Hiyuka","anniversary":"Usia 20 tahun × 7 tahun di panggung","hiyuka12Intro":"Lompat tali bersama 11 anggota, cocokkan nama panggilan dengan lelucon, lalu balas candaan di radio.","hiyukani":"Tantangan Capit Kepiting Hiyuka","fanquest":"Fan Quest","mbti":"Tes MBTI Penggemar","fresh":"Baru"},
     "guide": {
       "title": "Panduan penggunaan",
       "lead": "Pilih alat atau permainan untuk melihat langkah penggunaannya."

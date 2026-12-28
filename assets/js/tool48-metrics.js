@@ -69,6 +69,7 @@
         if (path === '/hiyukanikani' || path.startsWith('/hiyukanikani/')) return 'hiyukanikani';
         if (path === '/akbproducer' || path.startsWith('/akbproducer/')) return 'akbproducer';
         if (path === '/akb-otaku-life' || path.startsWith('/akb-otaku-life/')) return 'akb_otaku_life';
+        if (path === '/hiyuka12' || path.startsWith('/hiyuka12/')) return 'hiyuka12';
         return 'hub';
     }
 

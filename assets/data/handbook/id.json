@@ -493,6 +493,14 @@
       "date": "2026-12-29",
       "tools": [
         "hub",
+        "hiyuka12"
+      ],
+      "text": "Gim baru “12 Tantangan Hiyuka” merayakan ulang tahun Hiyuka yang ke-20 dan tujuh tahun sejak penampilan perdananya. Mainkan 12 tahap secara berurutan atau pilih satu untuk berlatih. Cocokkan nama panggilan anggota dengan lelucon Hiyuka untuk mendengar rekaman suara aslinya."
+    },
+    {
+      "date": "2026-12-29",
+      "tools": [
+        "hub",
         "quiz",
         "hiyukani"
       ],
