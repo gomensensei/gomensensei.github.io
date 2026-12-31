@@ -418,6 +418,18 @@
         toggle?.focus({ preventScroll: true });
     }
 
+    let dashboardRequest = 0;
+    function selectDashboardUser(user) {
+        if (cloud.user?.id !== user?.id) {
+            dashboardRequest++;
+            cloud.summaries = {};
+            cloud.dashboardLoading = false;
+        }
+        cloud.user = user || null;
+        renderAccountPanel();
+        renderDashboard();
+    }
+
     async function initHubAccount() {
         if (!window.supabase?.createClient) {
             setCloudMessage(t("account.unavailable"));
@@ -435,16 +447,19 @@
         });
 
         cloud.client.auth.onAuthStateChange((_event, session) => {
-            cloud.user = session?.user || null;
-            if (!cloud.user) cloud.summaries = {};
-            renderAccountPanel();
-            refreshDashboard();
+            selectDashboardUser(session?.user);
+            const request = dashboardRequest;
+            if (cloud.user) setTimeout(() => {
+                if (request === dashboardRequest) refreshDashboard();
+            }, 0);
         });
 
         try {
-            const { data } = await cloud.client.auth.getSession();
-            cloud.user = data.session?.user || null;
-            renderAccountPanel();
+            const request = dashboardRequest;
+            const { data, error } = await cloud.client.auth.getSession();
+            if (error) throw error;
+            if (request !== dashboardRequest) return;
+            selectDashboardUser(data.session?.user);
             await refreshDashboard();
         } catch (error) {
             console.warn("Tool48 account init failed:", error);
@@ -531,7 +546,7 @@
 
             if (result.error) throw result.error;
             window.Tool48Security?.clearAuthFailures(email);
-            cloud.user = result.data.session?.user || cloud.user;
+            if (result.data.session) selectDashboardUser(result.data.session.user);
             setCloudMessage(cloud.user ? t("account.signedIn") : t("account.signupNeedsConfirm"));
             if (cloud.user) {
                 closeAccountPopover();
@@ -581,9 +596,12 @@
         if (!cloud.client) return;
         setAccountBusy(true);
         try {
-            await cloud.client.auth.signOut();
-            cloud.user = null;
-            cloud.summaries = {};
+            const { error } = await cloud.client.auth.signOut();
+            if (error) {
+                setCloudMessage(t("account.unavailable"));
+                return;
+            }
+            selectDashboardUser(null);
             setCloudMessage(t("account.signedOut"));
             closeAccountPopover();
         } finally {
@@ -649,6 +667,8 @@
             return;
         }
 
+        const request = ++dashboardRequest;
+        const userId = cloud.user.id;
         cloud.dashboardLoading = true;
         renderDashboard();
         const fetchers = {
@@ -661,7 +681,7 @@
 
         const entries = await Promise.all(DASHBOARD_CARDS.map(async (card) => {
             try {
-                return [card.key, await fetchers[card.key]()];
+                return [card.key, await fetchers[card.key](userId)];
             } catch (error) {
                 console.warn(`Dashboard summary failed: ${card.key}`, error);
                 return [card.key, {
@@ -673,15 +693,17 @@
             }
         }));
 
+        if (request !== dashboardRequest || userId !== cloud.user?.id) return;
         cloud.summaries = Object.fromEntries(entries);
         cloud.dashboardLoading = false;
         renderDashboard();
     }
 
-    async function fetchTicketSummary() {
+    async function fetchTicketSummary(userId) {
         const { data, error, count } = await cloud.client
             .from("ticket_saves")
             .select("id,slot_num,title,updated_at", { count: "exact" })
+            .eq("user_id", userId)
             .order("updated_at", { ascending: false })
             .limit(3);
         if (error) throw error;
@@ -689,20 +711,22 @@
         return { key: "ticket", count: count ?? (data || []).length, detail: latest || t("dashboard.cards.ticket.empty") };
     }
 
-    async function fetchPenlightSummary() {
+    async function fetchPenlightSummary(userId) {
         const { data, error, count } = await cloud.client
             .from("penlight_lists")
             .select("id,title,performance_id,is_default", { count: "exact" })
+            .eq("user_id", userId)
             .limit(4);
         if (error) throw error;
         const latest = (data || []).map(row => row.title || row.performance_id || t("dashboard.untitled")).join(" / ");
         return { key: "penlight", count: count ?? (data || []).length, detail: latest || t("dashboard.cards.penlight.empty") };
     }
 
-    async function fetchGaraponSummary() {
+    async function fetchGaraponSummary(userId) {
         const { data, error, count } = await cloud.client
             .from("garapon_records")
             .select("id,event_date,performance_id,spin_count,win_count,created_at", { count: "exact" })
+            .eq("user_id", userId)
             .order("created_at", { ascending: false })
             .limit(3);
         if (error) throw error;
@@ -710,10 +734,11 @@
         return { key: "garapon", count: total, detail: total ? t("dashboard.garaponDetail", { count: total }) : t("dashboard.cards.garapon.empty") };
     }
 
-    async function fetchSeatmapSummary() {
+    async function fetchSeatmapSummary(userId) {
         const { data, error, count } = await cloud.client
             .from("seat_memo_records")
             .select("id,event_date,performance_title,seat_label,created_at", { count: "exact" })
+            .eq("user_id", userId)
             .order("created_at", { ascending: false })
             .limit(3);
         if (error) throw error;
@@ -721,17 +746,17 @@
         return { key: "seatmap", count: count ?? (data || []).length, detail: latest || t("dashboard.cards.seatmap.empty") };
     }
 
-    async function fetchGamesSummary() {
+    async function fetchGamesSummary(userId) {
         const [profileResult, progressResult] = await Promise.all([
-            cloud.client.from("fan_quest_profiles").select("level,xp,title,updated_at").eq("user_id", cloud.user.id).maybeSingle(),
-            cloud.client.from("fan_quest_progress").select("id,game_slug").eq("user_id", cloud.user.id)
+            cloud.client.from("fan_quest_profiles").select("level,xp,title,updated_at").eq("user_id", userId).maybeSingle(),
+            cloud.client.from("fan_quest_progress").select("id,game_slug").eq("user_id", userId)
         ]);
 
         if (profileResult.error) throw profileResult.error;
         if (progressResult.error) throw progressResult.error;
 
         const profile = profileResult.data;
-        const progressCount = progressResult.data?.length || 0;
+        const progressCount = progressResult.data?.filter(row => /^(fan_quest_global$|mode_|game_)/.test(row.game_slug)).length || 0;
         const detail = profile
             ? t("dashboard.gameDetail", { level: profile.level || 1, xp: profile.xp || 0 })
             : progressCount

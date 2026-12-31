@@ -16,7 +16,7 @@
     "performance": "Isi pertunjukan dan tanggal. Jika pertunjukan tidak ada di daftar, pilih Lainnya dan masukkan namanya.",
     "shareDraw": "Pilih apakah catatan disertakan dalam statistik anonim, lalu simpan. Unduh untuk membuat gambar, atau kosongkan formulir untuk memulai lagi.",
     "editCopy": "Sunting membuka formulir asli. Perbarui menyimpan perubahan pada catatan itu. Gandakan langsung menambahkan salinan ke daftar.",
-    "backup": "Unduh satu catatan sebagai gambar. Ekspor dan impor berlaku untuk seluruh daftar. Periksa apakah yang akan dihapus satu catatan atau semuanya.",
+    "backup": "Unduh gambar satu catatan atau ekspor seluruh daftar. Catatan tamu dan akun disimpan terpisah. Setelah mengimpor cadangan, periksa lalu edit dan simpan setiap catatan yang ingin ditambahkan ke akun.",
     "simPlay": "Tahan gagang dan putar melingkar sampai bola keluar. Perhatikan warnanya.",
     "simReview": "Setiap putaran memperbarui riwayat, jumlah putaran, dan tingkat kemenangan. Atur ulang untuk memulai simulasi baru.",
     "map": "Perbesar peta lalu ketuk kursi atau tempat berdiri. Penanda berpindah ke pilihan baru sehingga posisinya bisa diperiksa sebelum mengisi catatan.",
@@ -106,7 +106,7 @@
     "colorHelp": "Kenali kombinasi warna penlight, lalu ketuk anggota yang cocok.",
     "survivalHelp": "Pilih satu permainan. Batas waktu berkurang tiap ronde.",
     "scoreHelp": "Dalam mode Klasik, tambahkan nama ke kartu skor dan bagikan peringkat. Buka album di beranda untuk melihat anggota yang sudah terbuka.",
-    "progressHelp": "Masuk untuk menggabungkan dan menyimpan level, skor, serta progres album secara otomatis.",
+    "progressHelp": "Level, skor, dan album disinkronkan setelah masuk. Gabungkan progres tamu atau pilih Batal untuk menyimpannya secara terpisah.",
     "quizSetup": "Pilih format, cara menjawab, dan kumpulan lagu, lalu atur jumlah dan nama pemain. Satu perangkat bisa dipakai 1–4 orang.",
     "classicHelp": "Lima soal per babak yang dipilih.",
     "challengeHelp": "Sepuluh soal per babak yang dipilih.",
@@ -489,6 +489,7 @@
     }
   },
   "entries": [
+    {"date":"2027-01-01","tools":["hub","garapon","ticket","games","quiz"],"text":"Saat berganti akun, pratinjau simpanan, catatan undian, tiket, progres permainan, dan hasil kuis lagu akun sebelumnya tidak lagi muncul. Garapon mencoba menyinkronkan ulang saat tersambung kembali. Jika catatan juga diubah di perangkat lain, periksa kedua salinan sebelum menyimpan."},
     {
       "date": "2026-12-29",
       "tools": [

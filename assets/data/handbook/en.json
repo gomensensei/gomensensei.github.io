@@ -16,7 +16,7 @@
     "performance": "Set the performance and date. If the show is missing from the list, choose Other and enter its name.",
     "shareDraw": "Choose whether to include the draw in anonymous statistics, then save it. Download makes an image of the current form. Clear starts a fresh form.",
     "editCopy": "Edit opens the original form. Update saves your changes to that record. Duplicate immediately adds a second copy to the list.",
-    "backup": "Download an individual record as an image. Export and import work on the whole list. Check whether you are deleting one record or all of them.",
+    "backup": "Download an image of one record or export the whole list. Guest and account records are separate. After importing a backup, review each entry and save any you want to add to your account.",
     "simPlay": "Hold the handle and turn it in a circle until a ball drops. Check the colour of the ball.",
     "simReview": "Each draw updates the history, total turns and win rate together. Reset starts a fresh simulation.",
     "map": "Zoom the map, then tap a seat or standing place. The marker moves to your new selection so you can check it before filling in the memo.",
@@ -106,7 +106,7 @@
     "colorHelp": "Identify the penlight colors, then tap the matching member.",
     "survivalHelp": "Pick one game. The time limit gets shorter each round.",
     "scoreHelp": "In Classic mode, add your name to the scorecard and share the rankings. Open the album on the home screen to see unlocked members.",
-    "progressHelp": "Sign in to merge and save your level, score and album progress automatically.",
+    "progressHelp": "Your level, score and album sync with your account. When asked, merge guest progress or choose Cancel to keep it separate.",
     "quizSetup": "Set the format, answer style and song pool, then the player count and names. One to four can share a device.",
     "classicHelp": "Five questions per selected stage.",
     "challengeHelp": "Ten questions per selected stage.",
@@ -489,6 +489,7 @@
     }
   },
   "entries": [
+    {"date":"2027-01-01","tools":["hub","garapon","ticket","games","quiz"],"text":"Switching accounts now clears the previous save previews, lottery records, tickets, game progress and quiz history. Garapon retries pending changes when you reconnect. If another device edited the same record, check both copies before saving again."},
     {
       "date": "2026-12-29",
       "tools": [
