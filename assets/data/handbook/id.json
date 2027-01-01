@@ -489,6 +489,7 @@
     }
   },
   "entries": [
+    {"date":"2027-01-01","tools":["hub","penlight","garapon","seat","ticket","mbti","games"],"text":"Sebelum menggunakan kode atau aset asli Tool48 dalam proyek lain, minta izin melalui DM ke @sorrysir_gomen di X. Periksa kode izin di halaman verifikasi alat terkait. Anda tidak memerlukan kode untuk menggunakan alat atau membagikan gambar yang Anda ekspor sendiri."},
     {"date":"2027-01-01","tools":["hub","garapon","ticket","games","quiz"],"text":"Saat berganti akun, pratinjau simpanan, catatan undian, tiket, progres permainan, dan hasil kuis lagu akun sebelumnya tidak lagi muncul. Garapon mencoba menyinkronkan ulang saat tersambung kembali. Jika catatan juga diubah di perangkat lain, periksa kedua salinan sebelum menyimpan."},
     {
       "date": "2026-12-29",

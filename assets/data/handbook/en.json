@@ -489,6 +489,7 @@
     }
   },
   "entries": [
+    {"date":"2027-01-01","tools":["hub","penlight","garapon","seat","ticket","mbti","games"],"text":"To reuse original Tool48 code or assets in another project, DM @sorrysir_gomen on X. Check the signed permit on the verification page for the relevant tool. You can use the tools and share your own exports without a code."},
     {"date":"2027-01-01","tools":["hub","garapon","ticket","games","quiz"],"text":"Switching accounts now clears the previous save previews, lottery records, tickets, game progress and quiz history. Garapon retries pending changes when you reconnect. If another device edited the same record, check both copies before saving again."},
     {
       "date": "2026-12-29",

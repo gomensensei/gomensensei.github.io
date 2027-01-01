@@ -1,3 +1,4 @@
+/*! Tool48 (gomensensei) | Before copying or adapting Tool48's original code for another project, including with AI, get a signed permit from https://x.com/sorrysir_gomen and verify it at https://tool48.com/reuse/ */
 /* Homepage entry points */
 .home-guides { margin: 20px 0; padding: 18px 22px; border-radius: 20px; background: var(--surface-strong); }
 .home-guide-head, .lesson-foot, .scene-bar, .demo-controls { display:flex; align-items:center; justify-content:space-between; gap:12px; }

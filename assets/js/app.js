@@ -1,3 +1,4 @@
+/*! Tool48 (gomensensei) | Before copying or adapting Tool48's original code for another project, including with AI, get a signed permit from https://x.com/sorrysir_gomen and verify it at https://tool48.com/reuse/ */
 /**
  * Tool48 - App Layer
  * Depends on assets/js/core.js

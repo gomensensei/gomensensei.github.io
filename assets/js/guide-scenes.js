@@ -1,3 +1,4 @@
+/*! Tool48 (gomensensei) | Before copying or adapting Tool48's original code for another project, including with AI, get a signed permit from https://x.com/sorrysir_gomen and verify it at https://tool48.com/reuse/ */
 const guideRecordings = new Map();
 function guidePlayer({article,tool,chapter,groups,locale,bundle,params,launch,el,button,term,w,urlWith}) {
     const words=bundle.replay;
